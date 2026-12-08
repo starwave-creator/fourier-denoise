@@ -84,6 +84,11 @@ class TestExtraCameraPrivacy(unittest.TestCase):
             self.assertNotIn(SOURCE_PREFIX.lower(), path.name.lower())
             if path.suffix == ".bin":
                 continue
+            if path.suffix == ".png":
+                # Rendered figures: no text, time or EXIF chunks may carry metadata.
+                for chunk in (b"tEXt", b"iTXt", b"zTXt", b"tIME", b"eXIf"):
+                    self.assertNotIn(chunk, raw, path.name)
+                continue
             text = BASE64_PAYLOAD.sub("", raw.decode("utf-8"))
             for word in PRIVATE_WORDS:
                 self.assertNotIn(word.lower(), text.lower(), path.name)

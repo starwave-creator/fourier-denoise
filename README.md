@@ -52,7 +52,36 @@ Hypotheses (from `results/verdicts.json`):
 
 An exploratory check, added after the study and outside the pre-registered analysis (`PROTOCOL.md`, deviation D3): six crops of real sensor noise from a Sony α7R V at ISO 10000 and 1/1000 s (`data/extra-camera/`, see `DATA.md`), filtered in the linear domain with Wiener (white noise, alpha 3), the Gaussian low-pass (sigma 1.7), Butterworth (physical cut, order 2) and non-local means (leave-one-scene-out choice). There is no reference image, so there is no PSNR or SSIM, only no-reference measures in `results/extra_camera/`.
 
-![Second camera, crop extra_04: noisy input, Wiener, Gaussian low-pass, Butterworth and non-local means](results/extra_camera/fig_extra_04.svg)
+![Second camera, crop extra_04: noisy input, Wiener, Gaussian low-pass, Butterworth and non-local means](results/extra_camera/fig_extra_04.png)
+
+<details>
+<summary>All six crops (PNG; vector versions in <code>results/extra_camera/*.svg</code>)</summary>
+
+**extra_01: traffic cone and asphalt**
+
+![Second camera, crop extra_01 (traffic cone and asphalt)](results/extra_camera/fig_extra_01.png)
+
+**extra_02: building wall**
+
+![Second camera, crop extra_02 (building wall)](results/extra_camera/fig_extra_02.png)
+
+**extra_03: asphalt**
+
+![Second camera, crop extra_03 (asphalt)](results/extra_camera/fig_extra_03.png)
+
+**extra_04: striped traffic cone**
+
+![Second camera, crop extra_04 (striped traffic cone)](results/extra_camera/fig_extra_04.png)
+
+**extra_05: wet pavement**
+
+![Second camera, crop extra_05 (wet pavement)](results/extra_camera/fig_extra_05.png)
+
+**extra_06: brick floor**
+
+![Second camera, crop extra_06 (brick floor)](results/extra_camera/fig_extra_06.png)
+
+</details>
 
 What it shows, honestly: this input is mostly noise, since the estimated noise explains 80 % to 96 % of the high-frequency power (and probably more, since the estimate tends to run low at these photon counts). Every filter removes most of the noise in flat areas (16 to 52 dB less noise variance, depending on filter and crop). The filter that removes the most, Wiener with alpha 3, does so by blurring heavily. Non-local means is the only one that keeps the edges sharp to the eye, and the Gaussian low-pass leaves blotchy noise. Without a reference these measures mix noise and detail, so they do not rank the methods. `python tools/extra_camera_denoise.py` recomputes the files; to rebuild the crops you need the private raw files, which are not published.
 
