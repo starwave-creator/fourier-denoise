@@ -4,6 +4,10 @@ data/*
 data/sid-crops/*
 !data/sid-crops/manifest.json
 *.bin
+# Second-camera crops (published under CC BY 4.0, see DATA.md): the folder and its .bin files are kept.
+!data/extra-camera/
+!data/extra-camera/manifest.json
+!data/extra-camera/*.bin
 *.ARW
 *.arw
 *.DNG

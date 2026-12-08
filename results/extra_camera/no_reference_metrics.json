@@ -1,0 +1,1483 @@
+{
+ "note": "Real sensor noise, no reference available. Exploratory analysis added after the pre-registered study; it does not change any hypothesis or verdict.",
+ "data": "data/extra-camera (Sony ILCE-7RM5, ISO 10000, 1/1000 s; anonymous photographer, used with permission, CC BY 4.0)",
+ "domain": "linear: (raw - black) / (white - black), per Bayer plane",
+ "parameters": {
+  "wiener_white_alpha": 3.0,
+  "gaussian_sigma_px": 1.7,
+  "butterworth": "physical rule of the study, order 2; cut-off per plane in planes.<plane>.butterworth_cutoff",
+  "nlm_patch_search_factor": [
+   5,
+   21,
+   1.3
+  ],
+  "nlm_choice": "most frequent leave-one-scene-out choice in the linear domain of the study (results/selections.json)",
+  "nlm_loso_counts": {
+   "5|11|1.3": 52,
+   "5|21|1.3": 96
+  }
+ },
+ "definitions": {
+  "flat_noise_reduction_db": "10 log10 of the robust variance of (image - blur sigma 4) over the flat mask, input over output",
+  "hf_power_kept": "mean periodogram power at rho >= 0.25 cycles/px (mirror extension), output over input",
+  "hf_noise_share_input": "share of the input power at rho >= 0.25 cycles/px explained by the estimated noise (capped at 1)",
+  "mid_power_kept": "mean periodogram power at 0.03125 <= rho < 0.125 cycles/px, output over input (coarse detail such as the cone stripes)",
+  "mid_noise_share_input": "share of the input power in that middle band explained by the estimated noise (capped at 1)",
+  "edge_highpass_kept": "variance of (image - blur sigma 1) over the edge mask, output over input",
+  "method_noise_ratio_flat": "mean (input - output)^2 over the flat mask divided by the mean estimated noise variance there",
+  "method_noise_ratio_edge": "the same over the edge mask; well above the flat value means structure was removed on edges",
+  "masks": "planes smoothed (sigma 3) and averaged; edge = top 15 % of gradient magnitude, flat = bottom 50 %"
+ },
+ "mean_over_crops": {
+  "wiener_white": {
+   "flat_noise_reduction_db": 38.5888,
+   "hf_power_kept": 9.71043e-06,
+   "mid_power_kept": 0.0603606,
+   "edge_highpass_kept": 7.22775e-05,
+   "method_noise_ratio_flat": 1.16348,
+   "method_noise_ratio_edge": 1.19924
+  },
+  "gaussian": {
+   "flat_noise_reduction_db": 16.3681,
+   "hf_power_kept": 2.79918e-05,
+   "mid_power_kept": 0.484887,
+   "edge_highpass_kept": 0.00189138,
+   "method_noise_ratio_flat": 1.05805,
+   "method_noise_ratio_edge": 1.06776
+  },
+  "butterworth": {
+   "flat_noise_reduction_db": 30.9422,
+   "hf_power_kept": 1.53589e-05,
+   "mid_power_kept": 0.184895,
+   "edge_highpass_kept": 0.000450975,
+   "method_noise_ratio_flat": 1.12966,
+   "method_noise_ratio_edge": 1.14738
+  },
+  "nlm": {
+   "flat_noise_reduction_db": 28.4316,
+   "hf_power_kept": 0.00284354,
+   "mid_power_kept": 0.0752758,
+   "edge_highpass_kept": 0.00626245,
+   "method_noise_ratio_flat": 1.07999,
+   "method_noise_ratio_edge": 1.0723
+  }
+ },
+ "crops": {
+  "extra_01": {
+   "description": "traffic cone and asphalt",
+   "edge_pixels": 9831,
+   "flat_pixels": 32768,
+   "hf_noise_share_input": 0.882356,
+   "mid_noise_share_input": 0.733093,
+   "largest_flat_noise_reduction": "wiener_white",
+   "summary_mean_over_planes": {
+    "wiener_white": {
+     "flat_noise_var_before": 3.86845e-05,
+     "flat_noise_var_after": 4.74673e-09,
+     "flat_noise_reduction_db": 41.6763,
+     "hf_power_kept": 8.23326e-06,
+     "mid_power_kept": 0.016971,
+     "edge_highpass_kept": 2.02572e-05,
+     "method_noise_ratio_flat": 1.15726,
+     "method_noise_ratio_edge": 1.16435
+    },
+    "gaussian": {
+     "flat_noise_var_before": 3.86845e-05,
+     "flat_noise_var_after": 7.92885e-07,
+     "flat_noise_reduction_db": 16.6839,
+     "hf_power_kept": 2.81239e-05,
+     "mid_power_kept": 0.467948,
+     "edge_highpass_kept": 0.0016117,
+     "method_noise_ratio_flat": 1.0507,
+     "method_noise_ratio_edge": 1.04676
+    },
+    "butterworth": {
+     "flat_noise_var_before": 3.86845e-05,
+     "flat_noise_var_after": 3.35909e-08,
+     "flat_noise_reduction_db": 32.1603,
+     "hf_power_kept": 8.16604e-08,
+     "mid_power_kept": 0.0608707,
+     "edge_highpass_kept": 2.0092e-05,
+     "method_noise_ratio_flat": 1.14007,
+     "method_noise_ratio_edge": 1.14303
+    },
+    "nlm": {
+     "flat_noise_var_before": 3.86845e-05,
+     "flat_noise_var_after": 5.5647e-08,
+     "flat_noise_reduction_db": 28.3061,
+     "hf_power_kept": 0.00215015,
+     "mid_power_kept": 0.0384506,
+     "edge_highpass_kept": 0.00262531,
+     "method_noise_ratio_flat": 1.07004,
+     "method_noise_ratio_edge": 1.06045
+    }
+   },
+   "planes": {
+    "R": {
+     "noise_sigma2": 6.16204e-05,
+     "butterworth_cutoff": 0.0507812,
+     "hf_noise_share_input": 0.943938,
+     "mid_noise_share_input": 0.728864,
+     "wiener_white": {
+      "flat_noise_var_before": 5.78966e-05,
+      "flat_noise_var_after": 1.4527e-08,
+      "flat_noise_reduction_db": 36.0048,
+      "hf_power_kept": 4.25326e-31,
+      "mid_power_kept": 0.0662436,
+      "edge_highpass_kept": 2.75152e-05,
+      "method_noise_ratio_flat": 1.06873,
+      "method_noise_ratio_edge": 1.10424
+     },
+     "gaussian": {
+      "flat_noise_var_before": 5.78966e-05,
+      "flat_noise_var_after": 1.12521e-06,
+      "flat_noise_reduction_db": 17.1142,
+      "hf_power_kept": 2.83284e-05,
+      "mid_power_kept": 0.504133,
+      "edge_highpass_kept": 0.00161199,
+      "method_noise_ratio_flat": 0.975838,
+      "method_noise_ratio_edge": 0.989272
+     },
+     "butterworth": {
+      "flat_noise_var_before": 5.78966e-05,
+      "flat_noise_var_after": 9.4974e-08,
+      "flat_noise_reduction_db": 27.8505,
+      "hf_power_kept": 2.39428e-07,
+      "mid_power_kept": 0.143621,
+      "edge_highpass_kept": 6.08447e-05,
+      "method_noise_ratio_flat": 1.04789,
+      "method_noise_ratio_edge": 1.07547
+     },
+     "nlm": {
+      "flat_noise_var_before": 5.78966e-05,
+      "flat_noise_var_after": 8.925e-08,
+      "flat_noise_reduction_db": 28.1204,
+      "hf_power_kept": 0.00187,
+      "mid_power_kept": 0.104044,
+      "edge_highpass_kept": 0.00258354,
+      "method_noise_ratio_flat": 0.990276,
+      "method_noise_ratio_edge": 1.00853
+     }
+    },
+    "G1": {
+     "noise_sigma2": 4.18181e-05,
+     "butterworth_cutoff": 0.0351562,
+     "hf_noise_share_input": 0.909104,
+     "mid_noise_share_input": 0.833517,
+     "wiener_white": {
+      "flat_noise_var_before": 4.06297e-05,
+      "flat_noise_var_after": 8.84455e-10,
+      "flat_noise_reduction_db": 46.6217,
+      "hf_power_kept": 1.09745e-31,
+      "mid_power_kept": 0.000307299,
+      "edge_highpass_kept": 2.63918e-06,
+      "method_noise_ratio_flat": 1.10329,
+      "method_noise_ratio_edge": 1.13792
+     },
+     "gaussian": {
+      "flat_noise_var_before": 4.06297e-05,
+      "flat_noise_var_after": 8.18213e-07,
+      "flat_noise_reduction_db": 16.9598,
+      "hf_power_kept": 2.83363e-05,
+      "mid_power_kept": 0.454408,
+      "edge_highpass_kept": 0.00153573,
+      "method_noise_ratio_flat": 1.00558,
+      "method_noise_ratio_edge": 1.03134
+     },
+     "butterworth": {
+      "flat_noise_var_before": 4.06297e-05,
+      "flat_noise_var_after": 1.21099e-08,
+      "flat_noise_reduction_db": 35.257,
+      "hf_power_kept": 1.2691e-08,
+      "mid_power_kept": 0.0227135,
+      "edge_highpass_kept": 3.46478e-06,
+      "method_noise_ratio_flat": 1.0907,
+      "method_noise_ratio_edge": 1.12517
+     },
+     "nlm": {
+      "flat_noise_var_before": 4.06297e-05,
+      "flat_noise_var_after": 5.04791e-08,
+      "flat_noise_reduction_db": 29.0573,
+      "hf_power_kept": 0.00149675,
+      "mid_power_kept": 0.0156084,
+      "edge_highpass_kept": 0.00193537,
+      "method_noise_ratio_flat": 1.03128,
+      "method_noise_ratio_edge": 1.04613
+     }
+    },
+    "B": {
+     "noise_sigma2": 1.67871e-05,
+     "butterworth_cutoff": 0.0429688,
+     "hf_noise_share_input": 0.775195,
+     "mid_noise_share_input": 0.5599,
+     "wiener_white": {
+      "flat_noise_var_before": 1.62172e-05,
+      "flat_noise_var_after": 2.60021e-09,
+      "flat_noise_reduction_db": 37.9497,
+      "hf_power_kept": 3.28495e-05,
+      "mid_power_kept": 0.000506448,
+      "edge_highpass_kept": 4.84824e-05,
+      "method_noise_ratio_flat": 1.34454,
+      "method_noise_ratio_edge": 1.2799
+     },
+     "gaussian": {
+      "flat_noise_var_before": 1.62172e-05,
+      "flat_noise_var_after": 4.53894e-07,
+      "flat_noise_reduction_db": 15.5302,
+      "hf_power_kept": 2.80965e-05,
+      "mid_power_kept": 0.454626,
+      "edge_highpass_kept": 0.00181529,
+      "method_noise_ratio_flat": 1.20771,
+      "method_noise_ratio_edge": 1.14287
+     },
+     "butterworth": {
+      "flat_noise_var_before": 1.62172e-05,
+      "flat_noise_var_after": 1.57974e-08,
+      "flat_noise_reduction_db": 30.1139,
+      "hf_power_kept": 6.20732e-08,
+      "mid_power_kept": 0.0512281,
+      "edge_highpass_kept": 1.198e-05,
+      "method_noise_ratio_flat": 1.32187,
+      "method_noise_ratio_edge": 1.25308
+     },
+     "nlm": {
+      "flat_noise_var_before": 1.62172e-05,
+      "flat_noise_var_after": 3.12049e-08,
+      "flat_noise_reduction_db": 27.1575,
+      "hf_power_kept": 0.00368783,
+      "mid_power_kept": 0.0174838,
+      "edge_highpass_kept": 0.00407785,
+      "method_noise_ratio_flat": 1.22042,
+      "method_noise_ratio_edge": 1.14369
+     }
+    },
+    "G2": {
+     "noise_sigma2": 4.15689e-05,
+     "butterworth_cutoff": 0.0351562,
+     "hf_noise_share_input": 0.901185,
+     "mid_noise_share_input": 0.810089,
+     "wiener_white": {
+      "flat_noise_var_before": 3.99944e-05,
+      "flat_noise_var_after": 9.75217e-10,
+      "flat_noise_reduction_db": 46.129,
+      "hf_power_kept": 8.35232e-08,
+      "mid_power_kept": 0.000826848,
+      "edge_highpass_kept": 2.392e-06,
+      "method_noise_ratio_flat": 1.11248,
+      "method_noise_ratio_edge": 1.13534
+     },
+     "gaussian": {
+      "flat_noise_var_before": 3.99944e-05,
+      "flat_noise_var_after": 7.74225e-07,
+      "flat_noise_reduction_db": 17.1313,
+      "hf_power_kept": 2.77345e-05,
+      "mid_power_kept": 0.458626,
+      "edge_highpass_kept": 0.00148381,
+      "method_noise_ratio_flat": 1.01367,
+      "method_noise_ratio_edge": 1.02357
+     },
+     "butterworth": {
+      "flat_noise_var_before": 3.99944e-05,
+      "flat_noise_var_after": 1.14822e-08,
+      "flat_noise_reduction_db": 35.4197,
+      "hf_power_kept": 1.24497e-08,
+      "mid_power_kept": 0.0259205,
+      "edge_highpass_kept": 4.0785e-06,
+      "method_noise_ratio_flat": 1.09982,
+      "method_noise_ratio_edge": 1.11842
+     },
+     "nlm": {
+      "flat_noise_var_before": 3.99944e-05,
+      "flat_noise_var_after": 5.1654e-08,
+      "flat_noise_reduction_db": 28.889,
+      "hf_power_kept": 0.00154604,
+      "mid_power_kept": 0.0166663,
+      "edge_highpass_kept": 0.00190449,
+      "method_noise_ratio_flat": 1.03818,
+      "method_noise_ratio_edge": 1.04346
+     }
+    }
+   }
+  },
+  "extra_02": {
+   "description": "building wall",
+   "edge_pixels": 9831,
+   "flat_pixels": 32768,
+   "hf_noise_share_input": 0.964252,
+   "mid_noise_share_input": 0.887228,
+   "largest_flat_noise_reduction": "wiener_white",
+   "summary_mean_over_planes": {
+    "wiener_white": {
+     "flat_noise_var_before": 7.02379e-05,
+     "flat_noise_var_after": 4.55305e-10,
+     "flat_noise_reduction_db": 52.0294,
+     "hf_power_kept": 4.56162e-07,
+     "mid_power_kept": 1.27561e-05,
+     "edge_highpass_kept": 1.29123e-06,
+     "method_noise_ratio_flat": 0.999113,
+     "method_noise_ratio_edge": 1.03344
+    },
+    "gaussian": {
+     "flat_noise_var_before": 7.02379e-05,
+     "flat_noise_var_after": 1.38072e-06,
+     "flat_noise_reduction_db": 17.0121,
+     "hf_power_kept": 2.75164e-05,
+     "mid_power_kept": 0.437504,
+     "edge_highpass_kept": 0.00157166,
+     "method_noise_ratio_flat": 0.910346,
+     "method_noise_ratio_edge": 0.927035
+    },
+    "butterworth": {
+     "flat_noise_var_before": 7.02379e-05,
+     "flat_noise_var_after": 1.4168e-08,
+     "flat_noise_reduction_db": 37.7054,
+     "hf_power_kept": 9.74304e-09,
+     "mid_power_kept": 0.0162375,
+     "edge_highpass_kept": 4.81308e-06,
+     "method_noise_ratio_flat": 0.990633,
+     "method_noise_ratio_edge": 1.01407
+    },
+    "nlm": {
+     "flat_noise_var_before": 7.02379e-05,
+     "flat_noise_var_after": 7.00588e-08,
+     "flat_noise_reduction_db": 29.8994,
+     "hf_power_kept": 0.000951667,
+     "mid_power_kept": 0.0140586,
+     "edge_highpass_kept": 0.00100262,
+     "method_noise_ratio_flat": 0.945992,
+     "method_noise_ratio_edge": 0.969371
+    }
+   },
+   "planes": {
+    "R": {
+     "noise_sigma2": 4.93133e-05,
+     "butterworth_cutoff": 0.0273438,
+     "hf_noise_share_input": 0.923284,
+     "mid_noise_share_input": 0.902429,
+     "wiener_white": {
+      "flat_noise_var_before": 4.74352e-05,
+      "flat_noise_var_after": 2.24582e-10,
+      "flat_noise_reduction_db": 53.2473,
+      "hf_power_kept": 1.82465e-06,
+      "mid_power_kept": 4.02854e-31,
+      "edge_highpass_kept": 1.87994e-06,
+      "method_noise_ratio_flat": 1.06883,
+      "method_noise_ratio_edge": 1.11372
+     },
+     "gaussian": {
+      "flat_noise_var_before": 4.74352e-05,
+      "flat_noise_var_after": 9.00137e-07,
+      "flat_noise_reduction_db": 17.2179,
+      "hf_power_kept": 2.72533e-05,
+      "mid_power_kept": 0.439745,
+      "edge_highpass_kept": 0.00140736,
+      "method_noise_ratio_flat": 0.979151,
+      "method_noise_ratio_edge": 1.01078
+     },
+     "butterworth": {
+      "flat_noise_var_before": 4.74352e-05,
+      "flat_noise_var_after": 2.99888e-09,
+      "flat_noise_reduction_db": 41.9914,
+      "hf_power_kept": 1.64536e-09,
+      "mid_power_kept": 0.00489866,
+      "edge_highpass_kept": 1.51205e-06,
+      "method_noise_ratio_flat": 1.06319,
+      "method_noise_ratio_edge": 1.09893
+     },
+     "nlm": {
+      "flat_noise_var_before": 4.74352e-05,
+      "flat_noise_var_after": 6.01708e-08,
+      "flat_noise_reduction_db": 28.9672,
+      "hf_power_kept": 0.00125017,
+      "mid_power_kept": 0.0133716,
+      "edge_highpass_kept": 0.00129865,
+      "method_noise_ratio_flat": 1.00194,
+      "method_noise_ratio_edge": 1.03506
+     }
+    },
+    "G1": {
+     "noise_sigma2": 0.000111661,
+     "butterworth_cutoff": 0.0351562,
+     "hf_noise_share_input": 1.0,
+     "mid_noise_share_input": 1.0,
+     "wiener_white": {
+      "flat_noise_var_before": 8.99408e-05,
+      "flat_noise_var_after": 5.0105e-10,
+      "flat_noise_reduction_db": 52.5408,
+      "hf_power_kept": 2.37691e-31,
+      "mid_power_kept": 6.08577e-31,
+      "edge_highpass_kept": 1.01531e-06,
+      "method_noise_ratio_flat": 0.834313,
+      "method_noise_ratio_edge": 0.871627
+     },
+     "gaussian": {
+      "flat_noise_var_before": 8.99408e-05,
+      "flat_noise_var_after": 1.65686e-06,
+      "flat_noise_reduction_db": 17.3467,
+      "hf_power_kept": 2.74933e-05,
+      "mid_power_kept": 0.429209,
+      "edge_highpass_kept": 0.00151512,
+      "method_noise_ratio_flat": 0.764495,
+      "method_noise_ratio_edge": 0.780203
+     },
+     "butterworth": {
+      "flat_noise_var_before": 8.99408e-05,
+      "flat_noise_var_after": 1.88051e-08,
+      "flat_noise_reduction_db": 36.7968,
+      "hf_power_kept": 1.24012e-08,
+      "mid_power_kept": 0.0171364,
+      "edge_highpass_kept": 5.90186e-06,
+      "method_noise_ratio_flat": 0.827389,
+      "method_noise_ratio_edge": 0.851213
+     },
+     "nlm": {
+      "flat_noise_var_before": 8.99408e-05,
+      "flat_noise_var_after": 5.63118e-08,
+      "flat_noise_reduction_db": 32.0336,
+      "hf_power_kept": 0.000362081,
+      "mid_power_kept": 0.0119096,
+      "edge_highpass_kept": 0.000399594,
+      "method_noise_ratio_flat": 0.812286,
+      "method_noise_ratio_edge": 0.838576
+     }
+    },
+    "B": {
+     "noise_sigma2": 5.38894e-05,
+     "butterworth_cutoff": 0.0351562,
+     "hf_noise_share_input": 0.933723,
+     "mid_noise_share_input": 0.651483,
+     "wiener_white": {
+      "flat_noise_var_before": 5.4446e-05,
+      "flat_noise_var_after": 6.75349e-10,
+      "flat_noise_reduction_db": 49.0644,
+      "hf_power_kept": 3.31967e-31,
+      "mid_power_kept": 4.96911e-05,
+      "edge_highpass_kept": 1.03844e-06,
+      "method_noise_ratio_flat": 1.1128,
+      "method_noise_ratio_edge": 1.14294
+     },
+     "gaussian": {
+      "flat_noise_var_before": 5.4446e-05,
+      "flat_noise_var_after": 1.33024e-06,
+      "flat_noise_reduction_db": 16.1204,
+      "hf_power_kept": 2.69705e-05,
+      "mid_power_kept": 0.440166,
+      "edge_highpass_kept": 0.00195259,
+      "method_noise_ratio_flat": 0.997834,
+      "method_noise_ratio_edge": 1.00618
+     },
+     "butterworth": {
+      "flat_noise_var_before": 5.4446e-05,
+      "flat_noise_var_after": 1.71041e-08,
+      "flat_noise_reduction_db": 35.0287,
+      "hf_power_kept": 1.22852e-08,
+      "mid_power_kept": 0.0201374,
+      "edge_highpass_kept": 5.81665e-06,
+      "method_noise_ratio_flat": 1.09952,
+      "method_noise_ratio_edge": 1.12001
+     },
+     "nlm": {
+      "flat_noise_var_before": 5.4446e-05,
+      "flat_noise_var_after": 8.20561e-08,
+      "flat_noise_reduction_db": 28.2186,
+      "hf_power_kept": 0.00139193,
+      "mid_power_kept": 0.0152863,
+      "edge_highpass_kept": 0.00144819,
+      "method_noise_ratio_flat": 1.03514,
+      "method_noise_ratio_edge": 1.0548
+     }
+    },
+    "G2": {
+     "noise_sigma2": 9.72202e-05,
+     "butterworth_cutoff": 0.0351562,
+     "hf_noise_share_input": 1.0,
+     "mid_noise_share_input": 0.994998,
+     "wiener_white": {
+      "flat_noise_var_before": 8.91297e-05,
+      "flat_noise_var_after": 4.20238e-10,
+      "flat_noise_reduction_db": 53.2653,
+      "hf_power_kept": 1.60736e-31,
+      "mid_power_kept": 1.33338e-06,
+      "edge_highpass_kept": 1.23121e-06,
+      "method_noise_ratio_flat": 0.980504,
+      "method_noise_ratio_edge": 1.00548
+     },
+     "gaussian": {
+      "flat_noise_var_before": 8.91297e-05,
+      "flat_noise_var_after": 1.63563e-06,
+      "flat_noise_reduction_db": 17.3634,
+      "hf_power_kept": 2.83485e-05,
+      "mid_power_kept": 0.440896,
+      "edge_highpass_kept": 0.00141158,
+      "method_noise_ratio_flat": 0.899905,
+      "method_noise_ratio_edge": 0.910974
+     },
+     "butterworth": {
+      "flat_noise_var_before": 8.91297e-05,
+      "flat_noise_var_after": 1.77637e-08,
+      "flat_noise_reduction_db": 37.0049,
+      "hf_power_kept": 1.26404e-08,
+      "mid_power_kept": 0.0227777,
+      "edge_highpass_kept": 6.02175e-06,
+      "method_noise_ratio_flat": 0.972438,
+      "method_noise_ratio_edge": 0.98613
+     },
+     "nlm": {
+      "flat_noise_var_before": 8.91297e-05,
+      "flat_noise_var_after": 8.16968e-08,
+      "flat_noise_reduction_db": 30.3782,
+      "hf_power_kept": 0.000802494,
+      "mid_power_kept": 0.0156668,
+      "edge_highpass_kept": 0.000864052,
+      "method_noise_ratio_flat": 0.934594,
+      "method_noise_ratio_edge": 0.94905
+     }
+    }
+   }
+  },
+  "extra_03": {
+   "description": "asphalt",
+   "edge_pixels": 9831,
+   "flat_pixels": 32768,
+   "hf_noise_share_input": 0.80295,
+   "mid_noise_share_input": 0.639197,
+   "largest_flat_noise_reduction": "wiener_white",
+   "summary_mean_over_planes": {
+    "wiener_white": {
+     "flat_noise_var_before": 2.30511e-05,
+     "flat_noise_var_after": 8.31625e-09,
+     "flat_noise_reduction_db": 35.6053,
+     "hf_power_kept": 2.87576e-05,
+     "mid_power_kept": 0.0107549,
+     "edge_highpass_kept": 4.43589e-05,
+     "method_noise_ratio_flat": 1.25863,
+     "method_noise_ratio_edge": 1.28014
+    },
+    "gaussian": {
+     "flat_noise_var_before": 2.30511e-05,
+     "flat_noise_var_after": 5.56624e-07,
+     "flat_noise_reduction_db": 16.1316,
+     "hf_power_kept": 2.77511e-05,
+     "mid_power_kept": 0.47029,
+     "edge_highpass_kept": 0.00169531,
+     "method_noise_ratio_flat": 1.14607,
+     "method_noise_ratio_edge": 1.14388
+    },
+    "butterworth": {
+     "flat_noise_var_before": 2.30511e-05,
+     "flat_noise_var_after": 1.67286e-07,
+     "flat_noise_reduction_db": 26.8481,
+     "hf_power_kept": 1.98272e-05,
+     "mid_power_kept": 0.20051,
+     "edge_highpass_kept": 0.000359286,
+     "method_noise_ratio_flat": 1.20923,
+     "method_noise_ratio_edge": 1.22306
+    },
+    "nlm": {
+     "flat_noise_var_before": 2.30511e-05,
+     "flat_noise_var_after": 4.02845e-08,
+     "flat_noise_reduction_db": 27.5167,
+     "hf_power_kept": 0.00300584,
+     "mid_power_kept": 0.0322991,
+     "edge_highpass_kept": 0.004548,
+     "method_noise_ratio_flat": 1.15397,
+     "method_noise_ratio_edge": 1.14858
+    }
+   },
+   "planes": {
+    "R": {
+     "noise_sigma2": 2.23183e-05,
+     "butterworth_cutoff": 0.0273438,
+     "hf_noise_share_input": 0.792397,
+     "mid_noise_share_input": 0.703405,
+     "wiener_white": {
+      "flat_noise_var_before": 2.10117e-05,
+      "flat_noise_var_after": 1.3026e-09,
+      "flat_noise_reduction_db": 42.0765,
+      "hf_power_kept": 8.33586e-06,
+      "mid_power_kept": 0.000792147,
+      "edge_highpass_kept": 1.39119e-05,
+      "method_noise_ratio_flat": 1.24934,
+      "method_noise_ratio_edge": 1.3057
+     },
+     "gaussian": {
+      "flat_noise_var_before": 2.10117e-05,
+      "flat_noise_var_after": 4.62104e-07,
+      "flat_noise_reduction_db": 16.5772,
+      "hf_power_kept": 2.7857e-05,
+      "mid_power_kept": 0.453294,
+      "edge_highpass_kept": 0.00170294,
+      "method_noise_ratio_flat": 1.14667,
+      "method_noise_ratio_edge": 1.15774
+     },
+     "butterworth": {
+      "flat_noise_var_before": 2.10117e-05,
+      "flat_noise_var_after": 1.79082e-09,
+      "flat_noise_reduction_db": 40.6941,
+      "hf_power_kept": 1.67706e-09,
+      "mid_power_kept": 0.00486846,
+      "edge_highpass_kept": 1.15787e-06,
+      "method_noise_ratio_flat": 1.24456,
+      "method_noise_ratio_edge": 1.29378
+     },
+     "nlm": {
+      "flat_noise_var_before": 2.10117e-05,
+      "flat_noise_var_after": 3.6424e-08,
+      "flat_noise_reduction_db": 27.6107,
+      "hf_power_kept": 0.00240565,
+      "mid_power_kept": 0.0421556,
+      "edge_highpass_kept": 0.00444734,
+      "method_noise_ratio_flat": 1.14747,
+      "method_noise_ratio_edge": 1.16126
+     }
+    },
+    "G1": {
+     "noise_sigma2": 2.87404e-05,
+     "butterworth_cutoff": 0.0507812,
+     "hf_noise_share_input": 0.842806,
+     "mid_noise_share_input": 0.691415,
+     "wiener_white": {
+      "flat_noise_var_before": 2.67471e-05,
+      "flat_noise_var_after": 1.20474e-08,
+      "flat_noise_reduction_db": 33.4639,
+      "hf_power_kept": 1.34558e-07,
+      "mid_power_kept": 0.0171861,
+      "edge_highpass_kept": 3.27566e-05,
+      "method_noise_ratio_flat": 1.17953,
+      "method_noise_ratio_edge": 1.22762
+     },
+     "gaussian": {
+      "flat_noise_var_before": 2.67471e-05,
+      "flat_noise_var_after": 6.11198e-07,
+      "flat_noise_reduction_db": 16.411,
+      "hf_power_kept": 2.76038e-05,
+      "mid_power_kept": 0.478822,
+      "edge_highpass_kept": 0.00153177,
+      "method_noise_ratio_flat": 1.07647,
+      "method_noise_ratio_edge": 1.10871
+     },
+     "butterworth": {
+      "flat_noise_var_before": 2.67471e-05,
+      "flat_noise_var_after": 5.62261e-08,
+      "flat_noise_reduction_db": 26.7734,
+      "hf_power_kept": 2.35141e-07,
+      "mid_power_kept": 0.113411,
+      "edge_highpass_kept": 3.09128e-05,
+      "method_noise_ratio_flat": 1.15559,
+      "method_noise_ratio_edge": 1.19643
+     },
+     "nlm": {
+      "flat_noise_var_before": 2.67471e-05,
+      "flat_noise_var_after": 4.13182e-08,
+      "flat_noise_reduction_db": 28.1114,
+      "hf_power_kept": 0.00200058,
+      "mid_power_kept": 0.0259688,
+      "edge_highpass_kept": 0.00280529,
+      "method_noise_ratio_flat": 1.09616,
+      "method_noise_ratio_edge": 1.11428
+     }
+    },
+    "B": {
+     "noise_sigma2": 1.83693e-05,
+     "butterworth_cutoff": 0.105469,
+     "hf_noise_share_input": 0.753621,
+     "mid_noise_share_input": 0.476786,
+     "wiener_white": {
+      "flat_noise_var_before": 1.75943e-05,
+      "flat_noise_var_after": 1.14629e-08,
+      "flat_noise_reduction_db": 31.8608,
+      "hf_power_kept": 8.98397e-05,
+      "mid_power_kept": 0.0152331,
+      "edge_highpass_kept": 0.000100087,
+      "method_noise_ratio_flat": 1.39074,
+      "method_noise_ratio_edge": 1.32997
+     },
+     "gaussian": {
+      "flat_noise_var_before": 1.75943e-05,
+      "flat_noise_var_after": 5.45963e-07,
+      "flat_noise_reduction_db": 15.0821,
+      "hf_power_kept": 2.79346e-05,
+      "mid_power_kept": 0.466215,
+      "edge_highpass_kept": 0.0018477,
+      "method_noise_ratio_flat": 1.24864,
+      "method_noise_ratio_edge": 1.1924
+     },
+     "butterworth": {
+      "flat_noise_var_before": 1.75943e-05,
+      "flat_noise_var_after": 5.18406e-07,
+      "flat_noise_reduction_db": 15.307,
+      "hf_power_kept": 7.83366e-05,
+      "mid_power_kept": 0.515646,
+      "edge_highpass_kept": 0.00133151,
+      "method_noise_ratio_flat": 1.25499,
+      "method_noise_ratio_edge": 1.19863
+     },
+     "nlm": {
+      "flat_noise_var_before": 1.75943e-05,
+      "flat_noise_var_after": 4.04748e-08,
+      "flat_noise_reduction_db": 26.3819,
+      "hf_power_kept": 0.00467918,
+      "mid_power_kept": 0.0213796,
+      "edge_highpass_kept": 0.00319862,
+      "method_noise_ratio_flat": 1.2508,
+      "method_noise_ratio_edge": 1.20173
+     }
+    },
+    "G2": {
+     "noise_sigma2": 2.88134e-05,
+     "butterworth_cutoff": 0.0585938,
+     "hf_noise_share_input": 0.822977,
+     "mid_noise_share_input": 0.68518,
+     "wiener_white": {
+      "flat_noise_var_before": 2.68514e-05,
+      "flat_noise_var_after": 8.4521e-09,
+      "flat_noise_reduction_db": 35.02,
+      "hf_power_kept": 1.67202e-05,
+      "mid_power_kept": 0.00980807,
+      "edge_highpass_kept": 3.06803e-05,
+      "method_noise_ratio_flat": 1.21493,
+      "method_noise_ratio_edge": 1.25728
+     },
+     "gaussian": {
+      "flat_noise_var_before": 2.68514e-05,
+      "flat_noise_var_after": 6.0723e-07,
+      "flat_noise_reduction_db": 16.4561,
+      "hf_power_kept": 2.76089e-05,
+      "mid_power_kept": 0.48283,
+      "edge_highpass_kept": 0.00169884,
+      "method_noise_ratio_flat": 1.11251,
+      "method_noise_ratio_edge": 1.11667
+     },
+     "butterworth": {
+      "flat_noise_var_before": 2.68514e-05,
+      "flat_noise_var_after": 9.27214e-08,
+      "flat_noise_reduction_db": 24.6179,
+      "hf_power_kept": 7.353e-07,
+      "mid_power_kept": 0.168116,
+      "edge_highpass_kept": 7.35667e-05,
+      "method_noise_ratio_flat": 1.18179,
+      "method_noise_ratio_edge": 1.20339
+     },
+     "nlm": {
+      "flat_noise_var_before": 2.68514e-05,
+      "flat_noise_var_after": 4.29211e-08,
+      "flat_noise_reduction_db": 27.963,
+      "hf_power_kept": 0.00293796,
+      "mid_power_kept": 0.0396924,
+      "edge_highpass_kept": 0.00774073,
+      "method_noise_ratio_flat": 1.12144,
+      "method_noise_ratio_edge": 1.11704
+     }
+    }
+   }
+  },
+  "extra_04": {
+   "description": "striped traffic cone",
+   "edge_pixels": 9831,
+   "flat_pixels": 32768,
+   "hf_noise_share_input": 0.865749,
+   "mid_noise_share_input": 0.338387,
+   "largest_flat_noise_reduction": "nlm",
+   "summary_mean_over_planes": {
+    "wiener_white": {
+     "flat_noise_var_before": 2.30888e-05,
+     "flat_noise_var_after": 6.83006e-08,
+     "flat_noise_reduction_db": 25.9325,
+     "hf_power_kept": 6.43652e-06,
+     "mid_power_kept": 0.295579,
+     "edge_highpass_kept": 0.000337678,
+     "method_noise_ratio_flat": 1.19602,
+     "method_noise_ratio_edge": 1.30242
+    },
+    "gaussian": {
+     "flat_noise_var_before": 2.30888e-05,
+     "flat_noise_var_after": 5.61816e-07,
+     "flat_noise_reduction_db": 16.1467,
+     "hf_power_kept": 2.88877e-05,
+     "mid_power_kept": 0.594334,
+     "edge_highpass_kept": 0.00327263,
+     "method_noise_ratio_flat": 1.09636,
+     "method_noise_ratio_edge": 1.1113
+    },
+    "butterworth": {
+     "flat_noise_var_before": 2.30888e-05,
+     "flat_noise_var_after": 3.9903e-07,
+     "flat_noise_reduction_db": 18.5267,
+     "hf_power_kept": 7.02274e-05,
+     "mid_power_kept": 0.582574,
+     "edge_highpass_kept": 0.00218514,
+     "method_noise_ratio_flat": 1.11923,
+     "method_noise_ratio_edge": 1.14579
+    },
+    "nlm": {
+     "flat_noise_var_before": 2.30888e-05,
+     "flat_noise_var_after": 2.75949e-08,
+     "flat_noise_reduction_db": 29.2597,
+     "hf_power_kept": 0.00699513,
+     "mid_power_kept": 0.330845,
+     "edge_highpass_kept": 0.0248943,
+     "method_noise_ratio_flat": 1.11373,
+     "method_noise_ratio_edge": 1.03787
+    }
+   },
+   "planes": {
+    "R": {
+     "noise_sigma2": 2.90143e-05,
+     "butterworth_cutoff": 0.0742188,
+     "hf_noise_share_input": 0.850465,
+     "mid_noise_share_input": 0.463841,
+     "wiener_white": {
+      "flat_noise_var_before": 2.06061e-05,
+      "flat_noise_var_after": 2.09175e-08,
+      "flat_noise_reduction_db": 29.9349,
+      "hf_power_kept": 1.27351e-06,
+      "mid_power_kept": 0.193594,
+      "edge_highpass_kept": 6.78589e-05,
+      "method_noise_ratio_flat": 1.19621,
+      "method_noise_ratio_edge": 1.23777
+     },
+     "gaussian": {
+      "flat_noise_var_before": 2.06061e-05,
+      "flat_noise_var_after": 4.70912e-07,
+      "flat_noise_reduction_db": 16.4106,
+      "hf_power_kept": 2.85569e-05,
+      "mid_power_kept": 0.568982,
+      "edge_highpass_kept": 0.00223204,
+      "method_noise_ratio_flat": 1.10366,
+      "method_noise_ratio_edge": 1.07528
+     },
+     "butterworth": {
+      "flat_noise_var_before": 2.06061e-05,
+      "flat_noise_var_after": 1.52486e-07,
+      "flat_noise_reduction_db": 21.3077,
+      "hf_power_kept": 4.98326e-06,
+      "mid_power_kept": 0.422605,
+      "edge_highpass_kept": 0.000431165,
+      "method_noise_ratio_flat": 1.15327,
+      "method_noise_ratio_edge": 1.14593
+     },
+     "nlm": {
+      "flat_noise_var_before": 2.06061e-05,
+      "flat_noise_var_after": 2.63082e-08,
+      "flat_noise_reduction_db": 28.939,
+      "hf_power_kept": 0.00422098,
+      "mid_power_kept": 0.157664,
+      "edge_highpass_kept": 0.00677065,
+      "method_noise_ratio_flat": 1.10895,
+      "method_noise_ratio_edge": 1.04883
+     }
+    },
+    "G1": {
+     "noise_sigma2": 3.6712e-05,
+     "butterworth_cutoff": 0.0820312,
+     "hf_noise_share_input": 0.884515,
+     "mid_noise_share_input": 0.29204,
+     "wiener_white": {
+      "flat_noise_var_before": 2.47651e-05,
+      "flat_noise_var_after": 6.95662e-08,
+      "flat_noise_reduction_db": 25.5144,
+      "hf_power_kept": 2.18277e-31,
+      "mid_power_kept": 0.37331,
+      "edge_highpass_kept": 0.000349196,
+      "method_noise_ratio_flat": 1.18158,
+      "method_noise_ratio_edge": 1.23803
+     },
+     "gaussian": {
+      "flat_noise_var_before": 2.47651e-05,
+      "flat_noise_var_after": 5.33369e-07,
+      "flat_noise_reduction_db": 16.6681,
+      "hf_power_kept": 2.8783e-05,
+      "mid_power_kept": 0.632623,
+      "edge_highpass_kept": 0.00338513,
+      "method_noise_ratio_flat": 1.08739,
+      "method_noise_ratio_edge": 1.05164
+     },
+     "butterworth": {
+      "flat_noise_var_before": 2.47651e-05,
+      "flat_noise_var_after": 2.33196e-07,
+      "flat_noise_reduction_db": 20.2612,
+      "hf_power_kept": 1.11602e-05,
+      "mid_power_kept": 0.576822,
+      "edge_highpass_kept": 0.00118961,
+      "method_noise_ratio_flat": 1.12968,
+      "method_noise_ratio_edge": 1.12043
+     },
+     "nlm": {
+      "flat_noise_var_before": 2.47651e-05,
+      "flat_noise_var_after": 2.3415e-08,
+      "flat_noise_reduction_db": 30.2435,
+      "hf_power_kept": 0.00555457,
+      "mid_power_kept": 0.419841,
+      "edge_highpass_kept": 0.0161031,
+      "method_noise_ratio_flat": 1.11113,
+      "method_noise_ratio_edge": 0.967298
+     }
+    },
+    "B": {
+     "noise_sigma2": 2.9585e-05,
+     "butterworth_cutoff": 0.121094,
+     "hf_noise_share_input": 0.837706,
+     "mid_noise_share_input": 0.308138,
+     "wiener_white": {
+      "flat_noise_var_before": 2.10592e-05,
+      "flat_noise_var_after": 1.06696e-07,
+      "flat_noise_reduction_db": 22.953,
+      "hf_power_kept": 1.63039e-05,
+      "mid_power_kept": 0.248264,
+      "edge_highpass_kept": 0.000549207,
+      "method_noise_ratio_flat": 1.24383,
+      "method_noise_ratio_edge": 1.49995
+     },
+     "gaussian": {
+      "flat_noise_var_before": 2.10592e-05,
+      "flat_noise_var_after": 6.4271e-07,
+      "flat_noise_reduction_db": 15.1543,
+      "hf_power_kept": 2.97994e-05,
+      "mid_power_kept": 0.552379,
+      "edge_highpass_kept": 0.00398332,
+      "method_noise_ratio_flat": 1.12426,
+      "method_noise_ratio_edge": 1.2715
+     },
+     "butterworth": {
+      "flat_noise_var_before": 2.10592e-05,
+      "flat_noise_var_after": 8.54096e-07,
+      "flat_noise_reduction_db": 13.9194,
+      "hf_power_kept": 0.000242071,
+      "mid_power_kept": 0.715273,
+      "edge_highpass_kept": 0.00544481,
+      "method_noise_ratio_flat": 1.09492,
+      "method_noise_ratio_edge": 1.22321
+     },
+     "nlm": {
+      "flat_noise_var_before": 2.10592e-05,
+      "flat_noise_var_after": 3.53658e-08,
+      "flat_noise_reduction_db": 27.7486,
+      "hf_power_kept": 0.0108573,
+      "mid_power_kept": 0.328902,
+      "edge_highpass_kept": 0.0587781,
+      "method_noise_ratio_flat": 1.13865,
+      "method_noise_ratio_edge": 1.16354
+     }
+    },
+    "G2": {
+     "noise_sigma2": 3.80882e-05,
+     "butterworth_cutoff": 0.0898438,
+     "hf_noise_share_input": 0.890309,
+     "mid_noise_share_input": 0.28953,
+     "wiener_white": {
+      "flat_noise_var_before": 2.59247e-05,
+      "flat_noise_var_after": 7.60231e-08,
+      "flat_noise_reduction_db": 25.3277,
+      "hf_power_kept": 8.16866e-06,
+      "mid_power_kept": 0.36715,
+      "edge_highpass_kept": 0.000384448,
+      "method_noise_ratio_flat": 1.16244,
+      "method_noise_ratio_edge": 1.23391
+     },
+     "gaussian": {
+      "flat_noise_var_before": 2.59247e-05,
+      "flat_noise_var_after": 6.00271e-07,
+      "flat_noise_reduction_db": 16.3537,
+      "hf_power_kept": 2.84115e-05,
+      "mid_power_kept": 0.623352,
+      "edge_highpass_kept": 0.00349004,
+      "method_noise_ratio_flat": 1.07013,
+      "method_noise_ratio_edge": 1.04677
+     },
+     "butterworth": {
+      "flat_noise_var_before": 2.59247e-05,
+      "flat_noise_var_after": 3.5634e-07,
+      "flat_noise_reduction_db": 18.6185,
+      "hf_power_kept": 2.26948e-05,
+      "mid_power_kept": 0.615596,
+      "edge_highpass_kept": 0.00167497,
+      "method_noise_ratio_flat": 1.09905,
+      "method_noise_ratio_edge": 1.09359
+     },
+     "nlm": {
+      "flat_noise_var_before": 2.59247e-05,
+      "flat_noise_var_after": 2.52906e-08,
+      "flat_noise_reduction_db": 30.1076,
+      "hf_power_kept": 0.0073476,
+      "mid_power_kept": 0.416974,
+      "edge_highpass_kept": 0.0179252,
+      "method_noise_ratio_flat": 1.0962,
+      "method_noise_ratio_edge": 0.97182
+     }
+    }
+   }
+  },
+  "extra_05": {
+   "description": "wet pavement",
+   "edge_pixels": 9831,
+   "flat_pixels": 32768,
+   "hf_noise_share_input": 0.799793,
+   "mid_noise_share_input": 0.714325,
+   "largest_flat_noise_reduction": "butterworth",
+   "summary_mean_over_planes": {
+    "wiener_white": {
+     "flat_noise_var_before": 2.10305e-05,
+     "flat_noise_var_after": 1.8957e-09,
+     "flat_noise_reduction_db": 43.316,
+     "hf_power_kept": 1.14177e-05,
+     "mid_power_kept": 0.000876684,
+     "edge_highpass_kept": 1.41968e-05,
+     "method_noise_ratio_flat": 1.24753,
+     "method_noise_ratio_edge": 1.28091
+    },
+    "gaussian": {
+     "flat_noise_var_before": 2.10305e-05,
+     "flat_noise_var_after": 4.89211e-07,
+     "flat_noise_reduction_db": 16.2801,
+     "hf_power_kept": 2.79699e-05,
+     "mid_power_kept": 0.442536,
+     "edge_highpass_kept": 0.00151861,
+     "method_noise_ratio_flat": 1.13713,
+     "method_noise_ratio_edge": 1.16348
+    },
+    "butterworth": {
+     "flat_noise_var_before": 2.10305e-05,
+     "flat_noise_var_after": 3.05444e-10,
+     "flat_noise_reduction_db": 48.3603,
+     "hf_power_kept": 1.13179e-10,
+     "mid_power_kept": 0.000481912,
+     "edge_highpass_kept": 9.13706e-08,
+     "method_noise_ratio_flat": 1.24555,
+     "method_noise_ratio_edge": 1.27783
+    },
+    "nlm": {
+     "flat_noise_var_before": 2.10305e-05,
+     "flat_noise_var_after": 3.58551e-08,
+     "flat_noise_reduction_db": 27.6223,
+     "hf_power_kept": 0.00239289,
+     "mid_power_kept": 0.0136069,
+     "edge_highpass_kept": 0.00264128,
+     "method_noise_ratio_flat": 1.14559,
+     "method_noise_ratio_edge": 1.16756
+    }
+   },
+   "planes": {
+    "R": {
+     "noise_sigma2": 1.78368e-05,
+     "butterworth_cutoff": 0.0195312,
+     "hf_noise_share_input": 0.770873,
+     "mid_noise_share_input": 0.728112,
+     "wiener_white": {
+      "flat_noise_var_before": 1.69625e-05,
+      "flat_noise_var_after": 4.16488e-10,
+      "flat_noise_reduction_db": 46.0989,
+      "hf_power_kept": 2.62521e-05,
+      "mid_power_kept": 1.00422e-05,
+      "edge_highpass_kept": 1.69318e-05,
+      "method_noise_ratio_flat": 1.28738,
+      "method_noise_ratio_edge": 1.34011
+     },
+     "gaussian": {
+      "flat_noise_var_before": 1.69625e-05,
+      "flat_noise_var_after": 3.90646e-07,
+      "flat_noise_reduction_db": 16.3771,
+      "hf_power_kept": 2.80124e-05,
+      "mid_power_kept": 0.440824,
+      "edge_highpass_kept": 0.00148287,
+      "method_noise_ratio_flat": 1.18112,
+      "method_noise_ratio_edge": 1.219
+     },
+     "butterworth": {
+      "flat_noise_var_before": 1.69625e-05,
+      "flat_noise_var_after": 2.22687e-10,
+      "flat_noise_reduction_db": 48.818,
+      "hf_power_kept": 1.12609e-10,
+      "mid_power_kept": 0.000476842,
+      "edge_highpass_kept": 8.14295e-08,
+      "method_noise_ratio_flat": 1.28502,
+      "method_noise_ratio_edge": 1.33527
+     },
+     "nlm": {
+      "flat_noise_var_before": 1.69625e-05,
+      "flat_noise_var_after": 2.96377e-08,
+      "flat_noise_reduction_db": 27.5765,
+      "hf_power_kept": 0.00235573,
+      "mid_power_kept": 0.0128967,
+      "edge_highpass_kept": 0.00265647,
+      "method_noise_ratio_flat": 1.18028,
+      "method_noise_ratio_edge": 1.21535
+     }
+    },
+    "G1": {
+     "noise_sigma2": 2.56829e-05,
+     "butterworth_cutoff": 0.0195312,
+     "hf_noise_share_input": 0.834588,
+     "mid_noise_share_input": 0.81645,
+     "wiener_white": {
+      "flat_noise_var_before": 2.50778e-05,
+      "flat_noise_var_after": 1.67111e-10,
+      "flat_noise_reduction_db": 51.7628,
+      "hf_power_kept": 7.47859e-07,
+      "mid_power_kept": 2.93284e-31,
+      "edge_highpass_kept": 1.73772e-06,
+      "method_noise_ratio_flat": 1.17916,
+      "method_noise_ratio_edge": 1.20903
+     },
+     "gaussian": {
+      "flat_noise_var_before": 2.50778e-05,
+      "flat_noise_var_after": 5.21581e-07,
+      "flat_noise_reduction_db": 16.8197,
+      "hf_power_kept": 2.76553e-05,
+      "mid_power_kept": 0.435523,
+      "edge_highpass_kept": 0.00144121,
+      "method_noise_ratio_flat": 1.07999,
+      "method_noise_ratio_edge": 1.10229
+     },
+     "butterworth": {
+      "flat_noise_var_before": 2.50778e-05,
+      "flat_noise_var_after": 3.2937e-10,
+      "flat_noise_reduction_db": 48.8161,
+      "hf_power_kept": 1.12369e-10,
+      "mid_power_kept": 0.000403639,
+      "edge_highpass_kept": 8.41446e-08,
+      "method_noise_ratio_flat": 1.1763,
+      "method_noise_ratio_edge": 1.20546
+     },
+     "nlm": {
+      "flat_noise_var_before": 2.50778e-05,
+      "flat_noise_var_after": 3.76954e-08,
+      "flat_noise_reduction_db": 28.23,
+      "hf_power_kept": 0.00184767,
+      "mid_power_kept": 0.0122275,
+      "edge_highpass_kept": 0.0019139,
+      "method_noise_ratio_flat": 1.09056,
+      "method_noise_ratio_edge": 1.11391
+     }
+    },
+    "B": {
+     "noise_sigma2": 1.72145e-05,
+     "butterworth_cutoff": 0.0195312,
+     "hf_noise_share_input": 0.764226,
+     "mid_noise_share_input": 0.508343,
+     "wiener_white": {
+      "flat_noise_var_before": 1.68026e-05,
+      "flat_noise_var_after": 3.43791e-09,
+      "flat_noise_reduction_db": 36.8908,
+      "hf_power_kept": 1.85389e-05,
+      "mid_power_kept": 0.00345712,
+      "edge_highpass_kept": 1.93914e-05,
+      "method_noise_ratio_flat": 1.32267,
+      "method_noise_ratio_edge": 1.36368
+     },
+     "gaussian": {
+      "flat_noise_var_before": 1.68026e-05,
+      "flat_noise_var_after": 5.15527e-07,
+      "flat_noise_reduction_db": 15.1313,
+      "hf_power_kept": 2.77517e-05,
+      "mid_power_kept": 0.453752,
+      "edge_highpass_kept": 0.00175855,
+      "method_noise_ratio_flat": 1.18811,
+      "method_noise_ratio_edge": 1.22534
+     },
+     "butterworth": {
+      "flat_noise_var_before": 1.68026e-05,
+      "flat_noise_var_after": 3.10444e-10,
+      "flat_noise_reduction_db": 47.3339,
+      "hf_power_kept": 1.1336e-10,
+      "mid_power_kept": 0.000543859,
+      "edge_highpass_kept": 1.0897e-07,
+      "method_noise_ratio_flat": 1.3221,
+      "method_noise_ratio_edge": 1.36278
+     },
+     "nlm": {
+      "flat_noise_var_before": 1.68026e-05,
+      "flat_noise_var_after": 3.65134e-08,
+      "flat_noise_reduction_db": 26.6292,
+      "hf_power_kept": 0.00346537,
+      "mid_power_kept": 0.0164206,
+      "edge_highpass_kept": 0.00397718,
+      "method_noise_ratio_flat": 1.20143,
+      "method_noise_ratio_edge": 1.22647
+     }
+    },
+    "G2": {
+     "noise_sigma2": 2.60864e-05,
+     "butterworth_cutoff": 0.0195312,
+     "hf_noise_share_input": 0.829486,
+     "mid_noise_share_input": 0.804396,
+     "wiener_white": {
+      "flat_noise_var_before": 2.5279e-05,
+      "flat_noise_var_after": 3.56129e-09,
+      "flat_noise_reduction_db": 38.5115,
+      "hf_power_kept": 1.31802e-07,
+      "mid_power_kept": 3.95788e-05,
+      "edge_highpass_kept": 1.87263e-05,
+      "method_noise_ratio_flat": 1.20089,
+      "method_noise_ratio_edge": 1.21084
+     },
+     "gaussian": {
+      "flat_noise_var_before": 2.5279e-05,
+      "flat_noise_var_after": 5.29092e-07,
+      "flat_noise_reduction_db": 16.7923,
+      "hf_power_kept": 2.84603e-05,
+      "mid_power_kept": 0.440045,
+      "edge_highpass_kept": 0.0013918,
+      "method_noise_ratio_flat": 1.09929,
+      "method_noise_ratio_edge": 1.10727
+     },
+     "butterworth": {
+      "flat_noise_var_before": 2.5279e-05,
+      "flat_noise_var_after": 3.59276e-10,
+      "flat_noise_reduction_db": 48.4733,
+      "hf_power_kept": 1.14377e-10,
+      "mid_power_kept": 0.000503309,
+      "edge_highpass_kept": 9.09385e-08,
+      "method_noise_ratio_flat": 1.19877,
+      "method_noise_ratio_edge": 1.20781
+     },
+     "nlm": {
+      "flat_noise_var_before": 2.5279e-05,
+      "flat_noise_var_after": 3.95739e-08,
+      "flat_noise_reduction_db": 28.0535,
+      "hf_power_kept": 0.0019028,
+      "mid_power_kept": 0.0128826,
+      "edge_highpass_kept": 0.00201756,
+      "method_noise_ratio_flat": 1.1101,
+      "method_noise_ratio_edge": 1.11452
+     }
+    }
+   }
+  },
+  "extra_06": {
+   "description": "brick pavement",
+   "edge_pixels": 9831,
+   "flat_pixels": 32768,
+   "hf_noise_share_input": 0.915578,
+   "mid_noise_share_input": 0.566961,
+   "largest_flat_noise_reduction": "wiener_white",
+   "summary_mean_over_planes": {
+    "wiener_white": {
+     "flat_noise_var_before": 5.24635e-05,
+     "flat_noise_var_after": 3.31237e-08,
+     "flat_noise_reduction_db": 32.9734,
+     "hf_power_kept": 2.96138e-06,
+     "mid_power_kept": 0.0379686,
+     "edge_highpass_kept": 1.58832e-05,
+     "method_noise_ratio_flat": 1.12231,
+     "method_noise_ratio_edge": 1.13417
+    },
+    "gaussian": {
+     "flat_noise_var_before": 5.24635e-05,
+     "flat_noise_var_after": 1.33273e-06,
+     "flat_noise_reduction_db": 15.9541,
+     "hf_power_kept": 2.77016e-05,
+     "mid_power_kept": 0.496711,
+     "edge_highpass_kept": 0.00167838,
+     "method_noise_ratio_flat": 1.0077,
+     "method_noise_ratio_edge": 1.01408
+    },
+    "butterworth": {
+     "flat_noise_var_before": 5.24635e-05,
+     "flat_noise_var_after": 3.32313e-07,
+     "flat_noise_reduction_db": 22.0522,
+     "hf_power_kept": 2.00723e-06,
+     "mid_power_kept": 0.248697,
+     "edge_highpass_kept": 0.000136429,
+     "method_noise_ratio_flat": 1.07324,
+     "method_noise_ratio_edge": 1.08049
+    },
+    "nlm": {
+     "flat_noise_var_before": 5.24635e-05,
+     "flat_noise_var_after": 8.15415e-08,
+     "flat_noise_reduction_db": 27.9855,
+     "hf_power_kept": 0.00156556,
+     "mid_power_kept": 0.0223945,
+     "edge_highpass_kept": 0.00186321,
+     "method_noise_ratio_flat": 1.05059,
+     "method_noise_ratio_edge": 1.04994
+    }
+   },
+   "planes": {
+    "R": {
+     "noise_sigma2": 5.46221e-05,
+     "butterworth_cutoff": 0.0664062,
+     "hf_noise_share_input": 0.933092,
+     "mid_noise_share_input": 0.602447,
+     "wiener_white": {
+      "flat_noise_var_before": 5.35052e-05,
+      "flat_noise_var_after": 2.72233e-08,
+      "flat_noise_reduction_db": 32.9346,
+      "hf_power_kept": 8.75958e-07,
+      "mid_power_kept": 0.0424096,
+      "edge_highpass_kept": 1.01295e-05,
+      "method_noise_ratio_flat": 1.0872,
+      "method_noise_ratio_edge": 1.08643
+     },
+     "gaussian": {
+      "flat_noise_var_before": 5.35052e-05,
+      "flat_noise_var_after": 1.28066e-06,
+      "flat_noise_reduction_db": 16.2096,
+      "hf_power_kept": 2.73853e-05,
+      "mid_power_kept": 0.504783,
+      "edge_highpass_kept": 0.00164543,
+      "method_noise_ratio_flat": 0.981649,
+      "method_noise_ratio_edge": 0.971171
+     },
+     "butterworth": {
+      "flat_noise_var_before": 5.35052e-05,
+      "flat_noise_var_after": 3.20196e-07,
+      "flat_noise_reduction_db": 22.2298,
+      "hf_power_kept": 1.99687e-06,
+      "mid_power_kept": 0.260143,
+      "edge_highpass_kept": 0.00013764,
+      "method_noise_ratio_flat": 1.04119,
+      "method_noise_ratio_edge": 1.03302
+     },
+     "nlm": {
+      "flat_noise_var_before": 5.35052e-05,
+      "flat_noise_var_after": 7.96751e-08,
+      "flat_noise_reduction_db": 28.2707,
+      "hf_power_kept": 0.00131261,
+      "mid_power_kept": 0.0229491,
+      "edge_highpass_kept": 0.00166955,
+      "method_noise_ratio_flat": 1.02337,
+      "method_noise_ratio_edge": 1.01141
+     }
+    },
+    "G1": {
+     "noise_sigma2": 6.55974e-05,
+     "butterworth_cutoff": 0.0664062,
+     "hf_noise_share_input": 0.939527,
+     "mid_noise_share_input": 0.563595,
+     "wiener_white": {
+      "flat_noise_var_before": 6.50533e-05,
+      "flat_noise_var_after": 4.41623e-08,
+      "flat_noise_reduction_db": 31.6822,
+      "hf_power_kept": 2.46244e-31,
+      "mid_power_kept": 0.0528023,
+      "edge_highpass_kept": 1.38387e-05,
+      "method_noise_ratio_flat": 1.09388,
+      "method_noise_ratio_edge": 1.08855
+     },
+     "gaussian": {
+      "flat_noise_var_before": 6.50533e-05,
+      "flat_noise_var_after": 1.64916e-06,
+      "flat_noise_reduction_db": 15.9601,
+      "hf_power_kept": 2.77613e-05,
+      "mid_power_kept": 0.514455,
+      "edge_highpass_kept": 0.00168324,
+      "method_noise_ratio_flat": 0.982232,
+      "method_noise_ratio_edge": 0.973429
+     },
+     "butterworth": {
+      "flat_noise_var_before": 6.50533e-05,
+      "flat_noise_var_after": 4.07846e-07,
+      "flat_noise_reduction_db": 22.0277,
+      "hf_power_kept": 2.01268e-06,
+      "mid_power_kept": 0.270071,
+      "edge_highpass_kept": 0.00014437,
+      "method_noise_ratio_flat": 1.04553,
+      "method_noise_ratio_edge": 1.03735
+     },
+     "nlm": {
+      "flat_noise_var_before": 6.50533e-05,
+      "flat_noise_var_after": 1.00241e-07,
+      "flat_noise_reduction_db": 28.1223,
+      "hf_power_kept": 0.00132375,
+      "mid_power_kept": 0.0252365,
+      "edge_highpass_kept": 0.00159726,
+      "method_noise_ratio_flat": 1.02933,
+      "method_noise_ratio_edge": 1.01606
+     }
+    },
+    "B": {
+     "noise_sigma2": 2.48685e-05,
+     "butterworth_cutoff": 0.0664062,
+     "hf_noise_share_input": 0.835703,
+     "mid_noise_share_input": 0.558767,
+     "wiener_white": {
+      "flat_noise_var_before": 2.48495e-05,
+      "flat_noise_var_after": 5.56517e-09,
+      "flat_noise_reduction_db": 36.4984,
+      "hf_power_kept": 1.09696e-05,
+      "mid_power_kept": 0.00517186,
+      "edge_highpass_kept": 2.64383e-05,
+      "method_noise_ratio_flat": 1.23047,
+      "method_noise_ratio_edge": 1.25715
+     },
+     "gaussian": {
+      "flat_noise_var_before": 2.48495e-05,
+      "flat_noise_var_after": 6.42702e-07,
+      "flat_noise_reduction_db": 15.8731,
+      "hf_power_kept": 2.81445e-05,
+      "mid_power_kept": 0.456088,
+      "edge_highpass_kept": 0.00165621,
+      "method_noise_ratio_flat": 1.09874,
+      "method_noise_ratio_edge": 1.13291
+     },
+     "butterworth": {
+      "flat_noise_var_before": 2.48495e-05,
+      "flat_noise_var_after": 1.46053e-07,
+      "flat_noise_reduction_db": 22.3081,
+      "hf_power_kept": 2.01778e-06,
+      "mid_power_kept": 0.198607,
+      "edge_highpass_kept": 0.000110726,
+      "method_noise_ratio_flat": 1.1754,
+      "method_noise_ratio_edge": 1.20557
+     },
+     "nlm": {
+      "flat_noise_var_before": 2.48495e-05,
+      "flat_noise_var_after": 4.58125e-08,
+      "flat_noise_reduction_db": 27.3433,
+      "hf_power_kept": 0.0023954,
+      "mid_power_kept": 0.0178052,
+      "edge_highpass_kept": 0.00262341,
+      "method_noise_ratio_flat": 1.13194,
+      "method_noise_ratio_edge": 1.14595
+     }
+    },
+    "G2": {
+     "noise_sigma2": 6.75684e-05,
+     "butterworth_cutoff": 0.0664062,
+     "hf_noise_share_input": 0.953988,
+     "mid_noise_share_input": 0.543034,
+     "wiener_white": {
+      "flat_noise_var_before": 6.64459e-05,
+      "flat_noise_var_after": 5.55439e-08,
+      "flat_noise_reduction_db": 30.7783,
+      "hf_power_kept": 3.60994e-31,
+      "mid_power_kept": 0.0514906,
+      "edge_highpass_kept": 1.31265e-05,
+      "method_noise_ratio_flat": 1.0777,
+      "method_noise_ratio_edge": 1.10456
+     },
+     "gaussian": {
+      "flat_noise_var_before": 6.64459e-05,
+      "flat_noise_var_after": 1.7584e-06,
+      "flat_noise_reduction_db": 15.7735,
+      "hf_power_kept": 2.75154e-05,
+      "mid_power_kept": 0.511519,
+      "edge_highpass_kept": 0.00172864,
+      "method_noise_ratio_flat": 0.968162,
+      "method_noise_ratio_edge": 0.978833
+     },
+     "butterworth": {
+      "flat_noise_var_before": 6.64459e-05,
+      "flat_noise_var_after": 4.55155e-07,
+      "flat_noise_reduction_db": 21.6431,
+      "hf_power_kept": 2.00161e-06,
+      "mid_power_kept": 0.265969,
+      "edge_highpass_kept": 0.00015298,
+      "method_noise_ratio_flat": 1.03085,
+      "method_noise_ratio_edge": 1.04603
+     },
+     "nlm": {
+      "flat_noise_var_before": 6.64459e-05,
+      "flat_noise_var_after": 1.00438e-07,
+      "flat_noise_reduction_db": 28.2057,
+      "hf_power_kept": 0.00123048,
+      "mid_power_kept": 0.0235871,
+      "edge_highpass_kept": 0.00156261,
+      "method_noise_ratio_flat": 1.01772,
+      "method_noise_ratio_edge": 1.02633
+     }
+    }
+   }
+  }
+ }
+}

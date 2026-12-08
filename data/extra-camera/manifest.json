@@ -1,0 +1,158 @@
+{
+  "source": "Night photos taken with a Sony ILCE-7RM5 (alpha 7R V) at ISO 10000; six crops of 512 x 512 sensor pixels, four Bayer planes each.",
+  "license": "CC BY 4.0",
+  "credit": "anonymous photographer, used with permission",
+  "note": "The crops show no people, plates, phone numbers, readable text or logos. The full photos are not published. There is no long-exposure reference: these crops support only no-reference, exploratory measurements.",
+  "planes_order": [
+    "R",
+    "G1",
+    "B",
+    "G2"
+  ],
+  "crops": [
+    {
+      "file": "extra_01.bin",
+      "crop_id": "extra_01",
+      "description": "traffic cone and asphalt",
+      "camera": "Sony ILCE-7RM5 (alpha 7R V)",
+      "iso": 10000,
+      "exposure_s": 0.001,
+      "f_number": 2.8,
+      "black_levels": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16380.0,
+      "cfa_pattern": "RGGB",
+      "shape": [
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "sha256": "afeafd0d00e9a5cc1098cf3198d1a17281471397f3ac8c464b55de26934a690a"
+    },
+    {
+      "file": "extra_02.bin",
+      "crop_id": "extra_02",
+      "description": "building wall",
+      "camera": "Sony ILCE-7RM5 (alpha 7R V)",
+      "iso": 10000,
+      "exposure_s": 0.001,
+      "f_number": 2.8,
+      "black_levels": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16380.0,
+      "cfa_pattern": "RGGB",
+      "shape": [
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "sha256": "02c551f18c6fcbfbf28e08b1fb3526656895f4f623921526645b24ffe9822bef"
+    },
+    {
+      "file": "extra_03.bin",
+      "crop_id": "extra_03",
+      "description": "asphalt",
+      "camera": "Sony ILCE-7RM5 (alpha 7R V)",
+      "iso": 10000,
+      "exposure_s": 0.001,
+      "f_number": 2.8,
+      "black_levels": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16380.0,
+      "cfa_pattern": "RGGB",
+      "shape": [
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "sha256": "42cdb7463a3d823fc8778491469e454b67adc66e198e7b80ba762b79b7a9a994"
+    },
+    {
+      "file": "extra_04.bin",
+      "crop_id": "extra_04",
+      "description": "striped traffic cone",
+      "camera": "Sony ILCE-7RM5 (alpha 7R V)",
+      "iso": 10000,
+      "exposure_s": 0.001,
+      "f_number": 2.8,
+      "black_levels": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16380.0,
+      "cfa_pattern": "RGGB",
+      "shape": [
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "sha256": "659d94f214b7acdb633577564acc8e4161a0e2a7156ee7819c1a5d76198270ad"
+    },
+    {
+      "file": "extra_05.bin",
+      "crop_id": "extra_05",
+      "description": "wet pavement",
+      "camera": "Sony ILCE-7RM5 (alpha 7R V)",
+      "iso": 10000,
+      "exposure_s": 0.001,
+      "f_number": 2.8,
+      "black_levels": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16380.0,
+      "cfa_pattern": "RGGB",
+      "shape": [
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "sha256": "db0a9d09039dd2a7df59b501764bff161fb12fecc322528b73513408c3101ec0"
+    },
+    {
+      "file": "extra_06.bin",
+      "crop_id": "extra_06",
+      "description": "brick pavement",
+      "camera": "Sony ILCE-7RM5 (alpha 7R V)",
+      "iso": 10000,
+      "exposure_s": 0.001,
+      "f_number": 2.8,
+      "black_levels": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16380.0,
+      "cfa_pattern": "RGGB",
+      "shape": [
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "sha256": "a5413df4eca2d4223c6f791ce49b816a8fe45da6c2c87f2be0f13d39606f662d"
+    }
+  ]
+}

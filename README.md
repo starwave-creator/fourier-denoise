@@ -19,7 +19,7 @@ It does not:
 
 - run BM3D or learned denoisers (their published figures are quoted for orientation and are not comparable);
 - process JPEG or other already processed images;
-- claim anything about other cameras: all crops come from one Sony α7S II.
+- claim anything about other cameras: all crops of the study come from one Sony α7S II (a second camera appears only in an exploratory check without a reference, below).
 
 ## Results
 
@@ -47,6 +47,14 @@ Hypotheses (from `results/verdicts.json`):
 | H3 | Non-local means and wavelets beat the Fourier filters in edge zones. | partially supported |
 | H4 | The parameter chosen with SURE stays within 0.5 dB of the oracle. | not supported |
 | H5 | The real sensor noise is not white (the residual spectrum is not flat). | supported |
+
+## Real noise from a second camera
+
+An exploratory check, added after the study and outside the pre-registered analysis (`PROTOCOL.md`, deviation D3): six crops of real sensor noise from a Sony α7R V at ISO 10000 and 1/1000 s (`data/extra-camera/`, see `DATA.md`), filtered in the linear domain with Wiener (white noise, alpha 3), the Gaussian low-pass (sigma 1.7), Butterworth (physical cut, order 2) and non-local means (leave-one-scene-out choice). There is no reference image, so there is no PSNR or SSIM, only no-reference measures in `results/extra_camera/`.
+
+![Second camera, crop extra_04: noisy input, Wiener, Gaussian low-pass, Butterworth and non-local means](results/extra_camera/fig_extra_04.svg)
+
+What it shows, honestly: this input is mostly noise, since the estimated noise explains 80 % to 96 % of the high-frequency power (and probably more, since the estimate tends to run low at these photon counts). Every filter removes most of the noise in flat areas (16 to 52 dB less noise variance, depending on filter and crop). The filter that removes the most, Wiener with alpha 3, does so by blurring heavily. Non-local means is the only one that keeps the edges sharp to the eye, and the Gaussian low-pass leaves blotchy noise. Without a reference these measures mix noise and detail, so they do not rank the methods. `python tools/extra_camera_denoise.py` recomputes the files; to rebuild the crops you need the private raw files, which are not published.
 
 ## Installation
 
@@ -108,7 +116,7 @@ It reads the Bayer planes and the black level from the file, estimates the Poiss
 
 - `PROTOCOL.md`: hypotheses, methods, grids, statistics and criteria, written before any result; deviations at the end, dated.
 - `fourier_denoise/`: the package (data, noise, filters, selection, metrics, statistics, figures and report).
-- `reproduce.py`: the single command; `tools/`: data check, data preparation, raw photo denoising, report rebuild (`build_report.py`) and a check of the public files.
+- `reproduce.py`: the single command; `tools/`: data check, data preparation, raw photo denoising, report rebuild (`build_report.py`), the second-camera crops and their exploratory analysis (`extra_camera_crops.py`, `extra_camera_denoise.py`) and a check of the public files.
 - `results/`: result files, figures and `SHA256SUMS.txt`; `report/`: the technical report (`report.tex`, `references.bib`, `data/` with the figure data, `report.pdf`, and an HTML preview).
 - `tests/`: unit tests.
 
@@ -124,4 +132,4 @@ Chen Chen, Qifeng Chen, Jia Xu and Vladlen Koltun, "Learning to See in the Dark,
 
 ## License
 
-Code: MIT License ([`LICENSE`](LICENSE)). Text, figures and report: CC BY 4.0 ([`LICENSE-docs`](LICENSE-docs)). The SID data and the images derived from them keep the dataset's own MIT License notice (see `DATA.md`).
+Code: MIT License ([`LICENSE`](LICENSE)). Text, figures and report: CC BY 4.0 ([`LICENSE-docs`](LICENSE-docs)). The SID data and the images derived from them keep the dataset's own MIT License notice (see `DATA.md`). The second-camera crops in `data/extra-camera/` and the figures in `results/extra_camera/` are CC BY 4.0, credit: anonymous photographer, used with permission.
