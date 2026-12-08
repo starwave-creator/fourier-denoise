@@ -1,0 +1,20 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Diego Ramos Lama
+
+The texts (README.md, PROTOCOL.md, DATA.md), the figures in results/figures/
+that are made from code and the report in report/ are licensed under the
+Creative Commons Attribution 4.0 International License.
+
+You are free to share and adapt this material for any purpose, even
+commercially, as long as you give appropriate credit, provide a link to the
+license and indicate if changes were made.
+
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Exception: the images in results/figures/visual_*.png and the real-data
+figures of the report are derived from crops of the SID dataset. They keep the
+attribution and license notice of SID given in DATA.md.
+
+Suggested credit: Diego Ramos Lama, "Fourier-domain denoising of low-light raw
+images: a pre-registered comparison on SID crops," technical report, 2026.

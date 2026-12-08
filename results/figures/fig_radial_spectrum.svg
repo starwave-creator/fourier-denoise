@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 250" width="360" height="250" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Radial power spectrum of the input, the reference and the noise, with the physical cut</title>
+<desc id="d">Example crop 10217_x300_4 (ISO 8000, G1 plane, VST domain). The physical cut is at rho = 0.043.</desc>
+<rect width="360" height="250" fill="#ffffff"/>
+<line x1="50" y1="195" x2="340" y2="195" stroke="#e7e7e7" stroke-width="0.6"/>
+<text x="47" y="197.8" font-size="8" text-anchor="end" fill="#666666">1e-4</text>
+<line x1="50" y1="175" x2="340" y2="175" stroke="#e7e7e7" stroke-width="0.6"/>
+<text x="47" y="177.8" font-size="8" text-anchor="end" fill="#666666">1e-3</text>
+<line x1="50" y1="155" x2="340" y2="155" stroke="#e7e7e7" stroke-width="0.6"/>
+<text x="47" y="157.8" font-size="8" text-anchor="end" fill="#666666">0.01</text>
+<line x1="50" y1="135" x2="340" y2="135" stroke="#e7e7e7" stroke-width="0.6"/>
+<text x="47" y="137.8" font-size="8" text-anchor="end" fill="#666666">0.1</text>
+<line x1="50" y1="115" x2="340" y2="115" stroke="#e7e7e7" stroke-width="0.6"/>
+<text x="47" y="117.8" font-size="8" text-anchor="end" fill="#666666">1</text>
+<line x1="50" y1="95" x2="340" y2="95" stroke="#e7e7e7" stroke-width="0.6"/>
+<text x="47" y="97.8" font-size="8" text-anchor="end" fill="#666666">10</text>
+<line x1="50" y1="75" x2="340" y2="75" stroke="#e7e7e7" stroke-width="0.6"/>
+<text x="47" y="77.8" font-size="8" text-anchor="end" fill="#666666">100</text>
+<line x1="50" y1="55" x2="340" y2="55" stroke="#e7e7e7" stroke-width="0.6"/>
+<text x="47" y="57.8" font-size="8" text-anchor="end" fill="#666666">1e3</text>
+<line x1="50" y1="35" x2="340" y2="35" stroke="#e7e7e7" stroke-width="0.6"/>
+<text x="47" y="37.8" font-size="8" text-anchor="end" fill="#666666">1e4</text>
+<line x1="50" y1="15" x2="340" y2="15" stroke="#e7e7e7" stroke-width="0.6"/>
+<text x="47" y="17.8" font-size="8" text-anchor="end" fill="#666666">1e5</text>
+<line x1="50" y1="195" x2="50" y2="198" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="50" y="206" font-size="8" text-anchor="middle" fill="#666666">0</text>
+<line x1="108" y1="195" x2="108" y2="198" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="108" y="206" font-size="8" text-anchor="middle" fill="#666666">0.1</text>
+<line x1="166" y1="195" x2="166" y2="198" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="166" y="206" font-size="8" text-anchor="middle" fill="#666666">0.2</text>
+<line x1="224" y1="195" x2="224" y2="198" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="224" y="206" font-size="8" text-anchor="middle" fill="#666666">0.3</text>
+<line x1="282" y1="195" x2="282" y2="198" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="282" y="206" font-size="8" text-anchor="middle" fill="#666666">0.4</text>
+<line x1="340" y1="195" x2="340" y2="198" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="340" y="206" font-size="8" text-anchor="middle" fill="#666666">0.5</text>
+<line x1="50" y1="195" x2="340" y2="195" stroke="#c2c2c2" stroke-width="0.8"/>
+<line x1="50" y1="15" x2="50" y2="195" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="195" y="217" font-size="8" text-anchor="middle" fill="#666666">radial frequency rho (cycles per plane pixel)</text>
+<text x="20" y="105" font-size="8" text-anchor="middle" fill="#666666" transform="rotate(-90 20 105)">power (noise = 1)</text>
+<polyline points="52.27,30.44 56.8,91.71 61.33,97.68 65.86,102.23 70.39,105.11 74.92,112.35 79.45,111.94 83.98,113.04 88.52,113.43 93.05,114.51 97.58,115.35 102.11,115.18 106.64,114.99 111.17,114.51 115.7,116.34 120.23,115.16 124.77,115.43 129.3,116.94 133.83,116.96 138.36,116.06 142.89,116.03 147.42,115.37 151.95,116.78 156.48,117.31 161.02,116.52 165.55,116.04 170.08,116.91 174.61,116.85 179.14,115.73 183.67,117.27 188.2,116.55 192.73,116.56 197.27,116.95 201.8,117.1 206.33,116.9 210.86,115.95 215.39,116.45 219.92,117.06 224.45,117.69 228.98,116.66 233.52,116.54 238.05,117.19 242.58,116.46 247.11,116.74 251.64,116.76 256.17,117.05 260.7,117.3 265.23,117.39 269.77,117 274.3,116.61 278.83,116.21 283.36,116.8 287.89,117.02 292.42,117.18 296.95,116.79 301.48,116.81 306.02,117.35 310.55,117.33 315.08,116.05 319.61,116.41 324.14,116.29 328.67,116.75 333.2,116.99 337.73,116.6" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="52.27,29.38 56.8,92.85 61.33,99.3 65.86,104.47 70.39,107.78 74.92,118.08 79.45,120.94 83.98,122.07 88.52,123.29 93.05,128.8 97.58,131.82 102.11,131.55 106.64,133.68 111.17,135.91 115.7,139.47 120.23,138.12 124.77,138.4 129.3,139.93 133.83,140.75 138.36,144.37 142.89,144.2 147.42,145.99 151.95,148.21 156.48,149.53 161.02,152.9 165.55,153.22 170.08,155.42 174.61,155.78 179.14,159.32 183.67,159.39 188.2,161.15 192.73,165.14 197.27,166.23 201.8,166.52 206.33,168.13 210.86,169.34 215.39,169.94 219.92,170.7 224.45,171.8 228.98,172.75 233.52,173.97 238.05,173.89 242.58,174.82 247.11,175.75 251.64,175.56 256.17,174.85 260.7,175.82 265.23,176.3 269.77,176.09 274.3,176.9 278.83,177.02 283.36,177.58 287.89,177.19 292.42,178.13 296.95,177.81 301.48,177.83 306.02,178.07 310.55,177.57 315.08,177.81 319.61,177.83 324.14,178.75 328.67,178.95 333.2,178.99 337.73,178.06" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="50" y1="115" x2="340" y2="115" stroke="#666666" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="74.92" y1="15" x2="74.92" y2="195" stroke="#191919" stroke-width="1" stroke-dasharray="2 2"/>
+<text x="77.92" y="25" font-size="7.5" text-anchor="start" fill="#191919">physical cut 0.043</text>
+<line x1="50" y1="237.2" x2="64" y2="237.2" stroke="#257de0" stroke-width="2"/>
+<text x="68" y="240" font-size="8" text-anchor="start" fill="#191919">noisy input</text>
+<line x1="150" y1="237.2" x2="164" y2="237.2" stroke="#f47230" stroke-width="2"/>
+<text x="168" y="240" font-size="8" text-anchor="start" fill="#191919">reference (no noise)</text>
+<line x1="250" y1="237.2" x2="264" y2="237.2" stroke="#666666" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="268" y="240" font-size="8" text-anchor="start" fill="#191919">noise level</text>
+</svg>

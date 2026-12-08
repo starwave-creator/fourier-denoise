@@ -1,0 +1,224 @@
+{
+ "H1": {
+  "statement": "The Wiener filter with the measured noise spectrum beats the fixed cuts (ideal, Gaussian, Butterworth) in PSNR.",
+  "tests": {
+   "butterworth": {
+    "ci95": [
+     -0.6395947233,
+     0.004060408229
+    ],
+    "mean_db": -0.344781541,
+    "p": 0.04248046875,
+    "p_holm": 0.0849609375,
+    "rank_biserial": -0.6666666667,
+    "scenes": 12
+   },
+   "gaussian": {
+    "ci95": [
+     -0.5100932647,
+     0.2165417623
+    ],
+    "mean_db": -0.1734779086,
+    "p": 0.3803710938,
+    "p_holm": 0.3803710938,
+    "rank_biserial": -0.3076923077,
+    "scenes": 12
+   },
+   "ideal": {
+    "ci95": [
+     0.3706019703,
+     1.071673825
+    ],
+    "mean_db": 0.7034649552,
+    "p": 0.0009765625,
+    "p_holm": 0.0029296875,
+    "rank_biserial": 0.9743589744,
+    "scenes": 12
+   }
+  },
+  "verdict": "partially supported"
+ },
+ "H2": {
+  "statement": "The generalized Anscombe transform improves the Fourier filters, and more so at higher ISO.",
+  "tests": {
+   "butterworth": {
+    "ci95": [
+     -0.3898064142,
+     0.2812120474
+    ],
+    "mean_db": -0.06353482644,
+    "p": 0.6220703125,
+    "p_holm": 1.0,
+    "rank_biserial": -0.1794871795,
+    "scenes": 12
+   },
+   "gaussian": {
+    "ci95": [
+     -0.4202920445,
+     0.330102199
+    ],
+    "mean_db": -0.06003241225,
+    "p": 0.4697265625,
+    "p_holm": 1.0,
+    "rank_biserial": -0.2564102564,
+    "scenes": 12
+   },
+   "ideal": {
+    "ci95": [
+     -0.2096486039,
+     0.5025707057
+    ],
+    "mean_db": 0.1048152564,
+    "p": 0.9697265625,
+    "p_holm": 1.0,
+    "rank_biserial": -0.02564102564,
+    "scenes": 12
+   },
+   "wiener_measured": {
+    "ci95": [
+     -0.5482852319,
+     0.4799872492
+    ],
+    "mean_db": -0.09862491003,
+    "p": 0.3803710938,
+    "p_holm": 1.0,
+    "rank_biserial": -0.3076923077,
+    "scenes": 12
+   },
+   "wiener_white": {
+    "ci95": [
+     -0.5066875409,
+     0.4222224154
+    ],
+    "mean_db": -0.1039033925,
+    "p": 0.3393554688,
+    "p_holm": 1.0,
+    "rank_biserial": -0.3333333333,
+    "scenes": 12
+   }
+  },
+  "trend": {
+   "p_one_sided": 0.9807019298,
+   "rho": -0.613780479
+  },
+  "verdict": "not supported"
+ },
+ "H3": {
+  "best_fourier": "butterworth",
+  "best_wavelet": "wavelet_d4",
+  "statement": "Non-local means and wavelets beat the Fourier filters in edge zones.",
+  "tests": {
+   "nlm": {
+    "ci95": [
+     0.3102586547,
+     1.374100725
+    ],
+    "mean_db": 0.8301114135,
+    "p": 0.01220703125,
+    "p_holm": 0.01220703125,
+    "rank_biserial": 0.7948717949,
+    "scenes": 12
+   },
+   "wavelet_d4": {
+    "ci95": [
+     -3.05815495,
+     -0.7111677084
+    ],
+    "mean_db": -1.720839813,
+    "p": 0.00048828125,
+    "p_holm": 0.0009765625,
+    "rank_biserial": -1.0,
+    "scenes": 12
+   }
+  },
+  "verdict": "partially supported"
+ },
+ "H4": {
+  "statement": "The parameter chosen with SURE stays within 0.5 dB of the oracle.",
+  "tests": {
+   "butterworth": {
+    "below_0_5_db": false,
+    "ci95": [
+     0.5183473637,
+     4.324211577
+    ],
+    "gap_db": 2.202748236
+   },
+   "gaussian": {
+    "below_0_5_db": false,
+    "ci95": [
+     0.3124862047,
+     4.614083845
+    ],
+    "gap_db": 2.214282853
+   },
+   "ideal": {
+    "below_0_5_db": false,
+    "ci95": [
+     0.2259934303,
+     4.999500723
+    ],
+    "gap_db": 2.376901956
+   },
+   "wiener_measured": {
+    "below_0_5_db": false,
+    "ci95": [
+     0.3034580914,
+     4.254615052
+    ],
+    "gap_db": 2.115155618
+   },
+   "wiener_white": {
+    "below_0_5_db": false,
+    "ci95": [
+     0.394585032,
+     4.165274132
+    ],
+    "gap_db": 2.127589375
+   }
+  },
+  "verdict": "not supported"
+ },
+ "H5": {
+  "statement": "The real sensor noise is not white (the residual spectrum is not flat).",
+  "tests": {
+   "B": {
+    "ci95": [
+     0.09776855088,
+     0.2472653715
+    ],
+    "excludes_zero": true,
+    "log2_ratio": 0.1644715867,
+    "p_holm": 0.001953125
+   },
+   "G1": {
+    "ci95": [
+     0.04469763052,
+     0.3367954043
+    ],
+    "excludes_zero": true,
+    "log2_ratio": 0.1608309586,
+    "p_holm": 0.01025390625
+   },
+   "G2": {
+    "ci95": [
+     0.009991445843,
+     0.2869089434
+    ],
+    "excludes_zero": true,
+    "log2_ratio": 0.1222999268,
+    "p_holm": 0.0771484375
+   },
+   "R": {
+    "ci95": [
+     0.04125061586,
+     0.1753916514
+    ],
+    "excludes_zero": true,
+    "log2_ratio": 0.107541072,
+    "p_holm": 0.0185546875
+   }
+  },
+  "verdict": "supported"
+ }
+}

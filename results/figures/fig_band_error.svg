@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" width="360" height="260" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Error energy per radial frequency band relative to the noisy input</title>
+<desc id="d">Values below 1 mean the method removed error in that band; VST domain, oracle parameter, mean over crops.</desc>
+<rect width="360" height="260" fill="#ffffff"/>
+<line x1="50" y1="190" x2="340" y2="190" stroke="#e7e7e7" stroke-width="0.6"/>
+<text x="47" y="192.8" font-size="8" text-anchor="end" fill="#666666">0.01</text>
+<line x1="50" y1="131.67" x2="340" y2="131.67" stroke="#e7e7e7" stroke-width="0.6"/>
+<text x="47" y="134.47" font-size="8" text-anchor="end" fill="#666666">0.1</text>
+<line x1="50" y1="73.33" x2="340" y2="73.33" stroke="#e7e7e7" stroke-width="0.6"/>
+<text x="47" y="76.13" font-size="8" text-anchor="end" fill="#666666">1</text>
+<line x1="50" y1="15" x2="340" y2="15" stroke="#e7e7e7" stroke-width="0.6"/>
+<text x="47" y="17.8" font-size="8" text-anchor="end" fill="#666666">10</text>
+<line x1="50" y1="190" x2="50" y2="193" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="50" y="201" font-size="8" text-anchor="middle" fill="#666666">0</text>
+<line x1="108" y1="190" x2="108" y2="193" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="108" y="201" font-size="8" text-anchor="middle" fill="#666666">0.1</text>
+<line x1="166" y1="190" x2="166" y2="193" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="166" y="201" font-size="8" text-anchor="middle" fill="#666666">0.2</text>
+<line x1="224" y1="190" x2="224" y2="193" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="224" y="201" font-size="8" text-anchor="middle" fill="#666666">0.3</text>
+<line x1="282" y1="190" x2="282" y2="193" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="282" y="201" font-size="8" text-anchor="middle" fill="#666666">0.4</text>
+<line x1="340" y1="190" x2="340" y2="193" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="340" y="201" font-size="8" text-anchor="middle" fill="#666666">0.5</text>
+<line x1="50" y1="190" x2="340" y2="190" stroke="#c2c2c2" stroke-width="0.8"/>
+<line x1="50" y1="15" x2="50" y2="190" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="195" y="212" font-size="8" text-anchor="middle" fill="#666666">band centre rho (last band includes the corners)</text>
+<text x="20" y="102.5" font-size="8" text-anchor="middle" fill="#666666" transform="rotate(-90 20 102.5)">error energy / input</text>
+<line x1="50" y1="73.33" x2="340" y2="73.33" stroke="#666666" stroke-width="1" stroke-dasharray="4 3"/>
+<polyline points="68.12,73.47 104.38,89.35 140.62,104.05 176.88,120 213.12,135.07 249.38,150.24 285.62,163.75 321.88,178.26" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="68.12" cy="73.47" r="2.5" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<circle cx="104.38" cy="89.35" r="2.5" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<circle cx="140.62" cy="104.05" r="2.5" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<circle cx="176.88" cy="120" r="2.5" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<circle cx="213.12" cy="135.07" r="2.5" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<circle cx="249.38" cy="150.24" r="2.5" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<circle cx="285.62" cy="163.75" r="2.5" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<circle cx="321.88" cy="178.26" r="2.5" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<polyline points="68.12,72.08 104.38,89.89 140.62,103.03 176.88,118.14 213.12,133.44 249.38,147.63 285.62,158.65 321.88,169.67" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="68.12" cy="72.08" r="2.5" fill="#f47230" stroke="#ffffff" stroke-width="1"/>
+<circle cx="104.38" cy="89.89" r="2.5" fill="#f47230" stroke="#ffffff" stroke-width="1"/>
+<circle cx="140.62" cy="103.03" r="2.5" fill="#f47230" stroke="#ffffff" stroke-width="1"/>
+<circle cx="176.88" cy="118.14" r="2.5" fill="#f47230" stroke="#ffffff" stroke-width="1"/>
+<circle cx="213.12" cy="133.44" r="2.5" fill="#f47230" stroke="#ffffff" stroke-width="1"/>
+<circle cx="249.38" cy="147.63" r="2.5" fill="#f47230" stroke="#ffffff" stroke-width="1"/>
+<circle cx="285.62" cy="158.65" r="2.5" fill="#f47230" stroke="#ffffff" stroke-width="1"/>
+<circle cx="321.88" cy="169.67" r="2.5" fill="#f47230" stroke="#ffffff" stroke-width="1"/>
+<polyline points="68.12,72.14 104.38,87.09 140.62,103.25 176.88,118.76 213.12,133.94 249.38,148.47 285.62,161.7 321.88,177.09" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="68.12" cy="72.14" r="2.5" fill="#00b894" stroke="#ffffff" stroke-width="1"/>
+<circle cx="104.38" cy="87.09" r="2.5" fill="#00b894" stroke="#ffffff" stroke-width="1"/>
+<circle cx="140.62" cy="103.25" r="2.5" fill="#00b894" stroke="#ffffff" stroke-width="1"/>
+<circle cx="176.88" cy="118.76" r="2.5" fill="#00b894" stroke="#ffffff" stroke-width="1"/>
+<circle cx="213.12" cy="133.94" r="2.5" fill="#00b894" stroke="#ffffff" stroke-width="1"/>
+<circle cx="249.38" cy="148.47" r="2.5" fill="#00b894" stroke="#ffffff" stroke-width="1"/>
+<circle cx="285.62" cy="161.7" r="2.5" fill="#00b894" stroke="#ffffff" stroke-width="1"/>
+<circle cx="321.88" cy="177.09" r="2.5" fill="#00b894" stroke="#ffffff" stroke-width="1"/>
+<polyline points="68.12,77.53 104.38,98.64 140.62,114.76 176.88,129.47 213.12,141.12 249.38,151.08 285.62,158.61 321.88,166.03" fill="none" stroke="#f2a600" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="68.12" cy="77.53" r="2.5" fill="#f2a600" stroke="#ffffff" stroke-width="1"/>
+<circle cx="104.38" cy="98.64" r="2.5" fill="#f2a600" stroke="#ffffff" stroke-width="1"/>
+<circle cx="140.62" cy="114.76" r="2.5" fill="#f2a600" stroke="#ffffff" stroke-width="1"/>
+<circle cx="176.88" cy="129.47" r="2.5" fill="#f2a600" stroke="#ffffff" stroke-width="1"/>
+<circle cx="213.12" cy="141.12" r="2.5" fill="#f2a600" stroke="#ffffff" stroke-width="1"/>
+<circle cx="249.38" cy="151.08" r="2.5" fill="#f2a600" stroke="#ffffff" stroke-width="1"/>
+<circle cx="285.62" cy="158.61" r="2.5" fill="#f2a600" stroke="#ffffff" stroke-width="1"/>
+<circle cx="321.88" cy="166.03" r="2.5" fill="#f2a600" stroke="#ffffff" stroke-width="1"/>
+<polyline points="68.12,75.65 104.38,90.85 140.62,100.26 176.88,109.31 213.12,116.98 249.38,122.56 285.62,127.18 321.88,134.43" fill="none" stroke="#ee7fac" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="68.12" cy="75.65" r="2.5" fill="#ee7fac" stroke="#ffffff" stroke-width="1"/>
+<circle cx="104.38" cy="90.85" r="2.5" fill="#ee7fac" stroke="#ffffff" stroke-width="1"/>
+<circle cx="140.62" cy="100.26" r="2.5" fill="#ee7fac" stroke="#ffffff" stroke-width="1"/>
+<circle cx="176.88" cy="109.31" r="2.5" fill="#ee7fac" stroke="#ffffff" stroke-width="1"/>
+<circle cx="213.12" cy="116.98" r="2.5" fill="#ee7fac" stroke="#ffffff" stroke-width="1"/>
+<circle cx="249.38" cy="122.56" r="2.5" fill="#ee7fac" stroke="#ffffff" stroke-width="1"/>
+<circle cx="285.62" cy="127.18" r="2.5" fill="#ee7fac" stroke="#ffffff" stroke-width="1"/>
+<circle cx="321.88" cy="134.43" r="2.5" fill="#ee7fac" stroke="#ffffff" stroke-width="1"/>
+<line x1="50" y1="225.2" x2="64" y2="225.2" stroke="#257de0" stroke-width="2"/>
+<text x="68" y="228" font-size="8" text-anchor="start" fill="#191919">Butterworth</text>
+<line x1="155" y1="225.2" x2="169" y2="225.2" stroke="#f47230" stroke-width="2"/>
+<text x="173" y="228" font-size="8" text-anchor="start" fill="#191919">Wiener (measured spectrum)</text>
+<line x1="260" y1="225.2" x2="274" y2="225.2" stroke="#00b894" stroke-width="2"/>
+<text x="278" y="228" font-size="8" text-anchor="start" fill="#191919">Gaussian blur</text>
+<line x1="50" y1="238.2" x2="64" y2="238.2" stroke="#f2a600" stroke-width="2"/>
+<text x="68" y="241" font-size="8" text-anchor="start" fill="#191919">Non-local means</text>
+<line x1="155" y1="238.2" x2="169" y2="238.2" stroke="#ee7fac" stroke-width="2"/>
+<text x="173" y="241" font-size="8" text-anchor="start" fill="#191919">Wavelet (D4)</text>
+</svg>

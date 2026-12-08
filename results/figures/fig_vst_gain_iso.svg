@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 230" width="360" height="230" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Gain of the VST over the linear domain per scene against ISO, mean of the five Fourier filters</title>
+<desc id="d">Spearman rho = -0.61, one-sided permutation p = 0.981.</desc>
+<rect width="360" height="230" fill="#ffffff"/>
+<line x1="50" y1="154.28" x2="340" y2="154.28" stroke="#e7e7e7" stroke-width="0.6"/>
+<text x="47" y="157.08" font-size="8" text-anchor="end" fill="#666666">-1</text>
+<line x1="50" y1="99.19" x2="340" y2="99.19" stroke="#e7e7e7" stroke-width="0.6"/>
+<text x="47" y="101.99" font-size="8" text-anchor="end" fill="#666666">0</text>
+<line x1="50" y1="44.1" x2="340" y2="44.1" stroke="#e7e7e7" stroke-width="0.6"/>
+<text x="47" y="46.9" font-size="8" text-anchor="end" fill="#666666">1</text>
+<line x1="50" y1="185" x2="50" y2="188" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="50" y="196" font-size="8" text-anchor="middle" fill="#666666">100</text>
+<line x1="167.07" y1="185" x2="167.07" y2="188" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="167.07" y="196" font-size="8" text-anchor="middle" fill="#666666">1e3</text>
+<line x1="284.14" y1="185" x2="284.14" y2="188" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="284.14" y="196" font-size="8" text-anchor="middle" fill="#666666">1e4</text>
+<line x1="50" y1="185" x2="340" y2="185" stroke="#c2c2c2" stroke-width="0.8"/>
+<line x1="50" y1="15" x2="50" y2="185" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="195" y="207" font-size="8" text-anchor="middle" fill="#666666">ISO</text>
+<text x="20" y="100" font-size="8" text-anchor="middle" fill="#666666" transform="rotate(-90 20 100)">PSNR(VST) - PSNR(linear) (dB)</text>
+<line x1="50" y1="99.19" x2="340" y2="99.19" stroke="#666666" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="131.83" cy="108.59" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<circle cx="85.24" cy="29.17" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<circle cx="96.59" cy="100.25" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<circle cx="96.59" cy="100.68" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<circle cx="96.59" cy="101.02" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<circle cx="202.31" cy="44.76" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<circle cx="85.24" cy="90.44" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<circle cx="155.73" cy="124.99" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<circle cx="190.97" cy="170.83" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<circle cx="261.45" cy="117.63" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<circle cx="237.56" cy="121.06" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<circle cx="272.8" cy="110.12" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<text x="50" y="222" font-size="8" text-anchor="start" fill="#666666">Spearman rho = -0.61; one-sided permutation p = 0.981</text>
+</svg>

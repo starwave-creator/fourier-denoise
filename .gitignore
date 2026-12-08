@@ -1,0 +1,28 @@
+# Third-party data: never committed (see DATA.md), except the crop manifest (metadata only).
+data/*
+!data/sid-crops/
+data/sid-crops/*
+!data/sid-crops/manifest.json
+*.bin
+*.ARW
+*.arw
+*.DNG
+*.dng
+
+# Resumable partial files and the machine-dependent progress log.
+results/partial/
+results/progress.log
+
+# LaTeX intermediate files of the report (report.tex, references.bib, data/ and report.pdf are kept).
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.log
+report/*.out
+# Page images rendered from report.pdf for visual review.
+report/pages/
+
+# Python caches.
+__pycache__/
+*.pyc
+.pytest_cache/

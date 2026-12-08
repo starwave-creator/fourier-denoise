@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" width="520" height="260" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">PSNR gain and SSIM per method, VST domain, oracle parameter</title>
+<desc id="d">Dots are means over scenes; bars are 95 % two-stage bootstrap intervals.</desc>
+<rect width="520" height="260" fill="#ffffff"/>
+<line x1="150" y1="200" x2="150" y2="203" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="150" y="210.5" font-size="7.5" text-anchor="middle" fill="#666666">0</text>
+<line x1="203.33" y1="200" x2="203.33" y2="203" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="203.33" y="210.5" font-size="7.5" text-anchor="middle" fill="#666666">5</text>
+<line x1="256.67" y1="200" x2="256.67" y2="203" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="256.67" y="210.5" font-size="7.5" text-anchor="middle" fill="#666666">10</text>
+<line x1="310" y1="200" x2="310" y2="203" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="310" y="210.5" font-size="7.5" text-anchor="middle" fill="#666666">15</text>
+<line x1="150" y1="200" x2="310" y2="200" stroke="#c2c2c2" stroke-width="0.8"/>
+<line x1="150" y1="20" x2="150" y2="200" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="230" y="221" font-size="7.5" text-anchor="middle" fill="#666666">PSNR gain over the noisy input (dB)</text>
+<line x1="369.47" y1="200" x2="369.47" y2="203" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="369.47" y="210.5" font-size="7.5" text-anchor="middle" fill="#666666">0.2</text>
+<line x1="411.58" y1="200" x2="411.58" y2="203" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="411.58" y="210.5" font-size="7.5" text-anchor="middle" fill="#666666">0.4</text>
+<line x1="453.68" y1="200" x2="453.68" y2="203" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="453.68" y="210.5" font-size="7.5" text-anchor="middle" fill="#666666">0.6</text>
+<line x1="495.79" y1="200" x2="495.79" y2="203" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="495.79" y="210.5" font-size="7.5" text-anchor="middle" fill="#666666">0.8</text>
+<line x1="340" y1="200" x2="500" y2="200" stroke="#c2c2c2" stroke-width="0.8"/>
+<line x1="340" y1="20" x2="340" y2="200" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="420" y="221" font-size="7.5" text-anchor="middle" fill="#666666">SSIM (noisy input: dashed)</text>
+<line x1="364.57" y1="20" x2="364.57" y2="200" stroke="#666666" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="145" y="194" font-size="8" text-anchor="end" fill="#191919">Wavelet (Haar)</text>
+<line x1="221.04" y1="191" x2="267.37" y2="191" stroke="#00b894" stroke-width="1.5"/>
+<circle cx="243.43" cy="191" r="3.5" fill="#00b894" stroke="#ffffff" stroke-width="1"/>
+<line x1="414.04" y1="191" x2="472.04" y2="191" stroke="#00b894" stroke-width="1.5"/>
+<circle cx="443.28" cy="191" r="3.5" fill="#00b894" stroke="#ffffff" stroke-width="1"/>
+<text x="145" y="176" font-size="8" text-anchor="end" fill="#191919">Median</text>
+<line x1="232.42" y1="173" x2="263.17" y2="173" stroke="#f47230" stroke-width="1.5"/>
+<circle cx="247.84" cy="173" r="3.5" fill="#f47230" stroke="#ffffff" stroke-width="1"/>
+<line x1="413.88" y1="173" x2="470.16" y2="173" stroke="#f47230" stroke-width="1.5"/>
+<circle cx="441.76" cy="173" r="3.5" fill="#f47230" stroke="#ffffff" stroke-width="1"/>
+<text x="145" y="158" font-size="8" text-anchor="end" fill="#191919">Wavelet (D4)</text>
+<line x1="226.47" y1="155" x2="276.24" y2="155" stroke="#00b894" stroke-width="1.5"/>
+<circle cx="250.55" cy="155" r="3.5" fill="#00b894" stroke="#ffffff" stroke-width="1"/>
+<line x1="417.61" y1="155" x2="476.57" y2="155" stroke="#00b894" stroke-width="1.5"/>
+<circle cx="448.24" cy="155" r="3.5" fill="#00b894" stroke="#ffffff" stroke-width="1"/>
+<text x="145" y="140" font-size="8" text-anchor="end" fill="#191919">Ideal low-pass</text>
+<line x1="242.6" y1="137" x2="284.25" y2="137" stroke="#257de0" stroke-width="1.5"/>
+<circle cx="262.86" cy="137" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<line x1="446.89" y1="137" x2="488.07" y2="137" stroke="#257de0" stroke-width="1.5"/>
+<circle cx="467.91" cy="137" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<text x="145" y="122" font-size="8" text-anchor="end" fill="#191919">Wiener (measured spectrum)</text>
+<line x1="251.83" y1="119" x2="289.58" y2="119" stroke="#257de0" stroke-width="1.5"/>
+<circle cx="270.37" cy="119" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<line x1="446.99" y1="119" x2="493.28" y2="119" stroke="#257de0" stroke-width="1.5"/>
+<circle cx="471.08" cy="119" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<text x="145" y="104" font-size="8" text-anchor="end" fill="#191919">Wiener (white noise)</text>
+<line x1="252.82" y1="101" x2="291.43" y2="101" stroke="#257de0" stroke-width="1.5"/>
+<circle cx="271.72" cy="101" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<line x1="445.66" y1="101" x2="490.87" y2="101" stroke="#257de0" stroke-width="1.5"/>
+<circle cx="469.04" cy="101" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<text x="145" y="86" font-size="8" text-anchor="end" fill="#191919">Gaussian blur</text>
+<line x1="252.27" y1="83" x2="292.93" y2="83" stroke="#f47230" stroke-width="1.5"/>
+<circle cx="272.19" cy="83" r="3.5" fill="#f47230" stroke="#ffffff" stroke-width="1"/>
+<line x1="450.5" y1="83" x2="492.71" y2="83" stroke="#f47230" stroke-width="1.5"/>
+<circle cx="473.02" cy="83" r="3.5" fill="#f47230" stroke="#ffffff" stroke-width="1"/>
+<text x="145" y="68" font-size="8" text-anchor="end" fill="#191919">Gaussian low-pass</text>
+<line x1="252.01" y1="65" x2="292.75" y2="65" stroke="#257de0" stroke-width="1.5"/>
+<circle cx="272.22" cy="65" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<line x1="451.35" y1="65" x2="492.76" y2="65" stroke="#257de0" stroke-width="1.5"/>
+<circle cx="473.05" cy="65" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<text x="145" y="50" font-size="8" text-anchor="end" fill="#191919">Butterworth</text>
+<line x1="254.75" y1="47" x2="294.81" y2="47" stroke="#257de0" stroke-width="1.5"/>
+<circle cx="274.04" cy="47" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<line x1="451.86" y1="47" x2="493.91" y2="47" stroke="#257de0" stroke-width="1.5"/>
+<circle cx="473.88" cy="47" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<text x="145" y="32" font-size="8" text-anchor="end" fill="#191919">Non-local means</text>
+<line x1="264.19" y1="29" x2="301.24" y2="29" stroke="#f47230" stroke-width="1.5"/>
+<circle cx="282.97" cy="29" r="3.5" fill="#f47230" stroke="#ffffff" stroke-width="1"/>
+<line x1="453.74" y1="29" x2="496.15" y2="29" stroke="#f47230" stroke-width="1.5"/>
+<circle cx="474.97" cy="29" r="3.5" fill="#f47230" stroke="#ffffff" stroke-width="1"/>
+<circle cx="157" cy="247.2" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<text x="168" y="250" font-size="8" text-anchor="start" fill="#191919">Fourier filters</text>
+<circle cx="277" cy="247.2" r="3.5" fill="#f47230" stroke="#ffffff" stroke-width="1"/>
+<text x="288" y="250" font-size="8" text-anchor="start" fill="#191919">spatial filters</text>
+<circle cx="397" cy="247.2" r="3.5" fill="#00b894" stroke="#ffffff" stroke-width="1"/>
+<text x="408" y="250" font-size="8" text-anchor="start" fill="#191919">wavelets</text>
+</svg>

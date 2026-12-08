@@ -1,0 +1,2 @@
+# Only needed to read your own raw photos (DNG or ARW) with tools/denoise_raw.py.
+rawpy

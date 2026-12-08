@@ -1,0 +1,1849 @@
+{
+  "dataset": "SID (See-in-the-Dark), Sony a7S II subset",
+  "citation": "Chen Chen, Qifeng Chen, Jia Xu and Vladlen Koltun, \"Learning to See in the Dark\", CVPR 2018 (MIT License according to the project page).",
+  "source_zip": "https://storage.googleapis.com/isl-datasets/SID/Sony2025.zip",
+  "selection": {
+    "seed": 20261208,
+    "per_ratio": 4,
+    "crops_per_pair": 4,
+    "crop_side_sensor_pixels": 512,
+    "split": "official test list",
+    "excluded_misaligned_scenes": [
+      "10034",
+      "10045",
+      "10172"
+    ]
+  },
+  "planes_order": [
+    "R",
+    "G1",
+    "B",
+    "G2"
+  ],
+  "crops": [
+    {
+      "file": "crops/10068_x100_1.bin",
+      "scene": "10068",
+      "ratio": 100,
+      "short_source": "Sony/short/10068_01_0.1s.ARW",
+      "long_source": "Sony/long/10068_00_10s.ARW",
+      "short_exposure_s": 0.1,
+      "long_exposure_s": 10.0,
+      "iso": 250,
+      "f_number": 9.0,
+      "list_line": "./Sony/short/10068_01_0.1s.ARW ./Sony/long/10068_00_10s.ARW ISO250 F9",
+      "crop_plane_y": 567,
+      "crop_plane_x": 697,
+      "contrast_score": 1758.751,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "9c19e288dad0c7823fd10d12cb1f2b61e31249b03c4f67b012851315e85b90b8",
+      "long_sha256": "5df75eee40ef897b2c3f1df9bed950ce8dc0795e7710c895f1d392f580438656"
+    },
+    {
+      "file": "crops/10068_x100_2.bin",
+      "scene": "10068",
+      "ratio": 100,
+      "short_source": "Sony/short/10068_01_0.1s.ARW",
+      "long_source": "Sony/long/10068_00_10s.ARW",
+      "short_exposure_s": 0.1,
+      "long_exposure_s": 10.0,
+      "iso": 250,
+      "f_number": 9.0,
+      "list_line": "./Sony/short/10068_01_0.1s.ARW ./Sony/long/10068_00_10s.ARW ISO250 F9",
+      "crop_plane_y": 466,
+      "crop_plane_x": 1574,
+      "contrast_score": 1652.898,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "9c19e288dad0c7823fd10d12cb1f2b61e31249b03c4f67b012851315e85b90b8",
+      "long_sha256": "5df75eee40ef897b2c3f1df9bed950ce8dc0795e7710c895f1d392f580438656"
+    },
+    {
+      "file": "crops/10068_x100_3.bin",
+      "scene": "10068",
+      "ratio": 100,
+      "short_source": "Sony/short/10068_01_0.1s.ARW",
+      "long_source": "Sony/long/10068_00_10s.ARW",
+      "short_exposure_s": 0.1,
+      "long_exposure_s": 10.0,
+      "iso": 250,
+      "f_number": 9.0,
+      "list_line": "./Sony/short/10068_01_0.1s.ARW ./Sony/long/10068_00_10s.ARW ISO250 F9",
+      "crop_plane_y": 873,
+      "crop_plane_x": 1649,
+      "contrast_score": 1420.168,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "9c19e288dad0c7823fd10d12cb1f2b61e31249b03c4f67b012851315e85b90b8",
+      "long_sha256": "5df75eee40ef897b2c3f1df9bed950ce8dc0795e7710c895f1d392f580438656"
+    },
+    {
+      "file": "crops/10068_x100_4.bin",
+      "scene": "10068",
+      "ratio": 100,
+      "short_source": "Sony/short/10068_01_0.1s.ARW",
+      "long_source": "Sony/long/10068_00_10s.ARW",
+      "short_exposure_s": 0.1,
+      "long_exposure_s": 10.0,
+      "iso": 250,
+      "f_number": 9.0,
+      "list_line": "./Sony/short/10068_01_0.1s.ARW ./Sony/long/10068_00_10s.ARW ISO250 F9",
+      "crop_plane_y": 738,
+      "crop_plane_x": 133,
+      "contrast_score": 1406.711,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "9c19e288dad0c7823fd10d12cb1f2b61e31249b03c4f67b012851315e85b90b8",
+      "long_sha256": "5df75eee40ef897b2c3f1df9bed950ce8dc0795e7710c895f1d392f580438656"
+    },
+    {
+      "file": "crops/10199_x100_1.bin",
+      "scene": "10199",
+      "ratio": 100,
+      "short_source": "Sony/short/10199_00_0.1s.ARW",
+      "long_source": "Sony/long/10199_00_10s.ARW",
+      "short_exposure_s": 0.1,
+      "long_exposure_s": 10.0,
+      "iso": 6400,
+      "f_number": 5.6,
+      "list_line": "./Sony/short/10199_00_0.1s.ARW ./Sony/long/10199_00_10s.ARW ISO6400 F5.6",
+      "crop_plane_y": 416,
+      "crop_plane_x": 1334,
+      "contrast_score": 1381.935,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "3e7129d1b14ab5a9991e111363e68dbfbad65599530be2607de4709bde0be78c",
+      "long_sha256": "1c7455555c48ae3f863c0ef1e183b3428fe5a349b920bb9061b0dd64c35cd68c"
+    },
+    {
+      "file": "crops/10199_x100_2.bin",
+      "scene": "10199",
+      "ratio": 100,
+      "short_source": "Sony/short/10199_00_0.1s.ARW",
+      "long_source": "Sony/long/10199_00_10s.ARW",
+      "short_exposure_s": 0.1,
+      "long_exposure_s": 10.0,
+      "iso": 6400,
+      "f_number": 5.6,
+      "list_line": "./Sony/short/10199_00_0.1s.ARW ./Sony/long/10199_00_10s.ARW ISO6400 F5.6",
+      "crop_plane_y": 527,
+      "crop_plane_x": 1733,
+      "contrast_score": 1265.641,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "3e7129d1b14ab5a9991e111363e68dbfbad65599530be2607de4709bde0be78c",
+      "long_sha256": "1c7455555c48ae3f863c0ef1e183b3428fe5a349b920bb9061b0dd64c35cd68c"
+    },
+    {
+      "file": "crops/10199_x100_3.bin",
+      "scene": "10199",
+      "ratio": 100,
+      "short_source": "Sony/short/10199_00_0.1s.ARW",
+      "long_source": "Sony/long/10199_00_10s.ARW",
+      "short_exposure_s": 0.1,
+      "long_exposure_s": 10.0,
+      "iso": 6400,
+      "f_number": 5.6,
+      "list_line": "./Sony/short/10199_00_0.1s.ARW ./Sony/long/10199_00_10s.ARW ISO6400 F5.6",
+      "crop_plane_y": 99,
+      "crop_plane_x": 1325,
+      "contrast_score": 1258.874,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "3e7129d1b14ab5a9991e111363e68dbfbad65599530be2607de4709bde0be78c",
+      "long_sha256": "1c7455555c48ae3f863c0ef1e183b3428fe5a349b920bb9061b0dd64c35cd68c"
+    },
+    {
+      "file": "crops/10199_x100_4.bin",
+      "scene": "10199",
+      "ratio": 100,
+      "short_source": "Sony/short/10199_00_0.1s.ARW",
+      "long_source": "Sony/long/10199_00_10s.ARW",
+      "short_exposure_s": 0.1,
+      "long_exposure_s": 10.0,
+      "iso": 6400,
+      "f_number": 5.6,
+      "list_line": "./Sony/short/10199_00_0.1s.ARW ./Sony/long/10199_00_10s.ARW ISO6400 F5.6",
+      "crop_plane_y": 141,
+      "crop_plane_x": 999,
+      "contrast_score": 1220.14,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "3e7129d1b14ab5a9991e111363e68dbfbad65599530be2607de4709bde0be78c",
+      "long_sha256": "1c7455555c48ae3f863c0ef1e183b3428fe5a349b920bb9061b0dd64c35cd68c"
+    },
+    {
+      "file": "crops/10011_x100_1.bin",
+      "scene": "10011",
+      "ratio": 100,
+      "short_source": "Sony/short/10011_07_0.1s.ARW",
+      "long_source": "Sony/long/10011_00_10s.ARW",
+      "short_exposure_s": 0.1,
+      "long_exposure_s": 10.0,
+      "iso": 500,
+      "f_number": 5.0,
+      "list_line": "./Sony/short/10011_07_0.1s.ARW ./Sony/long/10011_00_10s.ARW ISO500 F5",
+      "crop_plane_y": 788,
+      "crop_plane_x": 763,
+      "contrast_score": 625.873,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "df07d6bed74de23f30ce7f0f5153ca6e73b43f76208a24f9618fd4ad18c48a73",
+      "long_sha256": "b4c614cfdc422ac62bd61e4668f4e2daf84fc9fbe9d13917124c665f2181d824"
+    },
+    {
+      "file": "crops/10011_x100_2.bin",
+      "scene": "10011",
+      "ratio": 100,
+      "short_source": "Sony/short/10011_07_0.1s.ARW",
+      "long_source": "Sony/long/10011_00_10s.ARW",
+      "short_exposure_s": 0.1,
+      "long_exposure_s": 10.0,
+      "iso": 500,
+      "f_number": 5.0,
+      "list_line": "./Sony/short/10011_07_0.1s.ARW ./Sony/long/10011_00_10s.ARW ISO500 F5",
+      "crop_plane_y": 246,
+      "crop_plane_x": 1343,
+      "contrast_score": 488.707,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "df07d6bed74de23f30ce7f0f5153ca6e73b43f76208a24f9618fd4ad18c48a73",
+      "long_sha256": "b4c614cfdc422ac62bd61e4668f4e2daf84fc9fbe9d13917124c665f2181d824"
+    },
+    {
+      "file": "crops/10011_x100_3.bin",
+      "scene": "10011",
+      "ratio": 100,
+      "short_source": "Sony/short/10011_07_0.1s.ARW",
+      "long_source": "Sony/long/10011_00_10s.ARW",
+      "short_exposure_s": 0.1,
+      "long_exposure_s": 10.0,
+      "iso": 500,
+      "f_number": 5.0,
+      "list_line": "./Sony/short/10011_07_0.1s.ARW ./Sony/long/10011_00_10s.ARW ISO500 F5",
+      "crop_plane_y": 41,
+      "crop_plane_x": 271,
+      "contrast_score": 412.089,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "df07d6bed74de23f30ce7f0f5153ca6e73b43f76208a24f9618fd4ad18c48a73",
+      "long_sha256": "b4c614cfdc422ac62bd61e4668f4e2daf84fc9fbe9d13917124c665f2181d824"
+    },
+    {
+      "file": "crops/10011_x100_4.bin",
+      "scene": "10011",
+      "ratio": 100,
+      "short_source": "Sony/short/10011_07_0.1s.ARW",
+      "long_source": "Sony/long/10011_00_10s.ARW",
+      "short_exposure_s": 0.1,
+      "long_exposure_s": 10.0,
+      "iso": 500,
+      "f_number": 5.0,
+      "list_line": "./Sony/short/10011_07_0.1s.ARW ./Sony/long/10011_00_10s.ARW ISO500 F5",
+      "crop_plane_y": 1154,
+      "crop_plane_x": 320,
+      "contrast_score": 396.803,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "df07d6bed74de23f30ce7f0f5153ca6e73b43f76208a24f9618fd4ad18c48a73",
+      "long_sha256": "b4c614cfdc422ac62bd61e4668f4e2daf84fc9fbe9d13917124c665f2181d824"
+    },
+    {
+      "file": "crops/10055_x100_1.bin",
+      "scene": "10055",
+      "ratio": 100,
+      "short_source": "Sony/short/10055_05_0.1s.ARW",
+      "long_source": "Sony/long/10055_00_10s.ARW",
+      "short_exposure_s": 0.1,
+      "long_exposure_s": 10.0,
+      "iso": 250,
+      "f_number": 10.0,
+      "list_line": "./Sony/short/10055_05_0.1s.ARW ./Sony/long/10055_00_10s.ARW ISO250 F10",
+      "crop_plane_y": 28,
+      "crop_plane_x": 1350,
+      "contrast_score": 3038.01,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "76ebdb8b2e35d7cfc8bd9293cec090ce5628468cbc7989b3002157ae42bed723",
+      "long_sha256": "8945d037e310292305185d563063bb30bb9e45d90dbb267ddcbc4eaddb17e6ec"
+    },
+    {
+      "file": "crops/10055_x100_2.bin",
+      "scene": "10055",
+      "ratio": 100,
+      "short_source": "Sony/short/10055_05_0.1s.ARW",
+      "long_source": "Sony/long/10055_00_10s.ARW",
+      "short_exposure_s": 0.1,
+      "long_exposure_s": 10.0,
+      "iso": 250,
+      "f_number": 10.0,
+      "list_line": "./Sony/short/10055_05_0.1s.ARW ./Sony/long/10055_00_10s.ARW ISO250 F10",
+      "crop_plane_y": 360,
+      "crop_plane_x": 964,
+      "contrast_score": 2142.305,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "76ebdb8b2e35d7cfc8bd9293cec090ce5628468cbc7989b3002157ae42bed723",
+      "long_sha256": "8945d037e310292305185d563063bb30bb9e45d90dbb267ddcbc4eaddb17e6ec"
+    },
+    {
+      "file": "crops/10055_x100_3.bin",
+      "scene": "10055",
+      "ratio": 100,
+      "short_source": "Sony/short/10055_05_0.1s.ARW",
+      "long_source": "Sony/long/10055_00_10s.ARW",
+      "short_exposure_s": 0.1,
+      "long_exposure_s": 10.0,
+      "iso": 250,
+      "f_number": 10.0,
+      "list_line": "./Sony/short/10055_05_0.1s.ARW ./Sony/long/10055_00_10s.ARW ISO250 F10",
+      "crop_plane_y": 630,
+      "crop_plane_x": 1721,
+      "contrast_score": 1945.856,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "76ebdb8b2e35d7cfc8bd9293cec090ce5628468cbc7989b3002157ae42bed723",
+      "long_sha256": "8945d037e310292305185d563063bb30bb9e45d90dbb267ddcbc4eaddb17e6ec"
+    },
+    {
+      "file": "crops/10055_x100_4.bin",
+      "scene": "10055",
+      "ratio": 100,
+      "short_source": "Sony/short/10055_05_0.1s.ARW",
+      "long_source": "Sony/long/10055_00_10s.ARW",
+      "short_exposure_s": 0.1,
+      "long_exposure_s": 10.0,
+      "iso": 250,
+      "f_number": 10.0,
+      "list_line": "./Sony/short/10055_05_0.1s.ARW ./Sony/long/10055_00_10s.ARW ISO250 F10",
+      "crop_plane_y": 720,
+      "crop_plane_x": 1464,
+      "contrast_score": 1816.419,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "76ebdb8b2e35d7cfc8bd9293cec090ce5628468cbc7989b3002157ae42bed723",
+      "long_sha256": "8945d037e310292305185d563063bb30bb9e45d90dbb267ddcbc4eaddb17e6ec"
+    },
+    {
+      "file": "crops/10193_x250_1.bin",
+      "scene": "10193",
+      "ratio": 250,
+      "short_source": "Sony/short/10193_04_0.04s.ARW",
+      "long_source": "Sony/long/10193_00_10s.ARW",
+      "short_exposure_s": 0.04,
+      "long_exposure_s": 10.0,
+      "iso": 1600,
+      "f_number": 10.0,
+      "list_line": "./Sony/short/10193_04_0.04s.ARW ./Sony/long/10193_00_10s.ARW ISO1600 F10",
+      "crop_plane_y": 253,
+      "crop_plane_x": 1571,
+      "contrast_score": 2126.819,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "b0757384ad57b47c77c82ac151ac7bc43f4cb6c26e55f6d27b25ff617b5afc5c",
+      "long_sha256": "50d990fce5b76ee7ffd09a6fb766d00a9dd92e5ca511c22d2d6a80a25b420d6c"
+    },
+    {
+      "file": "crops/10193_x250_2.bin",
+      "scene": "10193",
+      "ratio": 250,
+      "short_source": "Sony/short/10193_04_0.04s.ARW",
+      "long_source": "Sony/long/10193_00_10s.ARW",
+      "short_exposure_s": 0.04,
+      "long_exposure_s": 10.0,
+      "iso": 1600,
+      "f_number": 10.0,
+      "list_line": "./Sony/short/10193_04_0.04s.ARW ./Sony/long/10193_00_10s.ARW ISO1600 F10",
+      "crop_plane_y": 904,
+      "crop_plane_x": 1497,
+      "contrast_score": 1871.268,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "b0757384ad57b47c77c82ac151ac7bc43f4cb6c26e55f6d27b25ff617b5afc5c",
+      "long_sha256": "50d990fce5b76ee7ffd09a6fb766d00a9dd92e5ca511c22d2d6a80a25b420d6c"
+    },
+    {
+      "file": "crops/10193_x250_3.bin",
+      "scene": "10193",
+      "ratio": 250,
+      "short_source": "Sony/short/10193_04_0.04s.ARW",
+      "long_source": "Sony/long/10193_00_10s.ARW",
+      "short_exposure_s": 0.04,
+      "long_exposure_s": 10.0,
+      "iso": 1600,
+      "f_number": 10.0,
+      "list_line": "./Sony/short/10193_04_0.04s.ARW ./Sony/long/10193_00_10s.ARW ISO1600 F10",
+      "crop_plane_y": 535,
+      "crop_plane_x": 1417,
+      "contrast_score": 1231.064,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "b0757384ad57b47c77c82ac151ac7bc43f4cb6c26e55f6d27b25ff617b5afc5c",
+      "long_sha256": "50d990fce5b76ee7ffd09a6fb766d00a9dd92e5ca511c22d2d6a80a25b420d6c"
+    },
+    {
+      "file": "crops/10193_x250_4.bin",
+      "scene": "10193",
+      "ratio": 250,
+      "short_source": "Sony/short/10193_04_0.04s.ARW",
+      "long_source": "Sony/long/10193_00_10s.ARW",
+      "short_exposure_s": 0.04,
+      "long_exposure_s": 10.0,
+      "iso": 1600,
+      "f_number": 10.0,
+      "list_line": "./Sony/short/10193_04_0.04s.ARW ./Sony/long/10193_00_10s.ARW ISO1600 F10",
+      "crop_plane_y": 173,
+      "crop_plane_x": 1179,
+      "contrast_score": 436.792,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "b0757384ad57b47c77c82ac151ac7bc43f4cb6c26e55f6d27b25ff617b5afc5c",
+      "long_sha256": "50d990fce5b76ee7ffd09a6fb766d00a9dd92e5ca511c22d2d6a80a25b420d6c"
+    },
+    {
+      "file": "crops/10178_x250_1.bin",
+      "scene": "10178",
+      "ratio": 250,
+      "short_source": "Sony/short/10178_07_0.04s.ARW",
+      "long_source": "Sony/long/10178_00_10s.ARW",
+      "short_exposure_s": 0.04,
+      "long_exposure_s": 10.0,
+      "iso": 800,
+      "f_number": 8.0,
+      "list_line": "./Sony/short/10178_07_0.04s.ARW ./Sony/long/10178_00_10s.ARW ISO800 F8",
+      "crop_plane_y": 1108,
+      "crop_plane_x": 154,
+      "contrast_score": 2212.448,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "3a3b0d2ddcdce3c12bbf9fcc8d3750a0f2065f88610ca8a8b7f7ce53be3c860a",
+      "long_sha256": "a0c731ffd48cf541606c3a8a18a8a40a55731ac9b2f70caa3ab6e2bb18946c3c"
+    },
+    {
+      "file": "crops/10178_x250_2.bin",
+      "scene": "10178",
+      "ratio": 250,
+      "short_source": "Sony/short/10178_07_0.04s.ARW",
+      "long_source": "Sony/long/10178_00_10s.ARW",
+      "short_exposure_s": 0.04,
+      "long_exposure_s": 10.0,
+      "iso": 800,
+      "f_number": 8.0,
+      "list_line": "./Sony/short/10178_07_0.04s.ARW ./Sony/long/10178_00_10s.ARW ISO800 F8",
+      "crop_plane_y": 193,
+      "crop_plane_x": 1705,
+      "contrast_score": 2066.544,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "3a3b0d2ddcdce3c12bbf9fcc8d3750a0f2065f88610ca8a8b7f7ce53be3c860a",
+      "long_sha256": "a0c731ffd48cf541606c3a8a18a8a40a55731ac9b2f70caa3ab6e2bb18946c3c"
+    },
+    {
+      "file": "crops/10178_x250_3.bin",
+      "scene": "10178",
+      "ratio": 250,
+      "short_source": "Sony/short/10178_07_0.04s.ARW",
+      "long_source": "Sony/long/10178_00_10s.ARW",
+      "short_exposure_s": 0.04,
+      "long_exposure_s": 10.0,
+      "iso": 800,
+      "f_number": 8.0,
+      "list_line": "./Sony/short/10178_07_0.04s.ARW ./Sony/long/10178_00_10s.ARW ISO800 F8",
+      "crop_plane_y": 505,
+      "crop_plane_x": 1805,
+      "contrast_score": 1912.18,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "3a3b0d2ddcdce3c12bbf9fcc8d3750a0f2065f88610ca8a8b7f7ce53be3c860a",
+      "long_sha256": "a0c731ffd48cf541606c3a8a18a8a40a55731ac9b2f70caa3ab6e2bb18946c3c"
+    },
+    {
+      "file": "crops/10178_x250_4.bin",
+      "scene": "10178",
+      "ratio": 250,
+      "short_source": "Sony/short/10178_07_0.04s.ARW",
+      "long_source": "Sony/long/10178_00_10s.ARW",
+      "short_exposure_s": 0.04,
+      "long_exposure_s": 10.0,
+      "iso": 800,
+      "f_number": 8.0,
+      "list_line": "./Sony/short/10178_07_0.04s.ARW ./Sony/long/10178_00_10s.ARW ISO800 F8",
+      "crop_plane_y": 739,
+      "crop_plane_x": 345,
+      "contrast_score": 1611.348,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "3a3b0d2ddcdce3c12bbf9fcc8d3750a0f2065f88610ca8a8b7f7ce53be3c860a",
+      "long_sha256": "a0c731ffd48cf541606c3a8a18a8a40a55731ac9b2f70caa3ab6e2bb18946c3c"
+    },
+    {
+      "file": "crops/10040_x250_1.bin",
+      "scene": "10040",
+      "ratio": 250,
+      "short_source": "Sony/short/10040_00_0.04s.ARW",
+      "long_source": "Sony/long/10040_00_10s.ARW",
+      "short_exposure_s": 0.04,
+      "long_exposure_s": 10.0,
+      "iso": 250,
+      "f_number": 5.6,
+      "list_line": "./Sony/short/10040_00_0.04s.ARW ./Sony/long/10040_00_10s.ARW ISO250 F5.6",
+      "crop_plane_y": 190,
+      "crop_plane_x": 85,
+      "contrast_score": 1261.837,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "ef122378db131de287dd71299993df8a000343a2f24a389e1543fdc3e6add663",
+      "long_sha256": "e1f1b7bd3d1f2a2bc731e8fab5c77f10b7c21ba7d343cd01851980ea0513c02a"
+    },
+    {
+      "file": "crops/10040_x250_2.bin",
+      "scene": "10040",
+      "ratio": 250,
+      "short_source": "Sony/short/10040_00_0.04s.ARW",
+      "long_source": "Sony/long/10040_00_10s.ARW",
+      "short_exposure_s": 0.04,
+      "long_exposure_s": 10.0,
+      "iso": 250,
+      "f_number": 5.6,
+      "list_line": "./Sony/short/10040_00_0.04s.ARW ./Sony/long/10040_00_10s.ARW ISO250 F5.6",
+      "crop_plane_y": 512,
+      "crop_plane_x": 923,
+      "contrast_score": 1169.507,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "ef122378db131de287dd71299993df8a000343a2f24a389e1543fdc3e6add663",
+      "long_sha256": "e1f1b7bd3d1f2a2bc731e8fab5c77f10b7c21ba7d343cd01851980ea0513c02a"
+    },
+    {
+      "file": "crops/10040_x250_3.bin",
+      "scene": "10040",
+      "ratio": 250,
+      "short_source": "Sony/short/10040_00_0.04s.ARW",
+      "long_source": "Sony/long/10040_00_10s.ARW",
+      "short_exposure_s": 0.04,
+      "long_exposure_s": 10.0,
+      "iso": 250,
+      "f_number": 5.6,
+      "list_line": "./Sony/short/10040_00_0.04s.ARW ./Sony/long/10040_00_10s.ARW ISO250 F5.6",
+      "crop_plane_y": 286,
+      "crop_plane_x": 518,
+      "contrast_score": 1144.776,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "ef122378db131de287dd71299993df8a000343a2f24a389e1543fdc3e6add663",
+      "long_sha256": "e1f1b7bd3d1f2a2bc731e8fab5c77f10b7c21ba7d343cd01851980ea0513c02a"
+    },
+    {
+      "file": "crops/10040_x250_4.bin",
+      "scene": "10040",
+      "ratio": 250,
+      "short_source": "Sony/short/10040_00_0.04s.ARW",
+      "long_source": "Sony/long/10040_00_10s.ARW",
+      "short_exposure_s": 0.04,
+      "long_exposure_s": 10.0,
+      "iso": 250,
+      "f_number": 5.6,
+      "list_line": "./Sony/short/10040_00_0.04s.ARW ./Sony/long/10040_00_10s.ARW ISO250 F5.6",
+      "crop_plane_y": 450,
+      "crop_plane_x": 1204,
+      "contrast_score": 1133.847,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "ef122378db131de287dd71299993df8a000343a2f24a389e1543fdc3e6add663",
+      "long_sha256": "e1f1b7bd3d1f2a2bc731e8fab5c77f10b7c21ba7d343cd01851980ea0513c02a"
+    },
+    {
+      "file": "crops/10035_x250_1.bin",
+      "scene": "10035",
+      "ratio": 250,
+      "short_source": "Sony/short/10035_01_0.04s.ARW",
+      "long_source": "Sony/long/10035_00_10s.ARW",
+      "short_exposure_s": 0.04,
+      "long_exposure_s": 10.0,
+      "iso": 200,
+      "f_number": 9.0,
+      "list_line": "./Sony/short/10035_01_0.04s.ARW ./Sony/long/10035_00_10s.ARW ISO200 F9",
+      "crop_plane_y": 34,
+      "crop_plane_x": 871,
+      "contrast_score": 510.453,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "b2d1dd809d02755fba8d9c811210847b14b18e923ed261a8a15b465047bf6eb7",
+      "long_sha256": "c027b412ae1b7db7d2226f54290fddc9646a2550e472a716277b5ff9a2df8a99"
+    },
+    {
+      "file": "crops/10035_x250_2.bin",
+      "scene": "10035",
+      "ratio": 250,
+      "short_source": "Sony/short/10035_01_0.04s.ARW",
+      "long_source": "Sony/long/10035_00_10s.ARW",
+      "short_exposure_s": 0.04,
+      "long_exposure_s": 10.0,
+      "iso": 200,
+      "f_number": 9.0,
+      "list_line": "./Sony/short/10035_01_0.04s.ARW ./Sony/long/10035_00_10s.ARW ISO200 F9",
+      "crop_plane_y": 252,
+      "crop_plane_x": 1436,
+      "contrast_score": 295.241,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "b2d1dd809d02755fba8d9c811210847b14b18e923ed261a8a15b465047bf6eb7",
+      "long_sha256": "c027b412ae1b7db7d2226f54290fddc9646a2550e472a716277b5ff9a2df8a99"
+    },
+    {
+      "file": "crops/10035_x250_3.bin",
+      "scene": "10035",
+      "ratio": 250,
+      "short_source": "Sony/short/10035_01_0.04s.ARW",
+      "long_source": "Sony/long/10035_00_10s.ARW",
+      "short_exposure_s": 0.04,
+      "long_exposure_s": 10.0,
+      "iso": 200,
+      "f_number": 9.0,
+      "list_line": "./Sony/short/10035_01_0.04s.ARW ./Sony/long/10035_00_10s.ARW ISO200 F9",
+      "crop_plane_y": 728,
+      "crop_plane_x": 1295,
+      "contrast_score": 267.001,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "b2d1dd809d02755fba8d9c811210847b14b18e923ed261a8a15b465047bf6eb7",
+      "long_sha256": "c027b412ae1b7db7d2226f54290fddc9646a2550e472a716277b5ff9a2df8a99"
+    },
+    {
+      "file": "crops/10035_x250_4.bin",
+      "scene": "10035",
+      "ratio": 250,
+      "short_source": "Sony/short/10035_01_0.04s.ARW",
+      "long_source": "Sony/long/10035_00_10s.ARW",
+      "short_exposure_s": 0.04,
+      "long_exposure_s": 10.0,
+      "iso": 200,
+      "f_number": 9.0,
+      "list_line": "./Sony/short/10035_01_0.04s.ARW ./Sony/long/10035_00_10s.ARW ISO200 F9",
+      "crop_plane_y": 100,
+      "crop_plane_x": 371,
+      "contrast_score": 263.87,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "b2d1dd809d02755fba8d9c811210847b14b18e923ed261a8a15b465047bf6eb7",
+      "long_sha256": "c027b412ae1b7db7d2226f54290fddc9646a2550e472a716277b5ff9a2df8a99"
+    },
+    {
+      "file": "crops/10203_x300_1.bin",
+      "scene": "10203",
+      "ratio": 300,
+      "short_source": "Sony/short/10203_01_0.033s.ARW",
+      "long_source": "Sony/long/10203_00_10s.ARW",
+      "short_exposure_s": 0.033,
+      "long_exposure_s": 10.0,
+      "iso": 4000,
+      "f_number": 5.0,
+      "list_line": "./Sony/short/10203_01_0.033s.ARW ./Sony/long/10203_00_10s.ARW ISO4000 F5",
+      "crop_plane_y": 454,
+      "crop_plane_x": 147,
+      "contrast_score": 1391.194,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "18a2c784ee0c15d702b916d33526a500b8cc0557b406bcb2689d0043c7d19b62",
+      "long_sha256": "e3a930b865bdc184bb81122113f4845f237d1c9cb7baf94dfd174a399445d023"
+    },
+    {
+      "file": "crops/10203_x300_2.bin",
+      "scene": "10203",
+      "ratio": 300,
+      "short_source": "Sony/short/10203_01_0.033s.ARW",
+      "long_source": "Sony/long/10203_00_10s.ARW",
+      "short_exposure_s": 0.033,
+      "long_exposure_s": 10.0,
+      "iso": 4000,
+      "f_number": 5.0,
+      "list_line": "./Sony/short/10203_01_0.033s.ARW ./Sony/long/10203_00_10s.ARW ISO4000 F5",
+      "crop_plane_y": 10,
+      "crop_plane_x": 937,
+      "contrast_score": 1269.562,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "18a2c784ee0c15d702b916d33526a500b8cc0557b406bcb2689d0043c7d19b62",
+      "long_sha256": "e3a930b865bdc184bb81122113f4845f237d1c9cb7baf94dfd174a399445d023"
+    },
+    {
+      "file": "crops/10203_x300_3.bin",
+      "scene": "10203",
+      "ratio": 300,
+      "short_source": "Sony/short/10203_01_0.033s.ARW",
+      "long_source": "Sony/long/10203_00_10s.ARW",
+      "short_exposure_s": 0.033,
+      "long_exposure_s": 10.0,
+      "iso": 4000,
+      "f_number": 5.0,
+      "list_line": "./Sony/short/10203_01_0.033s.ARW ./Sony/long/10203_00_10s.ARW ISO4000 F5",
+      "crop_plane_y": 3,
+      "crop_plane_x": 681,
+      "contrast_score": 1265.128,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "18a2c784ee0c15d702b916d33526a500b8cc0557b406bcb2689d0043c7d19b62",
+      "long_sha256": "e3a930b865bdc184bb81122113f4845f237d1c9cb7baf94dfd174a399445d023"
+    },
+    {
+      "file": "crops/10203_x300_4.bin",
+      "scene": "10203",
+      "ratio": 300,
+      "short_source": "Sony/short/10203_01_0.033s.ARW",
+      "long_source": "Sony/long/10203_00_10s.ARW",
+      "short_exposure_s": 0.033,
+      "long_exposure_s": 10.0,
+      "iso": 4000,
+      "f_number": 5.0,
+      "list_line": "./Sony/short/10203_01_0.033s.ARW ./Sony/long/10203_00_10s.ARW ISO4000 F5",
+      "crop_plane_y": 695,
+      "crop_plane_x": 1447,
+      "contrast_score": 1243.415,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "18a2c784ee0c15d702b916d33526a500b8cc0557b406bcb2689d0043c7d19b62",
+      "long_sha256": "e3a930b865bdc184bb81122113f4845f237d1c9cb7baf94dfd174a399445d023"
+    },
+    {
+      "file": "crops/10217_x300_1.bin",
+      "scene": "10217",
+      "ratio": 300,
+      "short_source": "Sony/short/10217_00_0.033s.ARW",
+      "long_source": "Sony/long/10217_00_10s.ARW",
+      "short_exposure_s": 0.033,
+      "long_exposure_s": 10.0,
+      "iso": 8000,
+      "f_number": 4.5,
+      "list_line": "./Sony/short/10217_00_0.033s.ARW ./Sony/long/10217_00_10s.ARW ISO8000 F4.5",
+      "crop_plane_y": 899,
+      "crop_plane_x": 1305,
+      "contrast_score": 1409.538,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "45c505d33696a63b6f33821e059fcdd983be7c57db751942a9f0a62607070468",
+      "long_sha256": "f1fdddd93e165c3d15bab25f06a40db4fd125413dcf86a48d3e44690c3797b08"
+    },
+    {
+      "file": "crops/10217_x300_2.bin",
+      "scene": "10217",
+      "ratio": 300,
+      "short_source": "Sony/short/10217_00_0.033s.ARW",
+      "long_source": "Sony/long/10217_00_10s.ARW",
+      "short_exposure_s": 0.033,
+      "long_exposure_s": 10.0,
+      "iso": 8000,
+      "f_number": 4.5,
+      "list_line": "./Sony/short/10217_00_0.033s.ARW ./Sony/long/10217_00_10s.ARW ISO8000 F4.5",
+      "crop_plane_y": 1136,
+      "crop_plane_x": 1829,
+      "contrast_score": 1361.777,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "45c505d33696a63b6f33821e059fcdd983be7c57db751942a9f0a62607070468",
+      "long_sha256": "f1fdddd93e165c3d15bab25f06a40db4fd125413dcf86a48d3e44690c3797b08"
+    },
+    {
+      "file": "crops/10217_x300_3.bin",
+      "scene": "10217",
+      "ratio": 300,
+      "short_source": "Sony/short/10217_00_0.033s.ARW",
+      "long_source": "Sony/long/10217_00_10s.ARW",
+      "short_exposure_s": 0.033,
+      "long_exposure_s": 10.0,
+      "iso": 8000,
+      "f_number": 4.5,
+      "list_line": "./Sony/short/10217_00_0.033s.ARW ./Sony/long/10217_00_10s.ARW ISO8000 F4.5",
+      "crop_plane_y": 823,
+      "crop_plane_x": 1804,
+      "contrast_score": 1196.995,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "45c505d33696a63b6f33821e059fcdd983be7c57db751942a9f0a62607070468",
+      "long_sha256": "f1fdddd93e165c3d15bab25f06a40db4fd125413dcf86a48d3e44690c3797b08"
+    },
+    {
+      "file": "crops/10217_x300_4.bin",
+      "scene": "10217",
+      "ratio": 300,
+      "short_source": "Sony/short/10217_00_0.033s.ARW",
+      "long_source": "Sony/long/10217_00_10s.ARW",
+      "short_exposure_s": 0.033,
+      "long_exposure_s": 10.0,
+      "iso": 8000,
+      "f_number": 4.5,
+      "list_line": "./Sony/short/10217_00_0.033s.ARW ./Sony/long/10217_00_10s.ARW ISO8000 F4.5",
+      "crop_plane_y": 721,
+      "crop_plane_x": 930,
+      "contrast_score": 1065.143,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "45c505d33696a63b6f33821e059fcdd983be7c57db751942a9f0a62607070468",
+      "long_sha256": "f1fdddd93e165c3d15bab25f06a40db4fd125413dcf86a48d3e44690c3797b08"
+    },
+    {
+      "file": "crops/10163_x300_1.bin",
+      "scene": "10163",
+      "ratio": 300,
+      "short_source": "Sony/short/10163_08_0.1s.ARW",
+      "long_source": "Sony/long/10163_00_30s.ARW",
+      "short_exposure_s": 0.1,
+      "long_exposure_s": 30.0,
+      "iso": 200,
+      "f_number": 13.0,
+      "list_line": "./Sony/short/10163_08_0.1s.ARW ./Sony/long/10163_00_30s.ARW ISO200 F13",
+      "crop_plane_y": 419,
+      "crop_plane_x": 434,
+      "contrast_score": 671.661,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "f307a8aa1ab5dda905d056eda1285165c10dba7f3861263269e64ad20c3bce89",
+      "long_sha256": "5fa321dd04d1eb8e28c96321f17fe71a0387c169b8eb18e8cd5fe50b478315f9"
+    },
+    {
+      "file": "crops/10163_x300_2.bin",
+      "scene": "10163",
+      "ratio": 300,
+      "short_source": "Sony/short/10163_08_0.1s.ARW",
+      "long_source": "Sony/long/10163_00_30s.ARW",
+      "short_exposure_s": 0.1,
+      "long_exposure_s": 30.0,
+      "iso": 200,
+      "f_number": 13.0,
+      "list_line": "./Sony/short/10163_08_0.1s.ARW ./Sony/long/10163_00_30s.ARW ISO200 F13",
+      "crop_plane_y": 309,
+      "crop_plane_x": 171,
+      "contrast_score": 571.155,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "f307a8aa1ab5dda905d056eda1285165c10dba7f3861263269e64ad20c3bce89",
+      "long_sha256": "5fa321dd04d1eb8e28c96321f17fe71a0387c169b8eb18e8cd5fe50b478315f9"
+    },
+    {
+      "file": "crops/10163_x300_3.bin",
+      "scene": "10163",
+      "ratio": 300,
+      "short_source": "Sony/short/10163_08_0.1s.ARW",
+      "long_source": "Sony/long/10163_00_30s.ARW",
+      "short_exposure_s": 0.1,
+      "long_exposure_s": 30.0,
+      "iso": 200,
+      "f_number": 13.0,
+      "list_line": "./Sony/short/10163_08_0.1s.ARW ./Sony/long/10163_00_30s.ARW ISO200 F13",
+      "crop_plane_y": 558,
+      "crop_plane_x": 1771,
+      "contrast_score": 462.178,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "f307a8aa1ab5dda905d056eda1285165c10dba7f3861263269e64ad20c3bce89",
+      "long_sha256": "5fa321dd04d1eb8e28c96321f17fe71a0387c169b8eb18e8cd5fe50b478315f9"
+    },
+    {
+      "file": "crops/10163_x300_4.bin",
+      "scene": "10163",
+      "ratio": 300,
+      "short_source": "Sony/short/10163_08_0.1s.ARW",
+      "long_source": "Sony/long/10163_00_30s.ARW",
+      "short_exposure_s": 0.1,
+      "long_exposure_s": 30.0,
+      "iso": 200,
+      "f_number": 13.0,
+      "list_line": "./Sony/short/10163_08_0.1s.ARW ./Sony/long/10163_00_30s.ARW ISO200 F13",
+      "crop_plane_y": 433,
+      "crop_plane_x": 1115,
+      "contrast_score": 409.527,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "f307a8aa1ab5dda905d056eda1285165c10dba7f3861263269e64ad20c3bce89",
+      "long_sha256": "5fa321dd04d1eb8e28c96321f17fe71a0387c169b8eb18e8cd5fe50b478315f9"
+    },
+    {
+      "file": "crops/10087_x300_1.bin",
+      "scene": "10087",
+      "ratio": 300,
+      "short_source": "Sony/short/10087_09_0.1s.ARW",
+      "long_source": "Sony/long/10087_00_30s.ARW",
+      "short_exposure_s": 0.1,
+      "long_exposure_s": 30.0,
+      "iso": 2000,
+      "f_number": 11.0,
+      "list_line": "./Sony/short/10087_09_0.1s.ARW ./Sony/long/10087_00_30s.ARW ISO2000 F11",
+      "crop_plane_y": 764,
+      "crop_plane_x": 152,
+      "contrast_score": 1691.693,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "2308883bb333fc3416a7ce38d992638268398e42c47df190226dc2879c6b6a78",
+      "long_sha256": "f1bfc31c770053426e3886034dfaf79c2e5a52d3a3b54199631c364fd46f4ea1"
+    },
+    {
+      "file": "crops/10087_x300_2.bin",
+      "scene": "10087",
+      "ratio": 300,
+      "short_source": "Sony/short/10087_09_0.1s.ARW",
+      "long_source": "Sony/long/10087_00_30s.ARW",
+      "short_exposure_s": 0.1,
+      "long_exposure_s": 30.0,
+      "iso": 2000,
+      "f_number": 11.0,
+      "list_line": "./Sony/short/10087_09_0.1s.ARW ./Sony/long/10087_00_30s.ARW ISO2000 F11",
+      "crop_plane_y": 555,
+      "crop_plane_x": 1815,
+      "contrast_score": 628.338,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "2308883bb333fc3416a7ce38d992638268398e42c47df190226dc2879c6b6a78",
+      "long_sha256": "f1bfc31c770053426e3886034dfaf79c2e5a52d3a3b54199631c364fd46f4ea1"
+    },
+    {
+      "file": "crops/10087_x300_3.bin",
+      "scene": "10087",
+      "ratio": 300,
+      "short_source": "Sony/short/10087_09_0.1s.ARW",
+      "long_source": "Sony/long/10087_00_30s.ARW",
+      "short_exposure_s": 0.1,
+      "long_exposure_s": 30.0,
+      "iso": 2000,
+      "f_number": 11.0,
+      "list_line": "./Sony/short/10087_09_0.1s.ARW ./Sony/long/10087_00_30s.ARW ISO2000 F11",
+      "crop_plane_y": 194,
+      "crop_plane_x": 1827,
+      "contrast_score": 610.695,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "2308883bb333fc3416a7ce38d992638268398e42c47df190226dc2879c6b6a78",
+      "long_sha256": "f1bfc31c770053426e3886034dfaf79c2e5a52d3a3b54199631c364fd46f4ea1"
+    },
+    {
+      "file": "crops/10087_x300_4.bin",
+      "scene": "10087",
+      "ratio": 300,
+      "short_source": "Sony/short/10087_09_0.1s.ARW",
+      "long_source": "Sony/long/10087_00_30s.ARW",
+      "short_exposure_s": 0.1,
+      "long_exposure_s": 30.0,
+      "iso": 2000,
+      "f_number": 11.0,
+      "list_line": "./Sony/short/10087_09_0.1s.ARW ./Sony/long/10087_00_30s.ARW ISO2000 F11",
+      "crop_plane_y": 736,
+      "crop_plane_x": 541,
+      "contrast_score": 438.077,
+      "shape": [
+        2,
+        4,
+        256,
+        256
+      ],
+      "dtype": "uint16 little-endian",
+      "order": "[0]=short exposure (noisy), [1]=long exposure (reference); then planes R/G1/B/G2",
+      "black_levels_short": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "black_levels_long": [
+        512.0,
+        512.0,
+        512.0,
+        512.0
+      ],
+      "white_level": 16383.0,
+      "short_sha256": "2308883bb333fc3416a7ce38d992638268398e42c47df190226dc2879c6b6a78",
+      "long_sha256": "f1bfc31c770053426e3886034dfaf79c2e5a52d3a3b54199631c364fd46f4ea1"
+    }
+  ]
+}

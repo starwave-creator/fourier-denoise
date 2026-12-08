@@ -1,0 +1,52 @@
+/* Two-column layout of an IEEE conference paper, US Letter, for printing to PDF with a Chromium-based browser.
+   Page 8.5 x 11 in; margins 0.75 in top, 1 in bottom, 0.625 in left and right; two 3.5 in columns with a 0.25 in gap;
+   Times 10 pt body, 24 pt title, 9 pt abstract, captions and references. */
+@page { size: 8.5in 11in; margin: 0.75in 0.625in 1in 0.625in; }
+* { box-sizing: border-box; }
+html { font-family: "Times New Roman", Times, "Nimbus Roman", serif; font-size: 10pt; line-height: 1.18; color: #000; background: #fff; }
+body { margin: 0; }
+@media screen { body { max-width: 8.5in; margin: 0 auto; padding: 0.75in 0.625in 1in; } }
+
+.front { text-align: center; margin-bottom: 14pt; }
+.notice { font-size: 9pt; font-style: italic; margin: 0 0 8pt; border: 0.5pt solid #000; display: inline-block; padding: 2pt 6pt; }
+h1 { font-size: 24pt; font-weight: normal; line-height: 1.1; margin: 0 0 10pt; }
+.author { font-size: 11pt; margin: 0; }
+.aff { font-size: 10pt; font-style: italic; }
+
+.body { column-count: 2; column-gap: 0.25in; column-fill: auto; text-align: justify; hyphens: auto; }
+p { margin: 0; text-indent: 1em; }
+h2 + p, h3 + p, .eq + p, .table + p, .fig + p { text-indent: 1em; }
+.abstract, .index { font-size: 9pt; font-weight: bold; text-indent: 1em; margin-bottom: 6pt; }
+.abstract b, .index b { font-weight: bold; }
+.index { margin-bottom: 10pt; }
+
+h2 { font-size: 10pt; font-weight: normal; font-variant: small-caps; text-align: center; margin: 10pt 0 4pt; letter-spacing: 0.02em; break-after: avoid; }
+h3 { font-size: 10pt; font-weight: normal; font-style: italic; margin: 6pt 0 2pt; break-after: avoid; }
+em { font-style: italic; }
+.mono { font-family: "Courier New", Courier, monospace; font-size: 8.5pt; }
+ul { margin: 2pt 0; padding-left: 1.2em; }
+li { margin: 1pt 0; }
+
+.eq { display: flex; align-items: center; justify-content: space-between; margin: 4pt 0; break-inside: avoid; }
+.eq math { flex: 1; font-size: 10pt; }
+.eqn { padding-left: 6pt; }
+
+.fig { margin: 6pt 0; break-inside: avoid; text-align: center; }
+.fig img { max-width: 100%; height: auto; }
+.fig figcaption { font-size: 8pt; text-align: justify; margin-top: 2pt; }
+.wide { column-span: all; }
+.strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3pt; }
+.strip img { width: 100%; image-rendering: pixelated; }
+
+.table { margin: 6pt 0; break-inside: avoid; }
+.tcap { font-size: 8pt; text-align: center; margin-bottom: 2pt; }
+.sc { font-variant: small-caps; }
+table { border-collapse: collapse; width: 100%; font-size: 7.5pt; line-height: 1.15; }
+thead th { border-top: 1pt solid #000; border-bottom: 0.5pt solid #000; font-weight: normal; padding: 1.5pt 2pt; text-align: center; }
+tbody td { padding: 1pt 2pt; text-align: center; }
+tbody tr:last-child td { border-bottom: 1pt solid #000; }
+tbody td:first-child { text-align: left; }
+
+.refs { font-size: 8pt; padding: 0; margin: 0; list-style: none; text-align: left; }
+.refs li { display: grid; grid-template-columns: 2.2em 1fr; margin: 0 0 2pt; }
+.refnum { text-align: left; }
