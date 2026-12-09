@@ -166,13 +166,19 @@ It reads the Bayer planes and the black level from the file, estimates the Poiss
 - `data/`: the manifest of the SID crops (metadata only) and the second-camera crops.
 - `tests/`: unit tests.
 
-## Citation
+## How to cite
 
-If you use this code or its results, please cite it as described in [`CITATION.cff`](CITATION.cff):
+If you use this code or its results, please cite it as described in [`CITATION.cff`](CITATION.cff). The report and the software have their own records in Zenodo.
 
-Diego Ramos Lama, "Fourier-Domain Denoising of Low-Light Raw Images: A Comparison with a Pre-Specified Protocol on SID Crops," technical report, version 1.1, 2026. https://doi.org/10.5281/zenodo.25012744 (DOI of the report; the software release will have its own DOI). Code: https://github.com/starwave-creator/fourier-denoise.
+The report:
 
-and cite the data:
+Diego Ramos Lama, "Fourier-Domain Denoising of Low-Light Raw Images: A Comparison with a Pre-Specified Protocol on SID Crops," Technical report, version 1.1, Zenodo, 2026. https://doi.org/10.5281/zenodo.25012744
+
+The software:
+
+Diego Ramos Lama, "fourier-denoise: code and results of a comparison of Fourier-domain denoising of low-light raw images with a pre-specified protocol," Zenodo, 2026. https://doi.org/10.5281/zenodo.25013927 (all versions; it always resolves to the latest). The exact version 1.1.0 is https://doi.org/10.5281/zenodo.25013928. Code: https://github.com/starwave-creator/fourier-denoise.
+
+Please also cite the data:
 
 Chen Chen, Qifeng Chen, Jia Xu and Vladlen Koltun, "Learning to See in the Dark," in *Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, 2018.
 

@@ -54,6 +54,16 @@ class TestArchiveMetadata(unittest.TestCase):
         self.assertTrue(text.startswith("cff-version: 1.2.0"))
         self.assertIn("license: MIT", text)
         self.assertIn('orcid: "https://orcid.org/0009-0007-8949-9707"', text)
+        self.assertIn('\ndoi: "10.5281/zenodo.25013927"\n', text)
+        self.assertIn('value: "10.5281/zenodo.25013928"', text)
+        self.assertIn('date-released: "2026-12-09"', text)
+        self.assertIn('  doi: "10.5281/zenodo.25012744"', text)
+
+    def test_readme_cites_both_dois(self):
+        text = (ROOT / "README.md").read_text(encoding="utf-8")
+        for doi in ("25012744", "25013927", "25013928"):
+            self.assertIn("https://doi.org/10.5281/zenodo." + doi, text)
+        self.assertNotIn("will have its own DOI", text)
 
     def test_license_is_plain_mit(self):
         text = (ROOT / "LICENSE").read_text(encoding="utf-8").strip()

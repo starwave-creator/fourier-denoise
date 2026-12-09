@@ -1,3 +1,5 @@
+Published on 2026-12-09: https://zenodo.org/records/25012744
+
 # Archive record of the technical report
 
 Fields for the record of the technical report (`report.pdf`) in the archive. The software (this repository, release v1.1.0) has its own record, described by `../.zenodo.json`. The two records are linked to each other.
@@ -27,7 +29,7 @@ This report tests whether Fourier-domain filters are competitive for denoising l
 
 ## Order of the steps
 
-The DOI of the report is already reserved: **10.5281/zenodo.25012744** (draft record, not yet published). It is written in `REPORT_DOI` (`fourier_denoise/report_tex.py`, shown on the first page of the PDF), in `../CITATION.cff` (`doi` and `url` under `preferred-citation`) and in `../.zenodo.json` (related identifier, `isSupplementTo`). Remaining steps:
+The DOI of the report is already reserved: **10.5281/zenodo.25012744** (published on 2026-12-09). It is written in `REPORT_DOI` (`fourier_denoise/report_tex.py`, shown on the first page of the PDF), in `../CITATION.cff` (`doi` and `url` under `preferred-citation`) and in `../.zenodo.json` (related identifier, `isSupplementTo`). Remaining steps:
 
 1. Rebuild and compile the final `report.pdf` and check that its first page shows the DOI.
 2. Upload that `report.pdf` to the existing draft, fill in the fields above and publish the report record.
