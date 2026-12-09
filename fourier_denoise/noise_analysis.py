@@ -36,7 +36,7 @@ def calibration_report(prep) -> dict:
         bins.append({"scene": row["scene"], "iso": int(row["iso"]), "k": float(k), "channel": PLANES[row["channel"]],
                      "mu": row["mu"], "var": row["var"], "n": row["n"], "predicted": pred})
     loso = {s: {PLANES[ch]: [float(v) for v in prep.params_loso[s][ch]] for ch in range(len(PLANES))} for s in prep.scenes}
-    # Exploratory (not pre-registered): per scene, the median ratio of observed to modelled bin variance over the four channels,
+    # Exploratory (not pre-specified): per scene, the median ratio of observed to modelled bin variance over the four channels,
     # and the robust spread (half the 15.87-84.13 % range) of the standardized residuals in flat pixels.
     per_scene = {}
     for s in prep.scenes:

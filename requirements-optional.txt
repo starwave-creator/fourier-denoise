@@ -1,2 +1,10 @@
-# Only needed to read your own raw photos (DNG or ARW) with tools/denoise_raw.py.
-rawpy
+# Optional packages; the study itself (reproduce.py on existing crops) needs only requirements.txt.
+#
+# rawpy: reads raw files. Needed to rebuild the SID crops (tools/sid_prepare.py --sid), to cut the second-camera
+# crops (tools/extra_camera_crops.py) and to denoise your own DNG or ARW photo (tools/denoise_raw.py).
+# The author's machine had rawpy 0.28.0 installed; the version (and the LibRaw version inside it) used when the crops
+# were cut on 2026-12-08 was not logged.
+rawpy>=0.28.0
+# remotezip: only for tools/sid_prepare.py --select-from with a URL (reading the authors' zip through HTTP range
+# requests, as the original selection did). Not needed to reproduce the study; its version was not logged either.
+remotezip

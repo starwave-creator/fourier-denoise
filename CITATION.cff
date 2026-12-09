@@ -1,14 +1,14 @@
 cff-version: 1.2.0
 message: "If you use this code or its results, please cite it as below."
 type: software
-title: "fourier-denoise: a pre-registered comparison of Fourier-domain denoising on low-light raw images"
+title: "fourier-denoise: code and results of a comparison of Fourier-domain denoising of low-light raw images with a pre-specified protocol"
 authors:
   - family-names: "Ramos Lama"
     given-names: "Diego"
     affiliation: "Independent Researcher, Lima, Peru"
     orcid: "https://orcid.org/0009-0007-8949-9707"
-version: "1.0.0"
-date-released: "2026-12-08"
+version: "1.1.0"
+date-released: "2026-12-09"
 license: MIT
 repository-code: "https://github.com/starwave-creator/fourier-denoise"
 keywords:
@@ -18,6 +18,22 @@ keywords:
   - Anscombe transform
   - raw images
   - low light
+  - pre-specified protocol
+preferred-citation:
+  type: report
+  title: "Fourier-Domain Denoising of Low-Light Raw Images: A Comparison with a Pre-Specified Protocol on SID Crops"
+  authors:
+    - family-names: "Ramos Lama"
+      given-names: "Diego"
+      affiliation: "Independent Researcher, Lima, Peru"
+      orcid: "https://orcid.org/0009-0007-8949-9707"
+  version: "1.1"
+  year: 2026
+  month: 12
+  license: CC-BY-4.0
+  notes: "Technical report, not peer reviewed."
+  doi: "10.5281/zenodo.25012744"
+  url: "https://doi.org/10.5281/zenodo.25012744"
 references:
   - type: conference-paper
     title: "Learning to See in the Dark"
@@ -30,5 +46,8 @@ references:
         given-names: "Jia"
       - family-names: "Koltun"
         given-names: "Vladlen"
-    collection-title: "Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)"
+    collection-title: "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
     year: 2018
+    start: 3291
+    end: 3300
+    doi: "10.1109/CVPR.2018.00347"

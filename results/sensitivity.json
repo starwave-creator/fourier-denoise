@@ -12,7 +12,7 @@
    "observed_below_mde": false,
    "observed_mean_db": 0.7034649552,
    "power_at_mde": 0.8075,
-   "pre_registered_test": true,
+   "pre_specified_test": true,
    "scenes": 12,
    "sd_between_scenes_db": 0.5721583517
   },
@@ -28,7 +28,7 @@
    "observed_below_mde": true,
    "observed_mean_db": -0.1734779086,
    "power_at_mde": 0.82875,
-   "pre_registered_test": true,
+   "pre_specified_test": true,
    "scenes": 12,
    "sd_between_scenes_db": 0.5921878229
   },
@@ -44,7 +44,7 @@
    "observed_below_mde": true,
    "observed_mean_db": -0.344781541,
    "power_at_mde": 0.803,
-   "pre_registered_test": true,
+   "pre_specified_test": true,
    "scenes": 12,
    "sd_between_scenes_db": 0.5023823344
   },
@@ -60,7 +60,7 @@
    "observed_below_mde": true,
    "observed_mean_db": 0.1048152565,
    "power_at_mde": 0.81675,
-   "pre_registered_test": true,
+   "pre_specified_test": true,
    "scenes": 12,
    "sd_between_scenes_db": 0.5902043611
   },
@@ -76,7 +76,7 @@
    "observed_below_mde": true,
    "observed_mean_db": -0.06003241231,
    "power_at_mde": 0.83025,
-   "pre_registered_test": true,
+   "pre_specified_test": true,
    "scenes": 12,
    "sd_between_scenes_db": 0.6370076892
   },
@@ -92,7 +92,7 @@
    "observed_below_mde": true,
    "observed_mean_db": -0.06353482643,
    "power_at_mde": 0.822,
-   "pre_registered_test": true,
+   "pre_specified_test": true,
    "scenes": 12,
    "sd_between_scenes_db": 0.5611141815
   },
@@ -108,7 +108,7 @@
    "observed_below_mde": true,
    "observed_mean_db": -0.09862491005,
    "power_at_mde": 0.816,
-   "pre_registered_test": true,
+   "pre_specified_test": true,
    "scenes": 12,
    "sd_between_scenes_db": 0.8385688758
   },
@@ -124,7 +124,7 @@
    "observed_below_mde": true,
    "observed_mean_db": -0.1039033925,
    "power_at_mde": 0.82425,
-   "pre_registered_test": true,
+   "pre_specified_test": true,
    "scenes": 12,
    "sd_between_scenes_db": 0.7578295955
   },
@@ -140,7 +140,7 @@
    "observed_below_mde": true,
    "observed_mean_db": 0.8301114135,
    "power_at_mde": 0.81375,
-   "pre_registered_test": true,
+   "pre_specified_test": true,
    "scenes": 12,
    "sd_between_scenes_db": 0.8434917219
   },
@@ -156,7 +156,7 @@
    "observed_below_mde": true,
    "observed_mean_db": -1.720839813,
    "power_at_mde": 0.81025,
-   "pre_registered_test": true,
+   "pre_specified_test": true,
    "scenes": 12,
    "sd_between_scenes_db": 2.142645827
   },
@@ -172,7 +172,7 @@
    "observed_below_mde": false,
    "observed_mean_db": 2.376901956,
    "power_at_mde": 0.87275,
-   "pre_registered_test": false,
+   "pre_specified_test": false,
    "scenes": 12,
    "sd_between_scenes_db": 4.422934461
   },
@@ -188,7 +188,7 @@
    "observed_below_mde": false,
    "observed_mean_db": 2.214282853,
    "power_at_mde": 0.87375,
-   "pre_registered_test": false,
+   "pre_specified_test": false,
    "scenes": 12,
    "sd_between_scenes_db": 3.906387442
   },
@@ -204,7 +204,7 @@
    "observed_below_mde": false,
    "observed_mean_db": 2.202748236,
    "power_at_mde": 0.871,
-   "pre_registered_test": false,
+   "pre_specified_test": false,
    "scenes": 12,
    "sd_between_scenes_db": 3.488469256
   },
@@ -220,7 +220,7 @@
    "observed_below_mde": false,
    "observed_mean_db": 2.115155618,
    "power_at_mde": 0.868,
-   "pre_registered_test": false,
+   "pre_specified_test": false,
    "scenes": 12,
    "sd_between_scenes_db": 3.536028464
   },
@@ -236,7 +236,7 @@
    "observed_below_mde": false,
    "observed_mean_db": 2.127589375,
    "power_at_mde": 0.8855,
-   "pre_registered_test": false,
+   "pre_specified_test": false,
    "scenes": 12,
    "sd_between_scenes_db": 3.475396087
   }
@@ -250,9 +250,9 @@
    "H1": "Wiener (measured spectrum) minus each fixed cut, PSNR, VST domain, oracle",
    "H2": "PSNR(VST) minus PSNR(linear) for each Fourier filter, oracle",
    "H3": "edge-zone PSNR: non-local means or best wavelet minus best Fourier filter, VST, oracle",
-   "H4": "PSNR(oracle) minus PSNR(SURE) for each Fourier filter, VST (no pre-registered test)"
+   "H4": "PSNR(oracle) minus PSNR(SURE) for each Fourier filter, VST (no pre-specified test)"
   },
-  "h4_note": "H4 has no pre-registered test; its rows give the resolution of a test of a zero gap.",
+  "h4_note": "H4 has no pre-specified test; its rows give the resolution of a test of a zero gap.",
   "power": 0.8,
   "scenes": 12,
   "seed": "SeedSequence([20261208, 7, crc32(key)])",
@@ -260,7 +260,7 @@
   "test": "exact two-sided Wilcoxon signed-rank test on scene-level differences (the study's test)",
   "tolerance_db": 0.0005
  },
- "label": "Sensitivity analysis (minimum detectable effect). Added after the results; not pre-registered; not observed power.",
+ "label": "Sensitivity analysis (minimum detectable effect). Added after the results; not pre-specified; not observed power.",
  "smallest_exact_p": 0.00048828125,
  "smallest_exact_p_text": "2/2^12"
 }

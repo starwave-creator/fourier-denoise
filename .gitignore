@@ -16,6 +16,8 @@ data/sid-crops/*
 # Resumable partial files and the machine-dependent progress log.
 results/partial/
 results/progress.log
+# Images derived from SID crops, written by earlier versions: never published (DATA.md).
+results/figures/visual_*.png
 
 # LaTeX intermediate files of the report (report.tex, references.bib, data/ and report.pdf are kept).
 report/*.aux

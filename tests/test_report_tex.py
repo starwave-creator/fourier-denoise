@@ -10,6 +10,7 @@ import numpy as np
 
 from fourier_denoise import sensitivity as sens
 from fourier_denoise.bibliography import ENTRIES, bibtex
+from fourier_denoise.exploratory import exploratory
 from fourier_denoise.report_tex import build_report_tex, n, pow10_ticks
 from fourier_denoise.stats import wilcoxon_exact
 from fourier_denoise.tables import read_json, write_json
@@ -79,6 +80,9 @@ class TestReportTex(unittest.TestCase):
                 res.mkdir()
                 for p in RESULTS.glob("*.json"):
                     shutil.copy(p, res / p.name)
+                write_json(res / "exploratory.json", exploratory(res))
+                if (RESULTS / "extra_camera").is_dir():
+                    shutil.copytree(RESULTS / "extra_camera", res / "extra_camera")
                 write_json(res / "sensitivity.json", sens.sensitivity(read_json(res / "analysis.json")))
                 path = build_report_tex(res)
                 tex = path.read_text(encoding="utf-8")
@@ -98,7 +102,41 @@ class TestReportTex(unittest.TestCase):
         self.assertNotIn("[h", tex)
         for section in ("Introduction", "Experimental Setup", "Conclusion", "Limitations"):
             self.assertIn(f"\\section{{{section}}}", tex)
-        self.assertIn("not pre-registered", tex)
+        self.assertIn("not pre-specified", tex)
+        # The protocol was not deposited in a registry: the report must not claim a registration. "registered" may appear
+        # only where the report says what it is not (the design table adapts the template of PCI RR).
+        low = tex.lower()
+        for allowed in ("peer community in registered reports", "this report is not a registered report", "not externally registered"):
+            low = low.replace(allowed, "")
+        self.assertNotIn("registered", low)
+        self.assertIn("not deposited in an external registry", tex)
+        self.assertIn("protocol not externally registered; its timestamp is not independently verifiable", tex)
+        self.assertNotIn("No other deviation", tex)
+        self.assertIn("Not peer reviewed.", tex)
+        # No DOI placeholder: the first-page note shows a DOI only once REPORT_DOI holds the reserved one.
+        from fourier_denoise import report_tex
+        if report_tex.REPORT_DOI:
+            self.assertIn(f"DOI: {report_tex.REPORT_DOI}.", tex)
+        else:
+            self.assertNotIn("DOI:", tex)
+        self.assertNotIn("to be assigned", tex.lower())
+        self.assertNotIn("TO-BE" + "-FILLED", tex)
+        # The SID data are not shown: Fig. 3 is the synthetic scene, and the false license phrase is gone.
+        self.assertNotIn("visual_", tex)
+        self.assertIn("synthetic_noisy.png", tex)
+        self.assertNotIn("MIT License according", tex)
+        # The oracle is the best value on the grid, not an "upper bound"; the phrase may appear only for the H4 criterion
+        # (the upper bound of the bootstrap interval).
+        self.assertNotIn("upper bound", re.sub(r"upper bounds? of the (?:95\\% )?bootstrap (?:CI|interval)|CI upper bound|upper interval bounds", "", tex))
+        # The use of generative AI is declared in the Acknowledgment, naming the tool.
+        ack = tex.split("\\section*{Acknowledgment}", 1)[1]
+        self.assertIn("Claude (Anthropic)", ack)
+        self.assertIn("Use of generative AI: see the Acknowledgment.", tex)
+        for label in ("sec:robust", "sec:grid", "sec:limits", "tab:grid", "tab:robust"):
+            self.assertIn(f"\\label{{{label}}}", tex)
+        if (RESULTS / "extra_camera" / "no_reference_metrics.json").exists():
+            self.assertIn(r"\label{sec:extra}", tex)
+            self.assertIn("anonymous photographer, used with permission; attribution: anonymous, via D. Ramos Lama (CC BY 4.0)", tex)
 
 
 if __name__ == "__main__":

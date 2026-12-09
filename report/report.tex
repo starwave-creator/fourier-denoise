@@ -39,6 +39,19 @@
   width=0.95\columnwidth, height=0.62\columnwidth,
   empty line=jump,
 }
+% Centring: the labels and ticks to the left of a plot overhang its axes, so the centred block looked shifted to the
+% right. The key ctr sets the axes to their own size (width and height are those of the axes). \axisedges marks the left
+% edge (axw) and the right edge (axe) of the axes frame inside an axis (in a group plot: left edge in the first cell, right
+% edge in the last). \centeraxes then adds two invisible points so that the picture overhangs the axes by the same amount
+% on both sides (the larger of the two overhangs): the figure is centred on its axes. The widths leave room for the
+% labels inside the margins. (The keys "trim axis left/right" and \useasboundingbox had no effect with this PGF version.)
+\usetikzlibrary{calc}
+\pgfplotsset{ctr/.style={scale only axis}}
+\newcommand{\axisedgeleft}{\coordinate (axw) at (rel axis cs:0,0);}
+\newcommand{\axisedgeright}{\coordinate (axe) at (rel axis cs:1,0);}
+\newcommand{\axisedges}{\axisedgeleft\axisedgeright}
+\newcommand{\centeraxes}{\path let \p1=(axw), \p2=(axe), \p3=(current bounding box.west), \p4=(current bounding box.east),
+  \n1={\x1-\x3}, \n2={\x4-\x2} in (\x2+\n1,\y2) (\x1-\n2,\y1);}
 % Float placement: wide floats only at the top or (stfloats) the bottom of a page, never in the middle; no float page
 % unless it is nearly full, so no large gaps.
 \renewcommand{\topfraction}{0.9}
@@ -53,26 +66,30 @@
 % Columns end where their text ends: with IEEEtran's default flushbottom the glue under a heading stretched into a gap
 % of about three lines when a wide float shortened the column.
 \raggedbottom
+% Document information of the PDF (pdfTeX primitive; no package needed).
+\ifdefined\pdfinfo\pdfinfo{/Title (Fourier-Domain Denoising of Low-Light Raw Images: A Comparison with a Pre-Specified Protocol on SID Crops) /Author (Diego Ramos Lama) /Subject (Technical report, version 1.1) /Keywords (Image denoising, Fourier transform, Wiener filter, Anscombe transform, raw images, low light, pre-specified protocol)}\fi
 \begin{document}
-\title{Fourier-Domain Denoising of\\Low-Light Raw Images:\\A Pre-Registered Comparison on SID Crops}
+\title{Fourier-Domain Denoising of Low-Light\\Raw Images: A Comparison with a\\Pre-Specified Protocol on SID Crops}
 \author{\IEEEauthorblockN{Diego Ramos Lama}
-\IEEEauthorblockA{Independent Researcher, Lima, Peru\\ORCID 0009-0007-8949-9707\\Technical report, not peer reviewed}}
+\IEEEauthorblockA{Independent Researcher, Lima, Peru\\ORCID 0009-0007-8949-9707}}
 \maketitle
+% Unnumbered note at the foot of the first column of page 1.
+{\renewcommand{\thefootnote}{}\footnotetext{Technical report, version 1.1 (December 2026). Not peer reviewed. DOI: 10.5281/zenodo.25012744. Funding: none. Competing interests: none. Use of generative AI: see the Acknowledgment.}}
 
-\IEEEtriggeratref{6}
+\IEEEtriggeratref{13}
 
 \begin{abstract}
-This report tests whether classical Fourier-domain filters are competitive for denoising low-light raw images, under rules written before any result was computed. On 37 crops from 12 scenes of the Sony subset of the See-in-the-Dark dataset, ten methods (ideal, Gaussian and Butterworth low-pass filters, two Wiener filters, Gaussian blur, median, non-local means and two wavelet shrinkages) were run on each Bayer plane, with and without the generalized Anscombe transform, and scored in PSNR on linear data with scenes as the unit of analysis. With each parameter at its best value, the best Fourier filter (Butterworth) gained 11.63~dB over the noisy input (95\% CI [9.82, 13.58]), and non-local means gained 12.47~dB ([10.71, 14.18]). The Fourier filters did not win: non-local means had the highest PSNR. The Wiener filter with a measured noise spectrum beat only some of the fixed cuts (H1: partially supported). The variance-stabilizing transform did not improve the Fourier filters (H2: not supported). Only one of non-local means and wavelets beat the best Fourier filter in edge zones (H3: partially supported). Parameters chosen by SURE fell short of the best setting by 2.21~dB on average (H4: not supported), a gap concentrated in scenes where the noise model underestimates the variance. The residual noise spectrum is not white in any channel (H5: supported).
+This report tests whether Fourier-domain filters are competitive for denoising low-light raw images, under rules written before any result was computed (protocol not externally registered; its timestamp is not independently verifiable). On 37 crops from 12 scenes of the Sony subset of See-in-the-Dark, ten methods (five Fourier filters, Gaussian blur, median, non-local means and two wavelet shrinkages) ran on each Bayer plane, with and without the generalized Anscombe transform, and were scored in linear PSNR with scenes as the unit of analysis. With each parameter at its best value on the pre-specified grid, the best Fourier filter (Butterworth) gained 11.63~dB over the noisy input (95\% CI [9.82, 13.58]) and non-local means 12.47~dB ([10.71, 14.18]): no Fourier filter won; non-local means had the highest PSNR. The Wiener filter with a measured noise spectrum beat only the ideal cut (H1: partially supported). The variance-stabilizing transform did not improve the Fourier filters (H2: not supported). Only one of non-local means and wavelets beat the best Fourier filter in edge zones (H3: partially supported). Parameters chosen by SURE fell short of the best setting by 2.21~dB on average (H4: not supported), but the median gap per filter was 0.15 to 0.34~dB: 91\% of the gap comes from three scenes where the noise model underestimates the variance. The residual noise spectrum is not white in three channels (R, G1 and B); in G2 the interval excludes zero but the test is not significant ($p = 0.077$) (H5: supported).
 \end{abstract}
 
 \begin{IEEEkeywords}
-Image denoising, Fourier transform, Wiener filter, Anscombe transform, raw images, low light, pre-registration.
+Image denoising, Fourier transform, Wiener filter, Anscombe transform, raw images, low light, pre-specified protocol.
 \end{IEEEkeywords}
 
 \section{Introduction}
 Photographs taken in very low light are dominated by photon shot noise and read noise. Convolutional networks trained on pairs of short and long exposures can turn such raw data into clean images \cite{sid}, but they are large, need training data from the same sensor and are hard to inspect. Classical filters are small and transparent: a Fourier-domain filter multiplies the spectrum of the image by a transfer function, which by the convolution theorem is the same as convolving the image with a fixed kernel \cite{gonzalez}. The question addressed here is narrow: \emph{on real low-light raw data, how much of the noise do Fourier-domain filters remove, compared with spatial and wavelet methods, and does the choice of noise model or parameter rule matter?}
 
-The study was pre-registered: hypotheses, metrics, statistical tests and decision criteria were written down before any denoising result was computed, and every later change is listed as a dated deviation (Section~\ref{sec:prereg}). The answer is reported whatever its direction; in this data the Fourier filters were not the best family. Nothing here is a learned method: all filters are fixed formulas with at most three parameters.
+The study followed a pre-specified protocol: hypotheses, metrics, statistical tests and decision criteria were written down before any denoising result was computed, and every later change is listed as a dated deviation (Section~\ref{sec:prereg}). The answer is reported whatever its direction; in this data the Fourier filters were not the best family. Nothing here is a learned method: all filters are fixed formulas with at most three parameters.
 
 \section{Related Work}
 The Wiener filter \cite{wiener} is the linear minimum mean squared error estimator for a stationary signal in additive noise; with an estimated signal spectrum it becomes an empirical frequency-domain shrinkage. Ideal, Gaussian and Butterworth \cite{butterworth} low-pass filters are the textbook fixed cuts \cite{gonzalez}; all are computed here with the fast Fourier transform \cite{cooley}. Raw sensor noise is well described by a Poisson-Gaussian model \cite{foi2008}, although real low-light data also contain row patterns, quantization and other components \cite{wei}. The Anscombe transform \cite{anscombe} and its generalized form for Poisson-Gaussian data \cite{murtagh} make the noise approximately Gaussian with unit variance; the exact unbiased inverse \cite{makitalo} avoids the bias of the algebraic inverse at low counts.
@@ -114,17 +131,17 @@ and the ideal filter keeps $\rho \le \rho_c$. The empirical Wiener filter is
 \begin{equation}
 H_W = \max\left(0,\, 1 - \alpha \frac{N(u, v)}{P(u, v)}\right)
 \end{equation}
-where $P$ is the smoothed periodogram of the input and $N$ is either flat (white noise) or the measured spectral shape of the standardized residuals of the other scenes. Gaussian blur, median filtering, non-local means and orthogonal wavelet shrinkage (Haar and the 4-tap Daubechies wavelet D4) are the spatial and wavelet comparators. The parameter grids are those of the protocol.
+where $P$ is the smoothed periodogram of the input and $N$ is either flat (white noise) or the measured spectral shape of the standardized residuals of the other scenes; that shape is interpolated onto the frequency grid without the smoothing applied to $P$. Gaussian blur, median filtering, non-local means and orthogonal wavelet shrinkage (Haar and the 4-tap Daubechies wavelet D4) are the spatial and wavelet comparators. The parameter grids are those of the protocol; for some methods the best value often lies at an end of the grid (Section~\ref{sec:grid}).
 
 \subsection{Parameter selection}
-Four rules choose each filter's parameter: the \emph{oracle} (lowest error against the reference; an upper bound, not usable in practice); the \emph{physical cut} ($\rho_c$ where the radial input power falls to twice the noise power); \emph{SURE} \cite{stein,ramani}, which in the VST domain is
+Four rules choose each filter's parameter: the \emph{oracle} (lowest error against the reference: the best value on the pre-specified grid, not usable in practice); the \emph{physical cut} ($\rho_c$ where the radial input power falls to twice the noise power); \emph{SURE} \cite{stein,ramani}, which in the VST domain, for the stabilized plane $\mathbf{v} = f(z)$, is
 \begin{equation}
 \begin{split}
-\mathrm{SURE} &= \frac{1}{N}\lVert g(z) - z \rVert^2 - 1\\
-&\quad + \frac{2}{N}\,\frac{b^{T}\left(g(z + \epsilon b) - g(z)\right)}{\epsilon}
+\mathrm{SURE} &= \frac{1}{M}\lVert h(\mathbf{v}) - \mathbf{v} \rVert^2 - 1\\
+&\quad + \frac{2}{M}\,\frac{\mathbf{w}^{T}\left(h(\mathbf{v} + \epsilon \mathbf{w}) - h(\mathbf{v})\right)}{\epsilon}
 \end{split}
 \end{equation}
-where $g$ is the denoiser, $N$ the number of pixels and $b$ a Gaussian probe; and \emph{leave-one-scene-out cross-validation} (LOSO), the single setting with the best mean PSNR on the other scenes.
+where $h$ is the denoiser, $M$ the number of pixels and $\mathbf{w}$ a Gaussian probe (new symbols, so that $z$, $b$ and $N$ keep their earlier meaning); and \emph{leave-one-scene-out cross-validation} (LOSO), the single setting with the best mean PSNR on the other scenes. SURE estimates the error in the VST domain, whereas the oracle minimizes the error on linear data, so part of any gap between the two is a difference of criterion.
 
 \subsection{Metrics}
 PSNR is computed on linear data with peak 1 (the normalized white level), over the four planes of a crop and without clipping:
@@ -135,7 +152,7 @@ SSIM \cite{ssim} uses a Gaussian window ($\sigma = 1.5$) and the 99.5th percenti
 
 \section{Experimental Setup}
 \subsection{Study design and hypotheses}
-Table~\ref{tab:design} gives the design of the study for each hypothesis: H1, the Wiener filter with the measured noise spectrum beats the ideal, Gaussian and Butterworth cuts in PSNR; H2, the VST improves the Fourier filters, more so at higher ISO; H3, non-local means and wavelets beat the best Fourier filter in edge zones; H4, SURE stays within 0.5~dB of the oracle; H5, the real noise is not white. No power analysis was done before the study: the sample is the set of test scenes chosen before the protocol, and the sensitivity of each comparison is examined afterwards, as a separate, non-pre-registered analysis (Section~\ref{sec:sens}).
+Table~\ref{tab:design} gives the design of the study for each hypothesis: H1, the Wiener filter with the measured noise spectrum beats the ideal, Gaussian and Butterworth cuts in PSNR; H2, the VST improves the Fourier filters, more so at higher ISO; H3, non-local means and wavelets beat the best Fourier filter in edge zones; H4, SURE stays within 0.5~dB of the oracle; H5, the real noise is not white. No power analysis was done before the study: the sample is the set of test scenes chosen before the protocol, and the sensitivity of each comparison is examined afterwards, as a separate, non-pre-specified analysis (Section~\ref{sec:sens}).
 
 \begin{table*}[!tb]
 \centering
@@ -157,11 +174,11 @@ H4 & Can the cut be chosen without a clean reference? & SURE stays within 0.5~dB
 H5 & Is the real raw noise white? & The spectrum of the standardized residuals is not flat. & Same scenes; flat $32 \times 32$ tiles of the residuals. & Statistic $\log_2(P_\mathrm{low}/P_\mathrm{high})$ per channel with 95\% bootstrap CI; Holm-adjusted Wilcoxon $p$ also reported. & Sample fixed in advance; no power analysis. & Supported if the CI excludes 0 in the four channels; partially in one to three; not supported in none. & That a white Poisson-Gaussian model describes the sensor noise well enough. \\
 \bottomrule
 \end{tabular}
-\par\smallskip\begin{minipage}{\textwidth}\scriptsize Format of the study design table of Peer Community In Registered Reports. It summarizes the protocol written on 2026-12-08 at 07:05 (Lima, UTC$-$5), before any denoising result was computed; the two deviations, D1 and D2, were made before any filter or metric was computed and are described in Section~\ref{sec:prereg}. GAT: generalized Anscombe transform; VST: variance-stabilized domain; oracle: the parameter with the lowest error against the reference; SURE: Stein's unbiased risk estimate; CI: confidence interval.\end{minipage}
+\par\smallskip\begin{minipage}{\textwidth}\scriptsize Adapted from the study design template of Peer Community In Registered Reports (PCI RR); this report is not a Registered Report and was not submitted to PCI RR. The table summarizes the protocol written on 2026-12-08 at 07:05 (Lima, UTC$-$5), before any denoising result was computed; deviations D1 and D2 were made before any filter or metric was computed, D3 (an exploratory analysis) after the results, and all three are described in Section~\ref{sec:prereg}. GAT: generalized Anscombe transform; VST: variance-stabilized domain; oracle: the parameter with the lowest error against the reference; SURE: Stein's unbiased risk estimate; CI: confidence interval.\end{minipage}
 \end{table*}
 
-\subsection{Data}
-48 crops of $512 \times 512$ sensor pixels were taken from 12 scenes of the official test list of the Sony $\alpha$7S~II subset of SID \cite{sid} (4 scenes per exposure ratio, $\times$100, $\times$250 and $\times$300; 4 crops per scene; MIT License according to the project page). Scenes the dataset authors flag as misaligned were left out beforehand. The short exposure is the input and the long exposure the reference. Because the short exposures carry a black-level offset of a few raw units, the exposure gain and one offset per plane were fitted jointly per scene (deviation D2); Table~\ref{tab:scenes} lists them.
+\subsection{Data}\label{sec:data}
+48 crops of $512 \times 512$ sensor pixels were taken from 12 scenes of the official test list of the Sony $\alpha$7S~II subset of SID \cite{sid} (4 scenes per exposure ratio, $\times$100, $\times$250 and $\times$300; 4 crops per scene; terms of use in the Data and Code Availability section). Scenes the dataset authors flag as misaligned were left out beforehand. The crops were placed before the protocol by a fixed rule: in each scene, 80 windows were drawn at random with a fixed seed, windows with more than 0.1\% of pixels near saturation in the long exposure were dropped, and the 4 non-overlapping windows with the largest standard deviation of the long exposure were kept. The crops therefore favour textured regions with edges, which matters for comparisons between fixed and adaptive filters (Section~\ref{sec:limits}). The short exposure is the input and the long exposure the reference. Because the short exposures carry a black-level offset of a few raw units, the exposure gain and one offset per plane were fitted jointly per scene (deviation D2); Table~\ref{tab:scenes} lists them.
 
 \begin{table}[!tb]
 \centering
@@ -186,11 +203,11 @@ Scene & {ISO} & {Ratio} & {$k_0$} & {$k$} & {Offset} & {Kept} & {Var. ratio} \\
 10217 & 8000 & 300 & 427.7 & 310.5 & -2.95 & 1/4 & 0.86 \\
 \bottomrule
 \end{tabular}
-\par\smallskip\begin{minipage}{\columnwidth}\scriptsize One row per scene of the SID Sony test list, sorted by nominal exposure ratio (long/short exposure time). $k_0$: exposure gain fitted through the origin (the pre-registered rule); $k$: gain fitted jointly with one black-level offset per plane (deviation D2), used in the study. Offset: mean of the four plane offsets, in raw units (white minus black = 15\,871). Kept: crops left after the alignment audit, of 4. Var. ratio: median ratio of the observed residual variance to the calibrated model (exploratory, not pre-registered; above 1 the model underestimates the noise).\end{minipage}
+\par\smallskip\begin{minipage}{\columnwidth}\scriptsize One row per scene of the SID Sony test list, sorted by nominal exposure ratio (long/short exposure time). $k_0$: exposure gain fitted through the origin (the pre-specified rule); $k$: gain fitted jointly with one black-level offset per plane (deviation D2), used in the study. Offset: mean of the four plane offsets, in raw units (white minus black = 15\,871). Kept: crops left after the alignment audit, of 4. Var. ratio: median ratio of the observed residual variance to the calibrated model (exploratory, not pre-specified; above 1 the model underestimates the noise); it uses the calibration fitted on all scenes, not the leave-one-scene-out calibration with which each scene was filtered, so the ratio for the model actually used differs slightly.\end{minipage}
 \end{table}
 
 \subsection{Exclusions}
-The pre-registered alignment audit (phase correlation of the gain-matched input and the reference, threshold 0.5 plane pixels) excluded 11 of 48 crops (Table~\ref{tab:excl}); no scene lost all its crops, so 37 crops from 12 scenes were analysed. In 9 of the 11 excluded crops the correlation peak was below 0.1, so the measured shift is probably driven by noise rather than by a real displacement; the rule was applied as written.
+The pre-specified alignment audit (phase correlation of the gain-matched input and the reference, threshold 0.5 plane pixels) excluded 11 of 48 crops (Table~\ref{tab:excl}); no scene lost all its crops, so 37 crops from 12 scenes were analysed. In 9 of the 11 excluded crops the correlation peak was below 0.1, so the measured shift is probably driven by noise rather than by a real displacement; the rule was applied as written. The same caveat holds for the crops that were kept: 12 of the 37 included crops also have a peak below 0.1 (3 below 0.05; minimum 0.027), so for them a measured shift below 0.5 is not reliable either. An exploratory check restricted to the crops with a peak of at least 0.1 is given in Section~\ref{sec:robust}.
 
 \begin{table}[!tb]
 \centering
@@ -218,13 +235,13 @@ Crop & {$dy$} & {$dx$} & {Shift} & {Peak} \\
 \end{table}
 
 \subsection{Statistics}
-The unit of analysis is the scene. Intervals are 95\% percentile intervals of a two-stage cluster bootstrap (scenes, then crops within scenes; 10\,000 resamples) \cite{davison}. Tests are exact two-sided Wilcoxon signed-rank tests on scene means \cite{wilcoxon}, Holm-corrected within each hypothesis family \cite{holm}, $\alpha = 0.05$. The ISO trend uses Spearman's $\rho$ with a one-sided permutation test, and synthetic against real noise uses the two-sample Kolmogorov-Smirnov distance $D$ \cite{massey}. With 12 scenes the smallest attainable exact two-sided Wilcoxon $p$-value is $2/2^{12} = 0.00049$, whatever the size of the effect.
+The unit of analysis is the scene. Intervals are 95\% percentile intervals of a two-stage cluster bootstrap (scenes, then crops within scenes; 10\,000 resamples) \cite{davison}. Tests are exact two-sided Wilcoxon signed-rank tests on scene means \cite{wilcoxon}, Holm-corrected within each hypothesis family \cite{holm}, $\alpha = 0.05$. The ISO trend uses Spearman's $\rho$ with a one-sided permutation test, and synthetic against real noise uses the two-sample Kolmogorov-Smirnov distance $D$ \cite{smirnov}. With 12 scenes the smallest attainable exact two-sided Wilcoxon $p$-value is $2/2^{12} = 0.00049$, whatever the size of the effect.
 
-\subsection{Pre-registration and deviations}\label{sec:prereg}
-The protocol (\texttt{PROTOCOL.md} in the repository) was written on 2026-12-08 at 07:05 (Lima, UTC$-$5), before any calibration, filter or metric was computed. Two deviations were made before any filter or metric was computed: D1 replaced the median absolute deviation by a clipped sample variance in the calibration, because the former underestimated the variance at low photon counts in the pre-registered unit test; D2 added a per-plane black-level offset to the gain fit. No other deviation was made. The per-scene variance ratio in Table~\ref{tab:scenes}, the discussion of misfit scenes and the sensitivity analysis of Section~\ref{sec:sens} are exploratory, not pre-registered.
+\subsection{Protocol and deviations}\label{sec:prereg}
+The protocol (\texttt{PROTOCOL.md} in the repository) was written on 2026-12-08 at 07:05 (Lima, UTC$-$5), before any result was computed; that time is recorded in the author's private version history, and the protocol was not deposited in an external registry. Two deviations were made before any filter or metric was computed: D1 replaced the median absolute deviation by a clipped sample variance in the calibration, because the former underestimated the variance at low photon counts in the pre-specified unit test; D2 added a per-plane black-level offset to the gain fit. D3 was added after all confirmatory results and verdicts were final: an exploratory analysis of crops from a second camera without a reference (Section~\ref{sec:extra}), which changes no hypothesis, criterion, result or verdict. The per-scene variance ratio in Table~\ref{tab:scenes}, the discussion of misfit scenes, the sensitivity analysis of Section~\ref{sec:sens}, the checks of Section~\ref{sec:robust} (added after an external review, from the published per-crop results) and the second-camera analysis are exploratory, not pre-specified.
 
 \section{Results}
-Table~\ref{tab:main} summarizes all methods at their oracle parameter. The noisy input has a mean PSNR of 27.70~dB. In the VST domain the best method was non-local means (39.65~dB) and the best Fourier filter was Butterworth (38.75~dB). Fig.~\ref{fig:psnr} shows the gains and SSIM with their intervals, and Table~\ref{tab:tests} every pre-registered test.
+Table~\ref{tab:main} summarizes all methods at their oracle parameter. The noisy input has a mean PSNR of 27.70~dB. In the VST domain the best method was non-local means (39.65~dB) and the best Fourier filter was Butterworth (38.75~dB). The PSNR values are means over the 37 crops, whereas each gain is a mean over the 12 scenes (as are all tests), so a gain is not the difference of two PSNR values: for non-local means, 39.65 $-$ 27.70 = 11.95~dB, against a gain of 12.47~dB. Fig.~\ref{fig:psnr} shows the gains and SSIM with their intervals, and Table~\ref{tab:tests} every pre-specified test.
 
 \begin{table*}[!tb]
 \centering
@@ -248,7 +265,7 @@ Wavelet (D4) & 36.66 & 9.43 & [7.17, 11.83] & 0.614 & 32.81 & 36.39 \\
 Noisy input & 27.70 & {--} & -- & 0.212 & 26.72 & 27.70 \\
 \bottomrule
 \end{tabular}
-\par\smallskip\begin{minipage}{\textwidth}\scriptsize One row per method, each at the parameter with the lowest error against the reference (oracle; an upper bound). PSNR VST, PSNR linear: mean crop PSNR (dB, linear data, peak 1) with the method run in the variance-stabilized (VST) or linear domain. Gain VST: mean over scenes of PSNR(method) $-$ PSNR(noisy input), dB, with its 95\% two-stage cluster bootstrap confidence interval (CI). SSIM VST: structural similarity (1 = identical). Edges VST: PSNR (dB) over the top 15\% of the reference gradient. Data: 37 crops, 12 scenes.\end{minipage}
+\par\smallskip\begin{minipage}{\textwidth}\scriptsize One row per method, each at the parameter with the lowest error against the reference (oracle: the best value on the pre-specified grid, which needs the reference). PSNR VST, PSNR linear: mean crop PSNR (dB, linear data, peak 1) with the method run in the variance-stabilized (VST) or linear domain. Gain VST: mean over scenes of PSNR(method) $-$ PSNR(noisy input), dB, with its 95\% two-stage cluster bootstrap confidence interval (CI). SSIM VST: structural similarity (1 = identical). Edges VST: PSNR (dB) over the top 15\% of the reference gradient. PSNR, SSIM and Edges are means over the 37 crops; the gain is a mean over the 12 scenes (each scene weighs the same, whatever its number of crops), so it differs from the difference of the PSNR column and the noisy-input row. Data: 37 crops, 12 scenes.\end{minipage}
 \end{table*}
 
 \begin{figure*}[!tb]
@@ -264,19 +281,22 @@ Noisy input & 27.70 & {--} & -- & 0.212 & 26.72 & 27.70 \\
 \addlegendentry{Spatial filters}
 \addplot[only marks, mark=triangle*, mark size=2pt, cW, error bars/.cd, x dir=both, x explicit, error bar style={cW, line width=0.7pt}] table[x=gain, y=idx, x error plus=gp, x error minus=gm] {data/fig1_wavelet.dat};
 \addlegendentry{Wavelets}
+\axisedgeleft
 \nextgroupplot[xlabel={SSIM (noisy input: dashed line)}, xmin=0.05, xmax=0.85, yticklabels={}]
 \draw[cRef, dashed, line width=0.7pt] (axis cs:0.176717,-0.6) -- (axis cs:0.176717,9.6);
+\axisedgeright
 \addplot[only marks, mark=*, mark size=2pt, cF, error bars/.cd, x dir=both, x explicit, error bar style={cF, line width=0.7pt}] table[x=ssim, y=idx, x error plus=sp, x error minus=sm] {data/fig1_fourier.dat};
 \addplot[only marks, mark=square*, mark size=2pt, cS, error bars/.cd, x dir=both, x explicit, error bar style={cS, line width=0.7pt}] table[x=ssim, y=idx, x error plus=sp, x error minus=sm] {data/fig1_spatial.dat};
 \addplot[only marks, mark=triangle*, mark size=2pt, cW, error bars/.cd, x dir=both, x explicit, error bar style={cW, line width=0.7pt}] table[x=ssim, y=idx, x error plus=sp, x error minus=sm] {data/fig1_wavelet.dat};
 \end{groupplot}
+\centeraxes
 \end{tikzpicture}
-\caption{Gain in PSNR over the noisy input (left, dB) and SSIM (right) for each method, VST domain, oracle parameter, sorted by gain. Markers: mean over the 12 scenes; bars: 95\% two-stage cluster bootstrap intervals. Colour and marker give the family: Fourier filters (blue circles), spatial filters (vermilion squares), wavelets (green triangles). The dashed line on the right is the SSIM of the noisy input. Data: \texttt{analysis.json} and \texttt{figure\_data.json}.}\label{fig:psnr}
+\caption{Gain in PSNR over the noisy input (left, dB) and SSIM (right) for each method, VST domain, oracle parameter, sorted by gain. Markers: mean over the 12 scenes; bars: 95\% two-stage cluster bootstrap intervals. Colour and marker give the family: Fourier filters (blue circles), spatial filters (vermilion squares), wavelets (green triangles). The dashed line on the right is the SSIM of the noisy input, also a mean over scenes (0.177); Table~\ref{tab:main} gives means over crops, hence its 0.212 for the noisy input. Data: \texttt{analysis.json} and \texttt{figure\_data.json}.}\label{fig:psnr}
 \end{figure*}
 
 \begin{table*}[!tb]
 \centering
-\caption{Pre-registered tests, grouped by hypothesis}\label{tab:tests}
+\caption{Pre-specified tests, grouped by hypothesis}\label{tab:tests}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}lS[table-format=-1.3]ccc@{}}
@@ -319,40 +339,42 @@ Channel G2 & 0.122 & [0.010, 0.287] & 0.077 & yes \\
 \end{table*}
 
 \subsection{H1: measured-spectrum Wiener against fixed cuts}
-H1 is partially supported. The measured-spectrum Wiener filter differed from the ideal cut by 0.70~dB [0.37, 1.07], from the Gaussian low-pass by $-0.17$~dB [$-0.51$, 0.22] and from the Butterworth filter by $-0.34$~dB [$-0.64$, 0.00]. Against white noise, the measured spectrum changed PSNR by $-0.13$~dB [$-0.31$, 0.04] in the VST domain and $-0.13$~dB [$-0.32$, 0.05] in the linear domain.
+H1 is partially supported. The measured-spectrum Wiener filter differed from the ideal cut by 0.70~dB [0.37, 1.07], from the Gaussian low-pass by $-0.17$~dB [$-0.51$, 0.22] and from the Butterworth filter by $-0.34$~dB [$-0.64$, 0.00]; it beat only the ideal low-pass, and against the others the differences were not significant after the Holm correction. Against white noise, the measured spectrum changed PSNR by $-0.13$~dB [$-0.31$, 0.04] in the VST domain and $-0.13$~dB [$-0.32$, 0.05] in the linear domain.
 
 \subsection{H2: variance stabilization}
-H2 is not supported. The VST minus linear differences were: ideal low-pass 0.10~dB, gaussian low-pass $-0.06$~dB, Butterworth $-0.06$~dB, Wiener (measured spectrum) $-0.10$~dB, Wiener (white noise) $-0.10$~dB. The Spearman correlation between the ISO of each scene and its VST gain was $-0.61$ (one-sided permutation $p = 0.981$); the gain was smaller, not larger, at high ISO (Fig.~\ref{fig:vst}). For non-local means the VST changed PSNR by 0.51~dB [0.16, 0.97].
+H2 is not supported. The VST minus linear differences were: ideal low-pass 0.10~dB, Gaussian low-pass $-0.06$~dB, Butterworth $-0.06$~dB, Wiener (measured spectrum) $-0.10$~dB, Wiener (white noise) $-0.10$~dB. The Spearman correlation between the ISO of each scene and its VST gain was $-0.61$ (one-sided permutation $p = 0.981$); the gain was smaller, not larger, at high ISO (Fig.~\ref{fig:vst}). For non-local means the VST changed PSNR by 0.51~dB [0.16, 0.97].
 
 \begin{figure}[!tb]
 \centering
 \begin{tikzpicture}
-\begin{axis}[xmode=log, log basis x=10, xmin=100, xmax=10000, xtick={1e2,1e3,1e4}, ymin=-1.55766, ymax=1.52826,
+\begin{axis}[ctr, width=0.72\columnwidth, height=0.43\columnwidth, xmode=log, log basis x=10, xmin=100, xmax=10000, xtick={1e2,1e3,1e4}, ymin=-1.55766, ymax=1.52826,
   xlabel={ISO setting of the scene}, ylabel={PSNR(VST) $-$ PSNR(linear) (dB)}]
 \addplot[cRef, dashed, domain=100:10000, samples=2] {0};
-\addplot[only marks, mark=*, mark size=2pt, cF] table[x=iso, y=gain] {data/fig2_vst_gain_iso.dat};
+\addplot[only marks, mark=o, mark size=2.2pt, line width=0.8pt, cF] table[x=iso, y=gain] {data/fig2_vst_gain_iso.dat};
+\axisedges
 \end{axis}
+\centeraxes
 \end{tikzpicture}
-\caption{VST gain per scene against the ISO of the scene (logarithmic axis). Each marker is one of the 12 scenes; the vertical axis is PSNR in the VST domain minus PSNR in the linear domain (dB, oracle parameter), averaged over the five Fourier filters; above the dashed line the VST helps. The Spearman rank correlation between ISO and this gain is $\rho = -0.61$ (one-sided permutation $p = 0.981$ for $\rho > 0$): negative means the VST helps less at higher ISO, the opposite of H2. Data: \texttt{analysis.json}.}\label{fig:vst}
+\caption{VST gain per scene against the ISO of the scene (logarithmic axis). Each marker is one of the 12 scenes (scenes with the same ISO are shifted slightly sideways so that all markers are visible); the vertical axis is PSNR in the VST domain minus PSNR in the linear domain (dB, oracle parameter), averaged over the five Fourier filters; above the dashed line the VST helps. The Spearman rank correlation between ISO and this gain is $\rho = -0.61$ (one-sided permutation $p = 0.981$ for $\rho > 0$): negative means the VST helps less at higher ISO, the opposite of H2. Data: \texttt{analysis.json}.}\label{fig:vst}
 \end{figure}
 
 \subsection{H3: edge zones}
-H3 is partially supported. In edge zones, non-local means differed from Butterworth by 0.83~dB [0.31, 1.37] (Holm $p = 0.012$) and the wavelet (D4) by $-1.72$~dB [$-3.06$, $-0.71$] (Holm $p < 0.001$). Over whole crops, Butterworth differed from non-local means by $-0.84$~dB [$-1.40$, $-0.35$], from Gaussian blur by 0.17~dB [0.06, 0.30] and from the median filter by 2.46~dB [1.68, 3.34]; the Fourier filters minus the wavelet (D4) differed by 1.15, 2.03, 2.20, 1.86, 1.98~dB (ideal, Gaussian, Butterworth, Wiener measured, Wiener white). Fig.~\ref{fig:visual} shows one crop and Fig.~\ref{fig:band} where in frequency each method removes error.
+H3 is partially supported. In edge zones, non-local means differed from Butterworth by 0.83~dB [0.31, 1.37] (Holm $p = 0.012$) and the wavelet (D4) by $-1.72$~dB [$-3.06$, $-0.71$] (Holm $p < 0.001$). Over whole crops, Butterworth differed from non-local means by $-0.84$~dB [$-1.40$, $-0.35$], from Gaussian blur by 0.17~dB [0.06, 0.30] and from the median filter by 2.46~dB [1.68, 3.34]; the Fourier filters minus the wavelet (D4) differed by 1.15, 2.03, 2.20, 1.86, 1.98~dB (ideal, Gaussian, Butterworth, Wiener measured, Wiener white). Fig.~\ref{fig:visual} illustrates the methods on a synthetic scene with a known clean image (no real crop is shown, because the SID data are not redistributed), and Fig.~\ref{fig:band} shows where in frequency each method removes error on the real crops.
 
 \begin{figure*}[!tb]
 \centering
-\begin{minipage}[t]{0.158\textwidth}\centering\includegraphics[width=\linewidth]{visual_noisy.png}\\[1pt]\scriptsize Noisy input\\ 19.67 dB\end{minipage}\hfill\begin{minipage}[t]{0.158\textwidth}\centering\includegraphics[width=\linewidth]{visual_wiener_measured.png}\\[1pt]\scriptsize Wiener (measured spectrum)\\ 31.71 dB\end{minipage}\hfill\begin{minipage}[t]{0.158\textwidth}\centering\includegraphics[width=\linewidth]{visual_gaussian.png}\\[1pt]\scriptsize Gaussian low-pass\\ 33.40 dB\end{minipage}\hfill\begin{minipage}[t]{0.158\textwidth}\centering\includegraphics[width=\linewidth]{visual_nlm.png}\\[1pt]\scriptsize Non-local means\\ 32.85 dB\end{minipage}\hfill\begin{minipage}[t]{0.158\textwidth}\centering\includegraphics[width=\linewidth]{visual_wavelet_d4.png}\\[1pt]\scriptsize Wavelet (D4)\\ 32.08 dB\end{minipage}\hfill\begin{minipage}[t]{0.158\textwidth}\centering\includegraphics[width=\linewidth]{visual_reference.png}\\[1pt]\scriptsize Reference\end{minipage}
-\caption{Crop 10217\_x300\_4 (ISO 8000, exposure ratio $\times$300): mean of the four Bayer planes, display gamma 1/2.2, the same white point in every panel. From left: noisy input, four methods at their oracle parameter (VST domain) and the long-exposure reference. Below each panel: PSNR of the mean plane against the reference. Image data: SID dataset \cite{sid}, MIT License; crop shown only in this report.}\label{fig:visual}
+\begin{minipage}[t]{0.136\textwidth}\centering\includegraphics[width=\linewidth]{synthetic_clean.png}\\[1pt]\scriptsize Clean scene\end{minipage}\hfill\begin{minipage}[t]{0.136\textwidth}\centering\includegraphics[width=\linewidth]{synthetic_noisy.png}\\[1pt]\scriptsize Noisy input\\ 24.49 dB\end{minipage}\hfill\begin{minipage}[t]{0.136\textwidth}\centering\includegraphics[width=\linewidth]{synthetic_ideal.png}\\[1pt]\scriptsize Ideal low-pass\\ 24.49 dB\end{minipage}\hfill\begin{minipage}[t]{0.136\textwidth}\centering\includegraphics[width=\linewidth]{synthetic_gaussian.png}\\[1pt]\scriptsize Gaussian low-pass\\ 24.80 dB\end{minipage}\hfill\begin{minipage}[t]{0.136\textwidth}\centering\includegraphics[width=\linewidth]{synthetic_wiener_white.png}\\[1pt]\scriptsize Wiener (white noise)\\ 26.22 dB\end{minipage}\hfill\begin{minipage}[t]{0.136\textwidth}\centering\includegraphics[width=\linewidth]{synthetic_nlm.png}\\[1pt]\scriptsize Non-local means\\ 38.32 dB\end{minipage}\hfill\begin{minipage}[t]{0.136\textwidth}\centering\includegraphics[width=\linewidth]{synthetic_wavelet_d4.png}\\[1pt]\scriptsize Wavelet (D4)\\ 27.02 dB\end{minipage}
+\caption{Synthetic illustration, computed by the package (no real image): a $256 \times 256$ test scene scaled to a peak of 0.0275 of the white level (about 436 raw units), with Poisson-Gaussian noise ($a = 2 \times 10^{-4}$, $b = 4 \times 10^{-7}$), denoised in the VST domain with each method at the parameter that minimizes the error against the known clean scene. Display: gamma 1/2.2, the same white point (the clean peak) in every panel. Below each panel: PSNR against the clean scene, with its peak as reference level (so the values are not comparable with Table~\ref{tab:main}). On this very dark scene the ideal low-pass and Gaussian low-pass chose almost no filtering, so their panels look like the input. Data: \texttt{figure\_data.json} and \texttt{figures/synthetic\_*.png}.}\label{fig:visual}
 \end{figure*}
 
 \begin{figure}[!tb]
 \centering
 \begin{tikzpicture}
-\begin{axis}[ymode=log, log basis y=10, xmin=0, xmax=0.5, ymin=0.01, ymax=10, ytick={1e-2,1e-1,1e0,1e1},
+\begin{axis}[ctr, width=0.68\columnwidth, height=0.42\columnwidth, ymode=log, log basis y=10, xmin=0, xmax=0.5, ymin=0.01, ymax=10, ytick={1e-2,1e-1,1e0,1e1},
   xlabel={Band centre $\rho$ (cycles per plane pixel)}, ylabel={Error energy / noisy input},
   legend style={at={(0.5,1.03)}, anchor=south, legend columns=2}]
 \addplot[cRef, dashed, domain=0:0.5, samples=2, forget plot] {1};
-\addplot[cF, solid, mark=triangle, mark size=1.8pt, mark options={solid}, line width=0.8pt] table[x=rho, y=ratio] {data/fig4_butterworth.dat};
+\addplot[cF, solid, mark=triangle*, mark size=1.8pt, mark options={solid}, line width=0.8pt] table[x=rho, y=ratio] {data/fig4_butterworth.dat};
 \addlegendentry{Butterworth}
 \addplot[cF, solid, mark=diamond, mark size=1.8pt, mark options={solid}, line width=0.8pt] table[x=rho, y=ratio] {data/fig4_wiener_measured.dat};
 \addlegendentry{Wiener (measured spectrum)}
@@ -362,13 +384,15 @@ H3 is partially supported. In edge zones, non-local means differed from Butterwo
 \addlegendentry{Non-local means}
 \addplot[cW, dotted, mark=diamond*, mark size=1.8pt, mark options={solid}, line width=0.8pt] table[x=rho, y=ratio] {data/fig4_wavelet_d4.dat};
 \addlegendentry{Wavelet (D4)}
+\axisedges
 \end{axis}
+\centeraxes
 \end{tikzpicture}
 \caption{Error energy per radial frequency band, divided by the error energy of the noisy input in the same band (VST domain, oracle parameter, mean over crops; logarithmic axis). Below the dashed line at 1 the method removed error in that band; above it, it added error (for example, by blurring detail). The last band also takes the corners above $\rho = 0.5$. Colour and line type give the family (blue solid: Fourier; vermilion dashed: spatial; green dotted: wavelet); the marker gives the method. Data: \texttt{analysis.json}.}\label{fig:band}
 \end{figure}
 
 \subsection{H4 and the selection rules}
-H4 is not supported. The mean oracle$-$SURE gap of the Fourier filters ranged from 2.12 to 2.38~dB, with upper interval bounds up to 5.00~dB. Table~\ref{tab:sel} compares the four rules. The gap is concentrated in the scenes where the observed noise variance exceeds the model (10193: $\times$2.58, 10178: $\times$1.86, 10011: $\times$1.70): there the noise level given to SURE is too low, so it chooses too little smoothing (Fig.~\ref{fig:sure}).
+H4 is not supported. The mean oracle$-$SURE gap of the Fourier filters ranged from 2.12 to 2.38~dB, with upper interval bounds up to 5.00~dB. The mean is driven by a few scenes: the median gap over scenes was 0.15 to 0.34~dB depending on the filter, the largest scene gap was 13.63~dB, and the three scenes with the largest gap (10193, 10178 and 10011) account for 91\% of the summed gap (exploratory, Section~\ref{sec:robust}). In those scenes SURE often chose the end of the grid with the least smoothing, that is, almost no filtering (Butterworth: 23 of 148 planes, all from scenes 10011, 10178 and 10193; Gaussian low-pass: 13 of 148 planes, all from scenes 10178 and 10193; ideal low-pass: 25 of 148 planes, all from scenes 10011, 10178 and 10193). Table~\ref{tab:sel} compares the four rules. The gap is concentrated in the scenes where the observed noise variance exceeds the model (10193: $\times$2.58, 10178: $\times$1.86, 10011: $\times$1.70): there the noise level given to SURE is too low, so it chooses too little smoothing (Fig.~\ref{fig:sure}). Part of the gap may also come from the difference of criterion between SURE (VST domain) and the oracle (linear data).
 
 \begin{table}[!tb]
 \centering
@@ -391,38 +415,40 @@ Wavelet (Haar) & 35.94 & {--\textsuperscript{b}} & 0.00 & 0.00 \\
 Wavelet (D4) & 36.66 & {--\textsuperscript{b}} & 0.00 & 0.00 \\
 \bottomrule
 \end{tabular}
-\par\smallskip\begin{minipage}{\columnwidth}\scriptsize Oracle: mean crop PSNR (dB) at the parameter with the lowest error against the reference (upper bound). Physical, SURE, LOSO: mean gap to the oracle in dB (oracle minus rule; positive = the rule is worse, 0 = it found the oracle). Physical: cut where the input power falls to twice the noise power (Fourier filters only). SURE: Stein's unbiased risk estimate. LOSO: leave-one-scene-out cross-validation. \textsuperscript{a}Non-local means was excluded from SURE by the protocol, because of its cost. \textsuperscript{b}No physical cut is defined for spatial and wavelet methods.\end{minipage}
+\par\smallskip\begin{minipage}{\columnwidth}\scriptsize Oracle: mean crop PSNR (dB) at the parameter with the lowest error against the reference (the best value on the pre-specified grid). Physical, SURE, LOSO: mean gap to the oracle in dB (oracle minus rule; positive = the rule is worse, 0 = it found the oracle). Physical: cut where the input power falls to twice the noise power (Fourier filters only). SURE: Stein's unbiased risk estimate. LOSO: leave-one-scene-out cross-validation. \textsuperscript{a}Non-local means was excluded from SURE by the protocol, because of its cost. \textsuperscript{b}No physical cut is defined for spatial and wavelet methods.\end{minipage}
 \end{table}
 
 \begin{figure}[!tb]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=0.92\columnwidth, height=0.92\columnwidth, xmin=18, xmax=50, ymin=18, ymax=50,
+\begin{axis}[ctr, width=0.74\columnwidth, height=0.74\columnwidth, xmin=18, xmax=50, ymin=18, ymax=50,
   xlabel={Crop PSNR, oracle parameter (dB)}, ylabel={Crop PSNR, SURE parameter (dB)},
   legend style={at={(0.5,1.03)}, anchor=south, legend columns=2}]
 \addplot[cRef, dashed, domain=18:50, samples=2, forget plot] {x};
-\addplot[only marks, mark=o, mark size=1.7pt, cF] table[x=oracle, y=sure] {data/fig5_ideal.dat};
+\addplot[only marks, mark=o, mark size=2pt, line width=0.6pt, cF] table[x=oracle, y=sure] {data/fig5_ideal.dat};
 \addlegendentry{Ideal low-pass}
-\addplot[only marks, mark=square, mark size=1.7pt, cF] table[x=oracle, y=sure] {data/fig5_gaussian.dat};
+\addplot[only marks, mark=square*, mark size=2pt, line width=0.6pt, cF] table[x=oracle, y=sure] {data/fig5_gaussian.dat};
 \addlegendentry{Gaussian low-pass}
-\addplot[only marks, mark=triangle, mark size=1.7pt, cF] table[x=oracle, y=sure] {data/fig5_butterworth.dat};
+\addplot[only marks, mark=triangle*, mark size=2pt, line width=0.6pt, cF] table[x=oracle, y=sure] {data/fig5_butterworth.dat};
 \addlegendentry{Butterworth}
-\addplot[only marks, mark=diamond, mark size=1.7pt, cF] table[x=oracle, y=sure] {data/fig5_wiener_measured.dat};
+\addplot[only marks, mark=diamond, mark size=2pt, line width=0.6pt, cF] table[x=oracle, y=sure] {data/fig5_wiener_measured.dat};
 \addlegendentry{Wiener (measured spectrum)}
-\addplot[only marks, mark=pentagon, mark size=1.7pt, cF] table[x=oracle, y=sure] {data/fig5_wiener_white.dat};
+\addplot[only marks, mark=x, mark size=2pt, line width=0.6pt, cF] table[x=oracle, y=sure] {data/fig5_wiener_white.dat};
 \addlegendentry{Wiener (white noise)}
+\axisedges
 \end{axis}
+\centeraxes
 \end{tikzpicture}
 \caption{Crop PSNR with the parameter chosen by SURE (vertical) against the oracle parameter (horizontal), for the five Fourier filters in the VST domain; one marker per crop and filter (37 crops). On the dashed diagonal SURE found the oracle setting; below it SURE lost PSNR. All markers are Fourier filters (blue); the marker shape gives the filter. Data: \texttt{selections.json}.}\label{fig:sure}
 \end{figure}
 
 \subsection{H5: the noise spectrum}
-H5 is supported. In flat tiles the low/high band power ratio of the standardized residuals was R 0.108 [0.041, 0.175], G1 0.161 [0.045, 0.337], B 0.164 [0.098, 0.247], G2 0.122 [0.010, 0.287] ($\log_2$ units; 0 for white noise). The G1--G2 residual correlation was 0.024 [0.015, 0.040]. Fig.~\ref{fig:radial} shows the radial spectra of an example crop with its physical cut, Fig.~\ref{fig:res2d} the mean two-dimensional residual spectrum and Fig.~\ref{fig:noise} the calibration of the noise model.
+H5 is supported. In flat tiles the low/high band power ratio of the standardized residuals was R 0.108 [0.041, 0.175], G1 0.161 [0.045, 0.337], B 0.164 [0.098, 0.247], G2 0.122 [0.010, 0.287] ($\log_2$ units; 0 for white noise). The criterion of the protocol (the interval excludes 0) holds in all four channels, but the Holm-adjusted Wilcoxon test agrees only in R, G1 and B: in G2 the lower bound is only 0.010 and the test is not significant (Holm $p = 0.077$). One scene weighs a lot: scene 10163 gives the largest value in G1 (0.844) and in G2 (0.704). The power on the two frequency axes relative to the rest was 2.57 to 2.70 in the four channels, which fits row and column patterns of the sensor; an alternative explanation is discussed in Section~\ref{sec:limits}. The G1--G2 residual correlation was 0.024 [0.015, 0.040]. Fig.~\ref{fig:radial} shows the radial spectra of an example crop with its physical cut, Fig.~\ref{fig:res2d} the mean two-dimensional residual spectrum and Fig.~\ref{fig:noise} the calibration of the noise model.
 
 \begin{figure}[!tb]
 \centering
 \begin{tikzpicture}
-\begin{axis}[ymode=log, log basis y=10, xmin=0, xmax=0.5, ymin=0.0001, ymax=100000, ytick={1e-4,1e-3,1e-2,1e-1,1e0,1e1,1e2,1e3,1e4,1e5},
+\begin{axis}[ctr, width=0.68\columnwidth, height=0.42\columnwidth, ymode=log, log basis y=10, xmin=0, xmax=0.5, ymin=0.0001, ymax=100000, ytick={1e-4,1e-3,1e-2,1e-1,1e0,1e1,1e2,1e3,1e4,1e5},
   xlabel={Radial frequency $\rho$ (cycles per plane pixel)}, ylabel={Power (noise level = 1)},
   legend style={at={(0.5,1.03)}, anchor=south, legend columns=3}]
 \addplot[cF, solid, line width=0.9pt] table[x=rho, y=input] {data/fig6_radial.dat};
@@ -433,7 +459,9 @@ H5 is supported. In flat tiles the low/high band power ratio of the standardized
 \addlegendentry{Noise level}
 \draw[black, line width=0.6pt] (axis cs:0.0429688,0.0001) -- (axis cs:0.0429688,100000);
 \node[anchor=north west, font=\scriptsize, fill=white, inner sep=1pt] at (axis cs:0.0429688,100000) {physical cut, $\rho = 0.043$};
+\axisedges
 \end{axis}
+\centeraxes
 \end{tikzpicture}
 \caption{Radial power spectrum of the noisy input and of the reference for crop 10217\_x300\_4 (ISO 8000, G1 plane, VST domain, logarithmic axis), in units of the noise level (dotted line at 1). Where the input meets the noise level, noise dominates; the vertical line is the physical cut used by the physical selection rule. Data: \texttt{figure\_data.json}.}\label{fig:radial}
 \end{figure}
@@ -457,8 +485,8 @@ H5 is supported. In flat tiles the low/high band power ratio of the standardized
 \centering
 \begin{tikzpicture}
 \begin{groupplot}[group style={group size=4 by 1, horizontal sep=0.25cm}, scale only axis, width=0.195\textwidth, height=0.17\textwidth,
-  xmode=log, ymode=log, log basis x=10, log basis y=10, xmin=1e-06, xmax=0.01, ymin=1e-09, ymax=1e-05,
-  xtick={1e-5,1e-4,1e-3}, ytick={1e-9,1e-8,1e-7,1e-6,1e-5}, xlabel={Clean signal $\mu$ (normalized)}]
+  xmode=log, ymode=log, log basis x=10, log basis y=10, xmin=1e-07, xmax=0.01, ymin=1e-09, ymax=1e-05,
+  xtick={1e-6,1e-5,1e-4,1e-3}, ytick={1e-9,1e-8,1e-7,1e-6,1e-5}, xlabel={Clean signal $\mu$ (normalized)}]
 \nextgroupplot[title={R}, ylabel={Residual variance}, legend to name=noiselegend, legend columns=3]
 \addlegendimage{only marks, mark=o, mark size=1.4pt, cLow}
 \addlegendentry{ISO $\le$ 500: binned variance}
@@ -478,6 +506,7 @@ H5 is supported. In flat tiles the low/high band power ratio of the standardized
 \addplot[cMid, dashed, line width=0.7pt, no markers] table[x=mu, y=model] {data/fig8_R_medium.dat};
 \addplot[only marks, mark=triangle, mark size=1.1pt, cHigh] table[x=mu, y=var] {data/fig8_R_high.dat};
 \addplot[cHigh, dotted, line width=0.7pt, no markers] table[x=mu, y=model] {data/fig8_R_high.dat};
+\axisedgeleft
 \nextgroupplot[title={G1}, yticklabels={}]
 \addplot[only marks, mark=o, mark size=1.1pt, cLow] table[x=mu, y=var] {data/fig8_G1_low.dat};
 \addplot[cLow, solid, line width=0.7pt, no markers] table[x=mu, y=model] {data/fig8_G1_low.dat};
@@ -499,7 +528,9 @@ H5 is supported. In flat tiles the low/high band power ratio of the standardized
 \addplot[cMid, dashed, line width=0.7pt, no markers] table[x=mu, y=model] {data/fig8_G2_medium.dat};
 \addplot[only marks, mark=triangle, mark size=1.1pt, cHigh] table[x=mu, y=var] {data/fig8_G2_high.dat};
 \addplot[cHigh, dotted, line width=0.7pt, no markers] table[x=mu, y=model] {data/fig8_G2_high.dat};
+\axisedgeright
 \end{groupplot}
+\centeraxes
 \end{tikzpicture}\\[2pt]
 \ref{noiselegend}
 \caption{Noise calibration per Bayer channel (R, G1, B, G2): variance of the residual short $-$ long/$k$ against the clean signal level $\mu$ (both normalized to the white level; logarithmic axes). Markers: variance in 16 quantile bins of $\mu$ per scene; lines: the fitted Poisson-Gaussian model of \eqref{eq:residual}. Colour, marker and line type give the ISO range of the scene. Data: \texttt{noise\_calibration.json}.}\label{fig:noise}
@@ -532,7 +563,7 @@ Channel R & 12 & 12.72 [10.76, 14.69] & 13.48 [11.70, 15.24] & 10.29 [7.72, 12.8
 \par\smallskip\begin{minipage}{\textwidth}\scriptsize Mean gain in PSNR over the noisy input (dB; VST domain, oracle parameter) with its 95\% two-stage cluster bootstrap interval, for the best Fourier filter (Butterworth), non-local means and the best wavelet (wavelet (D4)). Ratio: nominal exposure ratio of the scene; ISO ranges as in the protocol; Channel: Bayer plane (per-plane PSNR). Scenes: number of scenes in the stratum (few scenes give wide intervals).\end{minipage}
 \end{table*}
 
-By the pre-registered criterion ($D < 0.05$), synthetic Poisson-Gaussian noise with the calibrated parameters was close to the real standardized residuals in 4 of 4 channels (Table~\ref{tab:ks}). The standard deviation of the real residuals ranged from 1.166 to 1.228 (1 under the model), against about 1 for the synthetic ones.
+By the pre-specified criterion ($D < 0.05$), synthetic Poisson-Gaussian noise with the calibrated parameters was close to the real standardized residuals in 4 of 4 channels (Table~\ref{tab:ks}). The standard deviation of the real residuals ranged from 1.166 to 1.228 (1 under the model), against about 1 for the synthetic ones. ``Close'' is the descriptive threshold of the protocol, not a test of equality: with this many pixels the largest Kolmogorov-Smirnov $p$-value of the four channels is $<0.001$.
 
 \begin{table}[!tb]
 \centering
@@ -549,7 +580,7 @@ B & 0.0271 & yes & 1.228 & 1.000 & 0.202 & [0.106, 0.312] \\
 G2 & 0.0182 & yes & 1.166 & 0.999 & 0.118 & [$-0.026$, 0.303] \\
 \bottomrule
 \end{tabular}
-\par\smallskip\begin{minipage}{\columnwidth}\scriptsize Ch.: Bayer channel. $D$: two-sample Kolmogorov-Smirnov distance between real and synthetic standardized residuals (0 = same distribution); Close: $D < 0.05$ (pre-registered). SD real, SD syn.: standard deviation of the real and synthetic standardized residuals (1 if the model is right). $\Delta$: $\log_2(P_\mathrm{low}/P_\mathrm{high})$ of the real minus the synthetic residuals, with its 95\% bootstrap interval (positive = the real noise has relatively more low-frequency power).\end{minipage}
+\par\smallskip\begin{minipage}{\columnwidth}\scriptsize Ch.: Bayer channel. $D$: two-sample Kolmogorov-Smirnov distance between real and synthetic standardized residuals (0 = same distribution); Close: $D < 0.05$ (pre-specified). SD real, SD syn.: standard deviation of the real and synthetic standardized residuals (1 if the model is right). $\Delta$: $\log_2(P_\mathrm{low}/P_\mathrm{high})$ of the real minus the synthetic residuals, with its 95\% bootstrap interval (positive = the real noise has relatively more low-frequency power).\end{minipage}
 \end{table}
 
 Table~\ref{tab:cost} and Fig.~\ref{fig:cost} relate quality to compute time on one $256 \times 256$ plane (machine-dependent).
@@ -581,7 +612,7 @@ Wavelet (D4) & 105.8 & 9.43 & 5 \\
 \begin{figure}[!tb]
 \centering
 \begin{tikzpicture}
-\begin{axis}[xmode=log, log basis x=10, xmin=10, xmax=1000, xtick={1e1,1e2,1e3}, ymin=7.5, ymax=13.5,
+\begin{axis}[ctr, width=0.74\columnwidth, height=0.40\columnwidth, xmode=log, log basis x=10, xmin=10, xmax=1000, xtick={1e1,1e2,1e3}, ymin=7.5, ymax=13.5,
   xlabel={Median time per $256 \times 256$ plane (ms)}, ylabel={PSNR gain over the noisy input (dB)},
   legend style={at={(0.5,1.03)}, anchor=south, legend columns=3, /tikz/every even column/.append style={column sep=0.6em}}]
 \addplot[only marks, mark=*, mark size=2pt, cF] table[x=ms, y=gain] {data/fig9_fourier.dat};
@@ -600,13 +631,15 @@ Wavelet (D4) & 105.8 & 9.43 & 5 \\
 \path (axis cs:204.79,12.466) ++(4pt,0pt) node[anchor=west, inner sep=1pt, font=\scriptsize, align=left, text=black] {Non-local\\means};
 \path (axis cs:80.7613,8.75952) ++(-4pt,0pt) node[anchor=east, inner sep=1pt, font=\scriptsize, align=right, text=black] {Wavelet (Haar)};
 \path (axis cs:105.815,9.4268) ++(5pt,3pt) node[anchor=south west, inner sep=1pt, font=\scriptsize, align=left, text=black] {Wavelet (D4)};
+\axisedges
 \end{axis}
+\centeraxes
 \end{tikzpicture}
 \caption{Quality against compute cost: mean PSNR gain over the noisy input (dB, VST, oracle) against the median time per $256 \times 256$ plane (ms, logarithmic axis; machine-dependent). Colour and marker give the family; each point is labelled with its method, and the exact times are in Table~\ref{tab:cost}. Data: \texttt{analysis.json} and \texttt{timing.json}.}\label{fig:cost}
 \end{figure}
 
 \subsection{Published state of the art}
-Table~\ref{tab:sota} quotes published figures \cite{sid,bm3d} for orientation only. Not comparable one to one: different images, noise that is synthetic (BM3D) or real but processed to sRGB (SID), and metrics computed in a different domain. This study measures PSNR on linear raw Bayer planes of 37 crops of 512 x 512 sensor pixels; its numbers can only be compared among the methods it runs.
+Table~\ref{tab:sota} quotes published figures \cite{sid,bm3d} for orientation only. Not comparable one to one: different images, noise that is synthetic (BM3D) or real but processed to sRGB (SID), and metrics computed in a different domain. This study measures PSNR on linear raw Bayer planes of 37 crops of $512 \times 512$ sensor pixels; its numbers can only be compared among the methods it runs.
 
 \begin{table*}[!tb]
 \centering
@@ -617,22 +650,24 @@ Table~\ref{tab:sota} quotes published figures \cite{sid,bm3d} for orientation on
 \toprule
 Method & Data & Domain of the metric & {PSNR (dB)} & {SSIM} \\
 \midrule
-SID: end-to-end convolutional network, raw input to sRGB output & Full Sony alpha 7S II test set of SID (all exposure ratios), full-resolution images & sRGB output of the whole processing pipeline, compared with the long exposure processed by a conventional pipeline & 28.88 & 0.787 \\
-BM3D: block matching and 3-D collaborative filtering & Grayscale test image Lena (512 x 512) with additive white Gaussian noise, sigma = 25 on the 0-255 scale & 8-bit grayscale intensities, synthetic white Gaussian noise of known level & 32.08 & {--} \\
+SID: end-to-end convolutional network, raw input to sRGB output & Full Sony $\alpha$7S~II test set of SID (all exposure ratios), full-resolution images\textsuperscript{a} & sRGB output of the whole processing pipeline, compared with the long exposure processed by a conventional pipeline & 28.88 & 0.787 \\
+BM3D: Block-Matching and 3D filtering & Grayscale test image Lena ($512 \times 512$) with additive white Gaussian noise, $\sigma = 25$ on the 0--255 scale & 8-bit grayscale intensities, synthetic white Gaussian noise of known level & 32.08 & {--} \\
 \bottomrule
 \end{tabular}
-\par\smallskip\begin{minipage}{\textwidth}\scriptsize Figures quoted from the original publications (first row: SID; second row: BM3D) for orientation only; they are not comparable one to one with this study (different images, noise and metric domain). A dash means the source gives no value.\end{minipage}
+\par\smallskip\begin{minipage}{\textwidth}\scriptsize Figures quoted from the original publications (first row: SID; second row: BM3D) for orientation only; they are not comparable one to one with this study (different images, noise and metric domain). The SID figures are those of the default pipeline for the Sony set in Table~3 of the original article; the BM3D figure is the one the original article reports for the Lena test image. A dash means the source gives no value. \textsuperscript{a}Test set and resolution as inferred from the paper; they are not stated in its Table~3, and the dataset authors later asked that images 10034, 10045 and 10172 be left out of quantitative results, after the article was published.\end{minipage}
 \end{table*}
 
-\subsection{Sensitivity analysis (post hoc, not pre-registered)}\label{sec:sens}
-This analysis was added after the results were known; it was not pre-registered and it is not ``observed power'': it does not treat the observed differences as the true effects. For each paired comparison of H1 to H4 it asks how large a true mean difference would have to be for the study's own test to detect it with 80\% power, given the spread between scenes that the study observed. The test is the exact two-sided Wilcoxon signed-rank test on 12 scenes at the most stringent Holm step of its family ($p \le \alpha/m$, $\alpha = 0.05$). Power is estimated by simulation: the observed scene-level differences are centred on zero, resampled with replacement and shifted by the candidate effect (4\,000 draws, the same for every effect, seed derived from the base seed); the minimum detectable effect (MDE) is found by bisection. As a check, the paired $t$ approximation $(t_{1-\alpha/(2m)} + t_{0.80})\,\mathrm{SD}/\sqrt{n}$ is also given (Table~\ref{tab:sens}).
+\subsection{Sensitivity analysis (post hoc, not pre-specified)}\label{sec:sens}
+This analysis was added after the results were known; it was not pre-specified and it is not ``observed power'': it does not treat the observed differences as the true effects. For each paired comparison of H1 to H4 it asks how large a true mean difference would have to be for the study's own test to detect it with 80\% power, given the spread between scenes that the study observed. The test is the exact two-sided Wilcoxon signed-rank test on 12 scenes at the most stringent Holm step of its family ($p \le \alpha/m$, $\alpha = 0.05$). Power is estimated by simulation: the observed scene-level differences are centred on zero, resampled with replacement and shifted by the candidate effect (4\,000 draws, the same for every effect, seed derived from the base seed); the minimum detectable effect (MDE) is found by bisection. As a check, the paired $t$ approximation $(t_{1-\alpha/(2m)} + t_{0.80})\,\mathrm{SD}/\sqrt{n}$ is also given (Table~\ref{tab:sens}).
 
 The MDE ranged by family as follows: H1 0.49 to 0.62~dB; H2 0.59 to 0.88~dB; H3 0.92 to 2.49~dB; H4 2.06 to 2.35~dB. With 12 scenes the smallest attainable exact two-sided $p$-value is $2/2^{12} = 0.00049$, so after Holm the smallest attainable adjusted $p$ is 0.0015 for H1 ($m = 3$), 0.0024 for H2 ($m = 5$), 0.0010 for H3 ($m = 2$), 0.0024 for H4 ($m = 5$): no effect, however large, could give a smaller value. 
-The study could not detect reliably a true difference of the size observed in 9 of 15 comparisons: Wiener (measured spectrum) minus Gaussian low-pass (observed $-0.17$~dB, MDE 0.62~dB); Wiener (measured spectrum) minus Butterworth (observed $-0.34$~dB, MDE 0.49~dB); Ideal low-pass: VST minus linear (observed 0.10~dB, MDE 0.59~dB); Gaussian low-pass: VST minus linear (observed $-0.06$~dB, MDE 0.78~dB); Butterworth: VST minus linear (observed $-0.06$~dB, MDE 0.70~dB); Wiener (measured spectrum): VST minus linear (observed $-0.10$~dB, MDE 0.88~dB); Wiener (white noise): VST minus linear (observed $-0.10$~dB, MDE 0.76~dB); Edges: Non-local means minus Butterworth (observed 0.83~dB, MDE 0.92~dB); Edges: Wavelet (D4) minus Butterworth (observed $-1.72$~dB, MDE 2.49~dB). For these comparisons a non-significant result means only that any true difference is probably smaller than the MDE, not that there is none. H4 has no pre-registered test (its criterion is the upper bound of the bootstrap interval); its rows give the resolution of a test of a zero gap.
+Of the tested comparisons (H1 to H3), 7 were not significant and had an observed difference smaller than their MDE: Wiener (measured spectrum) minus Gaussian low-pass (observed $-0.17$~dB, MDE 0.62~dB); Wiener (measured spectrum) minus Butterworth (observed $-0.34$~dB, MDE 0.49~dB); Ideal low-pass: VST minus linear (observed 0.10~dB, MDE 0.59~dB); Gaussian low-pass: VST minus linear (observed $-0.06$~dB, MDE 0.78~dB); Butterworth: VST minus linear (observed $-0.06$~dB, MDE 0.70~dB); Wiener (measured spectrum): VST minus linear (observed $-0.10$~dB, MDE 0.88~dB); Wiener (white noise): VST minus linear (observed $-0.10$~dB, MDE 0.76~dB). For these, a non-significant result means only that any true difference is probably smaller than the MDE, not that there is none. 
+Two significant comparisons also had an observed difference smaller than the MDE (Edges: Non-local means minus Butterworth (observed 0.83~dB, MDE 0.92~dB); Edges: Wavelet (D4) minus Butterworth (observed $-1.72$~dB, MDE 2.49~dB)): a significant result is possible below the MDE, because the MDE is the effect detected with 80\% power, not the smallest effect that can be detected at all. 
+H4 has no pre-specified test (its criterion is the upper bound of the bootstrap interval); its rows give the resolution of a test of a zero gap. For H4 the paired $t$ approximation gives an MDE 1.9 to 2.2 times the simulated Wilcoxon value: the scene gaps are very skewed (a few scenes carry most of the gap, Section~\ref{sec:robust}), which inflates the standard deviation used by the $t$ approximation, whereas the rank test is not driven by the size of the largest gaps.
 
 \begin{table*}[!tb]
 \centering
-\caption{Minimum detectable effect of each comparison (post hoc, not pre-registered)}\label{tab:sens}
+\caption{Minimum detectable effect of each comparison (post hoc, not pre-specified)}\label{tab:sens}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}llcS[table-format=1.4]S[table-format=2.2]S[table-format=-2.2]S[table-format=2.2]S[table-format=2.2]c@{}}
@@ -656,33 +691,123 @@ H4 & Wiener (measured spectrum): oracle minus SURE & 5 & 0.0100 & 3.54 & 2.12 & 
 H4 & Wiener (white noise): oracle minus SURE & 5 & 0.0100 & 3.48 & 2.13 & 2.06 & 3.99 & no \\
 \bottomrule
 \end{tabular}
-\par\smallskip\begin{minipage}{\textwidth}\scriptsize Sensitivity analysis added after the results; not part of the protocol and not ``observed power''. $m$: size of the Holm family; $\alpha/m$: per-test level at the most stringent Holm step ($\alpha = 0.05$, two-sided). SD: standard deviation between the 12 scene-level differences (dB). Observed: mean of those differences (dB; same sign convention as Table~\ref{tab:tests}). MDE Wilcoxon: smallest true mean difference (dB) that the exact Wilcoxon test detects with 80\% power, by simulation from the observed scene differences. MDE $t$: paired $t$ approximation, as a check. Observed $<$ MDE: the observed difference is smaller than what the study could detect reliably. H4 rows: no pre-registered test (resolution of a test of a zero gap). Data: \texttt{sensitivity.json}.\end{minipage}
+\par\smallskip\begin{minipage}{\textwidth}\scriptsize Sensitivity analysis added after the results; not part of the protocol and not ``observed power''. $m$: size of the Holm family; $\alpha/m$: per-test level at the most stringent Holm step ($\alpha = 0.05$, two-sided). SD: standard deviation between the 12 scene-level differences (dB). Observed: mean of those differences (dB; same sign convention as Table~\ref{tab:tests}). MDE Wilcoxon: smallest true mean difference (dB) that the exact Wilcoxon test detects with 80\% power, by simulation from the observed scene differences. MDE $t$: paired $t$ approximation, as a check. Observed $<$ MDE: the observed difference is smaller than what the study could detect reliably. H4 rows: no pre-specified test (resolution of a test of a zero gap). Data: \texttt{sensitivity.json}.\end{minipage}
 \end{table*}
 
+\subsection{Exploratory checks (not pre-specified)}\label{sec:robust}\label{sec:grid}
+These checks were added after an external review of the results. They are not pre-specified, they use only the published per-crop results (\texttt{exploratory.json}, computed from \texttt{selections.json}, \texttt{analysis.json} and \texttt{data\_preparation.json}) and they change no result or verdict.
+
+\emph{Grid edge.} The oracle is the best value on the pre-specified grid, which is not always the best value of the method. Table~\ref{tab:grid} gives the share of planes whose oracle parameter lies at the end of the grid with the most smoothing. Non-local means took its largest $h$ factor in 47\% of the planes in the VST domain and 72\% in the linear domain, and the wavelets their largest number of levels in 91 to 98\%; the Fourier filters reached that end in at most 22\%. The best method of the study is thus also the one most limited by its grid, and the ranking of the families holds for these grids, not necessarily for wider ones.
+
+\begin{table}[!tb]
+\centering
+\caption{Oracle choices at the edge of the parameter grid (exploratory)}\label{tab:grid}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}llcS[table-format=2.1]S[table-format=2.1]@{}}
+\toprule
+Method & Parameter & {Edge} & {VST (\%)} & {Linear (\%)} \\
+\midrule
+Ideal low-pass & cut-off & 0.04 & 15.5 & 21.6 \\
+Gaussian low-pass & $\sigma$ & 4 & 13.5 & 14.9 \\
+Butterworth & cut-off & 0.04 & 14.2 & 15.5 \\
+Wiener (measured spectrum) & $\alpha$ & 6 & 9.5 & 4.1 \\
+Wiener (white noise) & $\alpha$ & 6 & 10.8 & 12.8 \\
+Gaussian blur & $\sigma$ & 4 & 13.5 & 14.9 \\
+Median & window & 7 & 62.8 & 63.5 \\
+Non-local means & $h$ factor & 1.3 & 46.6 & 71.6 \\
+Wavelet (Haar) & levels & 5 & 95.3 & 98.0 \\
+Wavelet (D4) & levels & 5 & 91.2 & 93.9 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\columnwidth}\scriptsize Share of the 148 planes whose oracle parameter equals the end of the pre-specified grid with the most smoothing (Edge: that value; smallest cut-off, largest $\sigma$, $\alpha$, window, $h$ factor or number of levels), in the VST and linear domains. A large share means the grid may have stopped the method short of its best value. The opposite end (least smoothing) was chosen only by median, linear domain, 16.2\%; median, VST domain, 18.2\%. Exploratory, not pre-specified. Data: \texttt{exploratory.json}.\end{minipage}
+\end{table}
+
+\emph{Alignment.} Keeping only the 25 included crops whose phase-correlation peak is at least 0.1 leaves 10 of the 12 scenes (scenes 10193 and 10217 lose all their crops). Table~\ref{tab:robust} repeats the main comparisons on both sets. Every difference keeps its sign. The oracle$-$SURE gap falls from 2.12--2.38~dB to 1.14--1.22~dB, mostly because scene 10193, among the worst fitted by the noise model, has no crop with a peak of at least 0.1; it stays well above the 0.5~dB margin of H4. With fewer scenes the smallest attainable $p$-value is larger, so the $p$-values of the two columns are not comparable one to one.
+
+\begin{table}[!tb]
+\centering
+\caption{Main comparisons with all crops and with reliably aligned crops only (exploratory)}\label{tab:robust}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lS[table-format=-2.2]cS[table-format=-2.2]c@{}}
+\toprule
+Comparison & {All} & $p$ & {Peak $\ge$ 0.1} & $p$ \\
+\midrule
+Butterworth: gain over the noisy input & 11.63 & $<0.001$ & 10.03 & 0.002 \\
+Non-local means: gain over the noisy input & 12.47 & $<0.001$ & 11.14 & 0.002 \\
+Wavelet (D4): gain over the noisy input & 9.43 & $<0.001$ & 8.80 & 0.002 \\
+Wiener (measured) $-$ Ideal low-pass & 0.70 & $<0.001$ & 0.92 & 0.002 \\
+Wiener (measured) $-$ Gaussian low-pass & -0.17 & 0.380 & -0.06 & 0.922 \\
+Wiener (measured) $-$ Butterworth & -0.34 & 0.042 & -0.28 & 0.105 \\
+Edges: non-local means $-$ Butterworth & 0.83 & 0.012 & 0.84 & 0.014 \\
+Edges: Wavelet (D4) $-$ Butterworth & -1.72 & $<0.001$ & -1.15 & 0.020 \\
+Ideal low-pass: oracle $-$ SURE & 2.38 & $<0.001$ & 1.14 & 0.002 \\
+Gaussian low-pass: oracle $-$ SURE & 2.21 & $<0.001$ & 1.20 & 0.002 \\
+Butterworth: oracle $-$ SURE & 2.20 & $<0.001$ & 1.21 & 0.002 \\
+Wiener (measured spectrum): oracle $-$ SURE & 2.12 & $<0.001$ & 1.20 & 0.002 \\
+Wiener (white noise): oracle $-$ SURE & 2.13 & $<0.001$ & 1.22 & 0.002 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\columnwidth}\scriptsize All: the 37 included crops (12 scenes). Peak $\ge$ 0.1: the 25 included crops whose phase-correlation peak is at least 0.1 (10 scenes). Values: mean over scenes of the scene-mean difference (dB; VST domain, oracle parameter unless the row says SURE; same sign conventions as Table~\ref{tab:tests}); the first rows are the gains over the noisy input. $p$: exact two-sided Wilcoxon signed-rank test on the scene means, not adjusted for multiplicity. Exploratory, not pre-specified. Data: \texttt{exploratory.json}.\end{minipage}
+\end{table}
+
+\subsection{Exploratory analysis: a second camera without reference}\label{sec:extra}
+This analysis is outside the confirmatory analysis: it was added after all confirmatory results were final (deviation D3), it has no reference, and it changes no hypothesis, result or verdict. Six crops of $512 \times 512$ sensor pixels ($256 \times 256$ per Bayer plane) were cut from night photos taken with a Sony ILCE-7RM5 ($\alpha$7R V) at ISO 10000, 1/1000~s and f/2.8 (traffic cone and asphalt, building wall, asphalt, striped traffic cone, wet pavement and brick pavement). Four methods ran on each Bayer plane in the linear domain with parameters fixed beforehand: Wiener (white noise) with $\alpha = 3$, the Gaussian low-pass with $\sigma = 1.7$ pixels, Butterworth with the physical cut of the study (order 2) and non-local means with patch 5, search window 21 and $h$ factor 1.3, the most frequent leave-one-scene-out choice of the study in the linear domain (96 of 148 plane choices). Without a long exposure there is no PSNR or SSIM: the noise level of each plane was estimated from the crop itself, with a median absolute deviation that underestimates the variance at low photon counts (as D1 explains), and Table~\ref{tab:extra} gives no-reference measures.
+
+The estimated noise explains 80 to 96\% of the input power at $\rho \ge 0.25$ cycles per pixel, so at high frequencies the input is mostly noise. In flat areas, Wiener (white noise) removed the most noise variance on average (38.59~dB; the largest reduction in 4 of 6 crops), but it kept only 6.0\% of the power in the middle band; non-local means kept the most high-frequency and edge detail; the Gaussian low-pass removed the least, 16.37~dB. Without a reference these measures mix noise and detail, so they do not rank the methods, and no verdict of the study changes.
+
+\begin{table}[!tb]
+\centering
+\caption{Second camera, exploratory: no-reference measures}\label{tab:extra}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lS[table-format=2.2]S[table-format=2.2]S[table-format=1.3]S[table-format=1.3]S[table-format=1.2]@{}}
+\toprule
+Method & {Flat (dB)} & {Middle (\%)} & {High (\%)} & {Edges (\%)} & {MN ratio} \\
+\midrule
+Wiener (white noise) & 38.59 & 6.04 & 0.001 & 0.007 & 1.16 \\
+Gaussian low-pass & 16.37 & 48.49 & 0.003 & 0.189 & 1.06 \\
+Butterworth & 30.94 & 18.49 & 0.002 & 0.045 & 1.13 \\
+Non-local means & 28.43 & 7.53 & 0.284 & 0.626 & 1.08 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\columnwidth}\scriptsize Exploratory analysis (deviation D3), outside the confirmatory analysis; parameters fixed before this analysis, not pre-specified in the protocol; there is no reference image. One row per method (linear domain, parameters in Section~\ref{sec:extra}); each value is the mean over the 6 crops of the mean over the four Bayer planes. Flat: noise variance removed in the flat areas (bottom 50\% of the gradient), 10~log$_{10}$ of the input over the output variance of the image minus its Gaussian blur ($\sigma = 4$), dB; higher means more removed, noise or detail. Middle, High: power kept, output over input, in the middle band ($0.03125 \le \rho < 0.125$ cycles per pixel; coarse detail) and in the high band ($\rho \ge 0.25$), \%. Edges: variance of the image minus its Gaussian blur ($\sigma = 1$) kept in the edge areas (top 15\% of the gradient), \%. MN ratio: method noise in the flat areas, mean squared input minus output over the mean estimated noise variance (1 if only the estimated noise was removed). Data: \texttt{extra\_camera/no\_reference\_metrics.json}.\end{minipage}
+\end{table}
+
 \section{Discussion}
-With the parameter at its best value, every Fourier filter removed most of the noise: gains of 10.58 to 11.63~dB over the input. The differences among the Fourier filters, and between them and Gaussian blur, were small compared with the scene-to-scene spread, which is why H1 was partially supported. Non-local means was the best method overall, by 0.84~dB over Butterworth on whole crops, which is consistent with the idea that a fixed transfer function cannot follow edges. The wavelet shrinkages, which take their threshold from the noise level without tuning, were 2.20~dB below Butterworth, so the comparison of families depends on giving each method its own parameter search.
+With the parameter at its best value, every Fourier filter removed most of the noise: gains of 10.58 to 11.63~dB over the input. The differences among the Fourier filters, and between them and Gaussian blur, were small compared with the scene-to-scene spread, which is why H1 was partially supported. Non-local means was the best method overall, by 0.84~dB over Butterworth on whole crops, which is consistent with the idea that a fixed transfer function cannot follow edges. The wavelet shrinkages, whose BayesShrink threshold is computed from the noise level and whose number of decomposition levels was chosen by the oracle, were 2.20~dB below Butterworth, so the comparison of families depends on giving each method its own parameter search.
+The same caution applies to non-local means, whose oracle choice often sat at the end of its grid (Section~\ref{sec:grid}): wider grids could move every method, and the winner most of all.
 
 The VST did not improve the Fourier filters, contrary to the hypothesis, while it did improve non-local means. A plausible reason is that these filters are linear and act on the whole plane: the transform compresses the bright parts of the image, which carry most of the squared error in linear PSNR, so a cut tuned in the VST domain is not the cut that minimizes linear error. The negative trend with ISO points the same way. This is an interpretation, not something the study tested.
 
 The most practical finding concerns parameter choice. The oracle is not available in practice, and SURE was 2.21~dB below it on average. The gap is not uniform: it comes mostly from 3 scenes where the observed noise variance exceeds the calibrated model, especially in dark regions. In such scenes any rule that trusts the noise level (SURE, the physical cut, the wavelet thresholds) under-smooths. A noise model fitted per scene, or one that includes the extra components reported for low-light sensors \cite{wei}, would be needed before these rules can be relied on.
 
-\section{Limitations}
+\section{Limitations}\label{sec:limits}
 \begin{itemize}
 \item Small sample: 12 scenes, so the exact Wilcoxon test cannot give $p$-values below $2/2^{12}$, the intervals are wide and differences smaller than the MDE of Table~\ref{tab:sens} could not be detected reliably.
-\item One camera (Sony $\alpha$7S~II) and one dataset; the conclusions may not carry over to other sensors.
-\item The alignment audit excluded 11 crops, mostly with a low correlation peak; some exclusions may be noise rather than misalignment, and the remaining crops may still carry small shifts that lower every method's PSNR equally.
-\item The scenes at ISO 4000 and 8000 kept only 1 of 4 crops each after the alignment audit, so the highest-noise part of the sample rests on few crops, those that passed the audit; this tilts the sample toward easier crops.
+\item One dataset with a reference (SID, Sony $\alpha$7S~II); the conclusions may not carry over to other sensors. A second camera was examined only in an exploratory way and without a reference (Section~\ref{sec:extra}).
+\item The crops were placed where the long exposure has the most contrast (Section~\ref{sec:data}), so they over-represent textured regions and edges; this favours methods that preserve edges over fixed cuts and may not reflect whole images.
+\item The alignment audit excluded 11 crops, mostly with a low correlation peak; some exclusions may be noise rather than misalignment. Among the kept crops, 12 also have a peak below 0.1, so their alignment is not verified; the exploratory check of Section~\ref{sec:robust} gives the results without them.
+\item The scenes at ISO 4000 and 8000 kept only 1 of 4 crops each after the alignment audit, so the highest-noise part of the sample rests on few crops, those that passed the audit; this tilts the sample toward easier crops, and each of these scenes weighs as much as a scene with four crops.
+\item The exposure gain and the four black-level offsets of each scene were fitted with the reference. This helps every method equally, but the absolute PSNR values are optimistic compared with a setting where the reference is unknown.
 \item The reference is the long exposure, which has its own (small) noise; PSNR is measured on linear raw planes, not on processed images.
-\item The noise model misfits some scenes (exploratory check), which affects every method that uses the noise level.
-\item The oracle results are upper bounds; only SURE, the physical cut and LOSO are usable without a reference.
+\item The noise model misfits some scenes (exploratory check), which affects every method that uses the noise level; in those scenes the excess variance grows as the signal falls (up to $\times$7.5 in the darkest bins of scene 10193), which points to an additive component that the model lacks.
+\item H5 rests on the residual $s - l/k$, which also contains any difference of the scene between the two exposures (sub-pixel misalignment, a change of light, a local error of the gain); such differences add low-frequency power, the same sign as the effect. One scene (10163) gives the largest value in G1 and G2, and in G2 the test is not significant. With 12 clusters the percentile bootstrap interval probably covers less than 95\%. The axis power ratio of 2.57 to 2.70 in every channel speaks for a physical row and column component, but the study cannot separate it from scene differences.
+\item The oracle results are the best values on the pre-specified grids and need the reference; for some methods the best value lies at the end of the grid (Section~\ref{sec:grid}). Only SURE, the physical cut and LOSO are usable without a reference, and SURE optimizes a different criterion (VST domain) from the oracle (linear data).
 \item BM3D and learned methods were not run; their published figures are not comparable with these.
 \end{itemize}
 
 \section{Conclusion}
-With each filter at its best parameter, Fourier-domain filters removed most of the noise of low-light raw crops (Butterworth: 11.63~dB over the input), but they were not the best family: non-local means gained 12.47~dB. Modelling the measured noise spectrum helped the Wiener filter against only some of the fixed cuts (H1 partially supported), the variance-stabilizing transform did not help the Fourier filters (H2 not supported), and choosing the cut without a reference by SURE cost 2.21~dB on average (H4 not supported). The main finding is about the noise itself: it is not white in any channel (H5 supported), and in several scenes its variance exceeds the calibrated Poisson-Gaussian model, which is where the reference-free rules fail. To generalize these results, a study would need more scenes (with 12 scenes, differences between Fourier filters smaller than about 0.49 to 0.62~dB could not be detected reliably), more cameras, and a noise model fitted per scene that includes the correlated and row components of real sensors.
+With each filter at its best parameter, Fourier-domain filters removed most of the noise of low-light raw crops (Butterworth: 11.63~dB over the input), but they were not the best family: non-local means gained 12.47~dB. Modelling the measured noise spectrum helped the Wiener filter only against the ideal low-pass (H1 partially supported), the variance-stabilizing transform did not help the Fourier filters (H2 not supported), and choosing the cut without a reference by SURE cost 2.21~dB on average (H4 not supported), although the median cost per filter was only 0.15 to 0.34~dB and three scenes carry most of it. The noise itself departed from white in R, G1 and B (H5 supported); in G2 only the interval criterion held, one scene weighs a lot, and scene differences between the two exposures could produce part of the effect. In several scenes its variance exceeds the calibrated Poisson-Gaussian model, which is where the reference-free rules fail. To generalize these results, a study would need more scenes (with 12 scenes, differences between Fourier filters smaller than about 0.49 to 0.62~dB could not be detected reliably), more cameras, and a noise model fitted per scene that includes the correlated and row components of real sensors.
 
 \section*{Data and Code Availability}
-Code (MIT License), the protocol, all result files with their SHA-256 sums, the figures and this report (CC BY 4.0) are at \url{https://github.com/starwave-creator/fourier-denoise}. One command (\texttt{python reproduce.py}) recomputes everything from the crops. The SID data are not redistributed; they are available from the dataset authors under the MIT License \cite{sid}, and \texttt{DATA.md} describes how to rebuild the crops.
+Code (MIT License), the protocol, all result files with their SHA-256 sums, the figures and this report (CC BY 4.0) are at \url{https://github.com/starwave-creator/fourier-denoise}. The SID data \cite{sid} and images derived from them are not redistributed; they are available from the dataset authors: the project page of the dataset states no license for the data, and the README of the authors' repository asks: ``If you use our code and dataset for research, please cite our paper''. The SID crops have to be rebuilt first from a local copy of the dataset with \texttt{tools/sid\_prepare.py -{}-sid} (\texttt{DATA.md}); from those crops and the second-camera crops of the repository, \texttt{python reproduce.py} recomputes every result file, the figures and the LaTeX source of this report, and \texttt{python reproduce.py -{}-verify} checks the files against the published SHA-256 sums. The PDF is compiled separately with LaTeX, and the compute times depend on the machine. The second-camera crops are in the repository under CC BY 4.0 (credit: anonymous photographer, used with permission; attribution: anonymous, via D. Ramos Lama).
+
+\section*{Acknowledgment}
+The second-camera photographs are by an anonymous photographer, used with permission; attribution: anonymous, via D. Ramos Lama (CC BY 4.0).
+
+\emph{Use of generative AI.} The code of the study, the text of this report (written by a script that generates it from the result files) and its figures were generated with Claude (Anthropic), using models of the Claude family through Claude Code and claude.ai; the exact model versions were not recorded. The tool was also used to draft the research question and the protocol together with the author and to search for the references; every reference was afterwards checked against its primary source in an external audit, itself carried out with the same tool in a separate session. The author designed the question and the protocol with the tool, made every decision, ran the study, reviewed all content and takes full responsibility for it.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

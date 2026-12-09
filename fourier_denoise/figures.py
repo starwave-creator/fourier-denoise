@@ -141,7 +141,12 @@ VISUAL_METHODS = ("noisy", "wiener_measured", "gaussian", "nlm", "wavelet_d4", "
 
 
 def visual_data(prep, bundle: dict, out: Path) -> dict:
-    """Mean of the four planes of the example crop for each method at its oracle parameters (VST), as PNG."""
+    """PSNR of the mean of the four planes of the example crop for each method at its oracle parameters (VST).
+
+    Earlier versions also wrote these images as figures/visual_<method>.png. They are derived from SID data, which are
+    not redistributed (DATA.md), so they are no longer written; the entries keep their former "file" names so that
+    figure_data.json stays byte for byte the published one.
+    """
     c = example_crop(prep)
     sw = bundle["sweep"]
     planes = sw.crop_planes[c.crop_id]
@@ -166,7 +171,6 @@ def visual_data(prep, bundle: dict, out: Path) -> dict:
     info = {"crop": c.crop_id, "scene": c.scene, "iso": c.iso, "ratio": c.ratio, "display": "clip(v / white, 0, 1)^(1/2.2), same white for all panels",
             "white": white, "panels": []}
     for method, img in imgs.items():
-        png_gray(np.clip(img / white, 0, 1) ** (1 / 2.2), out / f"visual_{method}.png")
         mse = float(np.mean((img - imgs["reference"]) ** 2)) if method != "reference" else 0.0
         info["panels"].append({"method": method, "file": f"figures/visual_{method}.png",
                                "psnr_mean_plane_db": (10 * math.log10(1 / mse)) if mse > 0 else None})

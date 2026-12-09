@@ -2,7 +2,7 @@
 
 The crops in data/extra-camera (Sony ILCE-7RM5, ISO 10000, 1/1000 s) have no
 long-exposure reference, so there is no PSNR or SSIM. This script, which is
-outside the pre-registered analysis, does three things for each crop and
+outside the confirmatory analysis, does three things for each crop and
 Bayer plane, in the linear domain ((raw - black) / (white - black)):
 
 1. Noise estimate without a reference: the plane minus its Gaussian blur
@@ -40,9 +40,13 @@ Bayer plane, in the linear domain ((raw - black) / (white - black)):
    50 % (the study's thresholds), computed once per crop from the input.
 
 Outputs in results/extra_camera/: noise_estimates.json,
-no_reference_metrics.json and one comparison figure per crop
-(fig_<crop>.svg, with the panels embedded as PNG). The SHA-256 lines of these
-files are added to results/SHA256SUMS.txt (other lines are kept as they are).
+no_reference_metrics.json, one comparison figure per crop (fig_<crop>.svg,
+with titles, numbers and the panels embedded as PNG) and the same five panels
+as a plain PNG strip without text (fig_<crop>.png; from left: noisy input,
+Wiener, Gaussian low-pass, Butterworth, non-local means), written by this
+script with no metadata chunks. reproduce.py runs this analysis as one of its
+steps. Run alone, the script also updates results/SHA256SUMS.txt: it replaces
+or adds the lines of the files it wrote and keeps every other line.
 
 Usage:
     python tools/extra_camera_denoise.py [--data data/extra-camera] [--results results]
@@ -85,6 +89,8 @@ FLAT_DETREND_SIGMA = 4.0
 HF_MIN_RHO = 0.25
 MID_BAND = (0.03125, 0.125)
 NOTE = "Real sensor noise, no reference available"
+CREDIT = "anonymous photographer, used with permission; attribution: anonymous, via D. Ramos Lama"
+STRIP_GAP = 14  # white pixels between the panels of the PNG strip
 
 
 def sig(v: float, digits: int = 6):
@@ -265,28 +271,44 @@ def figure(crop: dict, images: dict, summary: dict, params: dict) -> str:
         "Display: half resolution (R, mean of the two greens, B), with the same grey-world balance, white point (99.5th percentile of the noisy input) and gamma 1/2.2 in every panel.",
         "Flat-area noise: robust variance of the image minus its blur (sigma 4) in the flattest half of the crop, averaged in dB over the four planes. More smoothing always scores higher here.",
         "Middle band: 0.03 to 0.125 cycles/px (coarse detail); high band: 0.25 cycles/px and above, which at this noise level is almost all noise in the input. Both are filtered over noisy power.",
-        "Crops: anonymous photographer, used with permission (CC BY 4.0). Numbers per plane in results/extra_camera/no_reference_metrics.json.",
+        f"Crops: {CREDIT} (CC BY 4.0). Numbers per plane in results/extra_camera/no_reference_metrics.json.",
     ]
     for i, line in enumerate(notes):
         svg.text(left, yn + 15 * i, line, 10, color=INK_2)
     return svg.to_string().replace("\n", "\r\n")
 
 
+def strip_png(images: dict) -> bytes:
+    """The five panels side by side on white, as one RGB PNG (IHDR, IDAT and IEND only: no text, time or other metadata)."""
+    order = ("noisy",) + METHODS
+    h, w, _ = images["noisy"].shape
+    strip = np.ones((h, len(order) * w + (len(order) - 1) * STRIP_GAP, 3))
+    for i, m in enumerate(order):
+        x = i * (w + STRIP_GAP)
+        strip[:, x:x + w] = images[m]
+    return png_rgb_bytes(strip)
+
+
 # ---------------------------------------------------------------------- hashes
 
 def update_sums(results: str, written: list[str]) -> int:
-    """Insert the SHA-256 lines of the new files into results/SHA256SUMS.txt, in the order reproduce.py uses."""
+    """Replace or add the SHA-256 lines of the files just written in results/SHA256SUMS.txt; every other line is kept.
+
+    The file is written with LF line ends and sorted as reproduce.py sorts it. Returns the number of lines replaced or added.
+    """
     path = os.path.join(results, "SHA256SUMS.txt")
     if not os.path.isfile(path):
         return 0
     with open(path, "rb") as fh:
         lines = [ln for ln in fh.read().decode("utf-8").splitlines() if ln.strip()]
-    keep = [ln for ln in lines if not ln.split("  ", 1)[1].startswith(SUBDIR + "/")]
-    new = [f"{sha256_file(p)}  {os.path.relpath(p, results).replace(os.sep, '/')}" for p in written]
-    merged = sorted(keep + new, key=lambda ln: tuple(ln.split("  ", 1)[1].split("/")))
+    by_name = {ln.split("  ", 1)[1]: ln for ln in lines}
+    for p in written:
+        rel = os.path.relpath(p, results).replace(os.sep, "/")
+        by_name[rel] = f"{sha256_file(p)}  {rel}"
+    merged = [by_name[k] for k in sorted(by_name, key=lambda name: tuple(name.split("/")))]
     with open(path, "wb") as fh:
-        fh.write(("\r\n".join(merged) + "\r\n").encode("utf-8"))
-    return len(new)
+        fh.write(("\n".join(merged) + "\n").encode("utf-8"))
+    return len(written)
 
 
 def main() -> int:
@@ -294,19 +316,27 @@ def main() -> int:
     parser.add_argument("--data", default=DEFAULT_DATA)
     parser.add_argument("--results", default=DEFAULT_RESULTS)
     args = parser.parse_args()
-    with open(os.path.join(args.data, "manifest.json"), "r", encoding="utf-8") as fh:
+    written = run(args.data, args.results)
+    n = update_sums(args.results, sorted(written))
+    print(f"Written {len(written)} files in {os.path.join(args.results, SUBDIR)}; {n} lines replaced or added in SHA256SUMS.txt")
+    return 0
+
+
+def run(data: str, results: str) -> list[str]:
+    """Run the exploratory analysis on the crops in `data`; write its files in <results>/extra_camera and return their paths."""
+    with open(os.path.join(data, "manifest.json"), "r", encoding="utf-8") as fh:
         manifest = json.load(fh)
-    nlm_params, nlm_counts = nlm_loso_params(DEFAULT_RESULTS)
-    out_dir = os.path.join(args.results, SUBDIR)
+    nlm_params, nlm_counts = nlm_loso_params(results)
+    out_dir = os.path.join(results, SUBDIR)
     os.makedirs(out_dir, exist_ok=True)
 
     noise_out, metrics_out, written = {}, {}, []
     for entry in manifest["crops"]:
         cid = entry["crop_id"]
-        sha = sha256_file(os.path.join(args.data, entry["file"]))
+        sha = sha256_file(os.path.join(data, entry["file"]))
         if sha != entry["sha256"]:
             sys.exit(f"{cid}: SHA-256 does not match the manifest")
-        planes = normalize(read_raw(args.data, entry), entry["black_levels"], entry["white_level"])
+        planes = normalize(read_raw(data, entry), entry["black_levels"], entry["white_level"])
         edge, flat, _ = zone_masks(np.stack([gaussian_blur(p, MASK_PRE_SMOOTH) for p in planes]))
         noise_out[cid], per_plane = {}, {}
         outputs = {m: np.zeros_like(planes) for m in METHODS}
@@ -357,6 +387,10 @@ def main() -> int:
         with open(path, "wb") as fh:
             fh.write(figure(entry, images, summary, fig_params).encode("utf-8"))
         written.append(path)
+        path = os.path.join(out_dir, f"fig_{cid}.png")
+        with open(path, "wb") as fh:
+            fh.write(strip_png(images))
+        written.append(path)
         print(f"{cid}: largest flat-area noise drop {best} ({summary[best]['flat_noise_reduction_db']:.2f} dB); "
               + ", ".join(f"{m} {summary[m]['flat_noise_reduction_db']:.2f} dB / HF kept {100 * summary[m]['hf_power_kept']:.1f} %" for m in METHODS))
 
@@ -364,8 +398,8 @@ def main() -> int:
                    for k in ("flat_noise_reduction_db", "hf_power_kept", "mid_power_kept", "edge_highpass_kept", "method_noise_ratio_flat", "method_noise_ratio_edge")}
                for m in METHODS}
     header = {
-        "note": NOTE + ". Exploratory analysis added after the pre-registered study; it does not change any hypothesis or verdict.",
-        "data": "data/extra-camera (Sony ILCE-7RM5, ISO 10000, 1/1000 s; anonymous photographer, used with permission, CC BY 4.0)",
+        "note": NOTE + ". Exploratory analysis added after the study, which followed a pre-specified protocol; it does not change any hypothesis or verdict.",
+        "data": f"data/extra-camera (Sony ILCE-7RM5, ISO 10000, 1/1000 s; {CREDIT}; CC BY 4.0)",
         "domain": "linear: (raw - black) / (white - black), per Bayer plane",
     }
     noise_json = dict(header)
@@ -401,9 +435,7 @@ def main() -> int:
         path = os.path.join(out_dir, name)
         write_json(path, data)
         written.append(path)
-    n = update_sums(args.results, sorted(written))
-    print(f"Written {len(written)} files in {out_dir}; {n} lines in SHA256SUMS.txt")
-    return 0
+    return written
 
 
 if __name__ == "__main__":

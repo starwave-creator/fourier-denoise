@@ -1,7 +1,7 @@
 """Sensitivity analysis: the smallest effect each paired comparison of H1 to H4 could detect.
 
 This analysis was added after the results were known. It is NOT part of the
-pre-registered protocol and it is NOT "observed power": it does not use the
+pre-specified protocol and it is NOT "observed power": it does not use the
 observed mean differences as the true effects. It asks, for each comparison,
 how large a true mean difference (in dB) would have to be for the study's own
 test to detect it with 80 % power, given the spread between scenes that the
@@ -24,7 +24,7 @@ Design, fixed here:
 - check: the paired t approximation
   delta = (t_{1 - alpha/(2m), n-1} + t_{0.80, n-1}) * SD / sqrt(n).
 
-H4 has no pre-registered test (its criterion is the upper bound of the
+H4 has no pre-specified test (its criterion is the upper bound of the
 bootstrap interval); its row reports the same calculation for a test of a
 zero gap, as a measure of the study's resolution, and says so.
 """
@@ -52,7 +52,7 @@ FAMILIES = {
     "H1": "Wiener (measured spectrum) minus each fixed cut, PSNR, VST domain, oracle",
     "H2": "PSNR(VST) minus PSNR(linear) for each Fourier filter, oracle",
     "H3": "edge-zone PSNR: non-local means or best wavelet minus best Fourier filter, VST, oracle",
-    "H4": "PSNR(oracle) minus PSNR(SURE) for each Fourier filter, VST (no pre-registered test)",
+    "H4": "PSNR(oracle) minus PSNR(SURE) for each Fourier filter, VST (no pre-specified test)",
 }
 
 _SIGNS: dict[int, np.ndarray] = {}
@@ -220,7 +220,7 @@ def _rows(an: dict) -> list[dict]:
             "sd_between_scenes_db": sd, "observed_mean_db": observed,
             "mde_wilcoxon_db": w["mde_db"], "power_at_mde": w["power_at_mde"], "mde_paired_t_db": t, "draws": w["draws"],
             "observed_below_mde": (abs(observed) < w["mde_db"]) if w["mde_db"] is not None else None,
-            "pre_registered_test": hyp != "H4",
+            "pre_specified_test": hyp != "H4",
         })
     return rows
 
@@ -229,7 +229,7 @@ def sensitivity(an: dict) -> dict:
     rows = _rows(an)
     n = rows[0]["scenes"]
     return {
-        "label": "Sensitivity analysis (minimum detectable effect). Added after the results; not pre-registered; not observed power.",
+        "label": "Sensitivity analysis (minimum detectable effect). Added after the results; not pre-specified; not observed power.",
         "design": {
             "scenes": n, "power": POWER, "alpha_two_sided": config.ALPHA,
             "correction": "most stringent Holm step of each family: p <= alpha / m",
@@ -239,7 +239,7 @@ def sensitivity(an: dict) -> dict:
             "draws": rows[0]["draws"], "tolerance_db": TOLERANCE_DB,
             "seed": f"SeedSequence([{config.BASE_SEED}, {SENSITIVITY_TAG}, crc32(key)])",
             "check": "paired t approximation (t_{1-alpha/(2m), n-1} + t_{0.80, n-1}) * SD / sqrt(n)",
-            "h4_note": "H4 has no pre-registered test; its rows give the resolution of a test of a zero gap.",
+            "h4_note": "H4 has no pre-specified test; its rows give the resolution of a test of a zero gap.",
         },
         "smallest_exact_p": 2.0 / 2 ** n,
         "smallest_exact_p_text": f"2/2^{n}",

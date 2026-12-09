@@ -13,8 +13,16 @@ license and indicate if changes were made.
 Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
 
 Exception: the images in results/figures/visual_*.png and the real-data
-figures of the report are derived from crops of the SID dataset. They keep the
-attribution and license notice of SID given in DATA.md.
+figures of the report are derived from crops of the SID dataset and are not
+covered by this license. The SID project page states no license for the
+dataset (the MIT License of the authors' repository covers its code), and the
+authors ask that their paper be cited when the code or the data are used; see
+DATA.md.
+
+The second-camera crops in data/extra-camera/ and the figures in
+results/extra_camera/ are also CC BY 4.0. Credit: anonymous photographer, used
+with permission.
 
 Suggested credit: Diego Ramos Lama, "Fourier-domain denoising of low-light raw
-images: a pre-registered comparison on SID crops," technical report, 2026.
+images: a comparison with a pre-specified protocol on SID crops," technical
+report, version 1.1, 2026.

@@ -119,16 +119,21 @@ def figures_and_write(prep, analysis: dict, results: Path) -> None:
 
 
 def sensitivity_and_write(results: Path) -> dict:
-    """Post hoc sensitivity analysis (not pre-registered): results/sensitivity.json."""
+    """Post hoc sensitivity analysis (not pre-specified): results/sensitivity.json."""
     from .sensitivity import sensitivity_and_write as write
 
     return write(results)
 
 
+def exploratory_and_write(results: Path) -> dict:
+    """Exploratory checks from the published per-crop results (not pre-specified): results/exploratory.json."""
+    from .exploratory import exploratory_and_write as write
+
+    return write(results)
+
+
 def report_and_write(results: Path) -> Path:
-    """HTML preview (report.html) and the official LaTeX source (report.tex, references.bib, data/*.dat)."""
-    from .report import build_report
+    """The LaTeX source of the report (report.tex, references.bib, data/*.dat); the PDF is compiled separately."""
     from .report_tex import build_report_tex
 
-    build_report(results)
     return build_report_tex(results)

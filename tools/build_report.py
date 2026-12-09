@@ -1,8 +1,9 @@
 """Rebuild the last steps of reproduce.py from a complete results folder, without the sweep.
 
-Writes results/sensitivity.json (the post hoc sensitivity analysis; not
-pre-registered), the report sources (report/report.tex, report/references.bib,
-report/data/*.dat and the HTML preview report/report.html) and rewrites
+Writes results/sensitivity.json (the post hoc sensitivity analysis) and
+results/exploratory.json (exploratory checks from the published per-crop
+results); neither is pre-specified. Then writes the report sources
+(report/report.tex, report/references.bib and report/data/*.dat) and rewrites
 results/SHA256SUMS.txt. No other result file is touched. The PDF is compiled
 separately (report/README.md).
 
@@ -36,8 +37,10 @@ def main() -> int:
     if not (args.keep_sensitivity and (results / "sensitivity.json").exists()):
         results_io.sensitivity_and_write(results)
         print(f"[{time.time() - t0:5.0f} s] sensitivity.json written")
+    results_io.exploratory_and_write(results)
+    print(f"[{time.time() - t0:5.0f} s] exploratory.json written")
     tex = results_io.report_and_write(results)
-    print(f"[{time.time() - t0:5.0f} s] {tex} written (with references.bib, data/ and the HTML preview)")
+    print(f"[{time.time() - t0:5.0f} s] {tex} written (with references.bib and data/)")
     n = write_hashes(results)
     print(f"[{time.time() - t0:5.0f} s] SHA-256 of {n} result files written to SHA256SUMS.txt")
     return 0

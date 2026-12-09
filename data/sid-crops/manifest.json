@@ -1,6 +1,6 @@
 {
   "dataset": "SID (See-in-the-Dark), Sony a7S II subset",
-  "citation": "Chen Chen, Qifeng Chen, Jia Xu and Vladlen Koltun, \"Learning to See in the Dark\", CVPR 2018 (MIT License according to the project page).",
+  "citation": "Chen Chen, Qifeng Chen, Jia Xu and Vladlen Koltun, \"Learning to See in the Dark\", CVPR 2018. The project page states no license for the data; the authors ask that their paper be cited (see DATA.md).",
   "source_zip": "https://storage.googleapis.com/isl-datasets/SID/Sony2025.zip",
   "selection": {
     "seed": 20261208,

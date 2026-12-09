@@ -47,7 +47,8 @@ def measure(prep, selections: dict) -> dict:
                      "runs_seconds": [float(t) for t in times]})
     return {
         "plane": {"crop": crop.crop_id, "channel": "G1", "domain": "vst", "size": list(crop.y[ch].shape)},
-        "machine": {"python": platform.python_version(), "numpy": np.__version__, "processor": platform.processor() or platform.machine()},
+        # The processor string is not recorded: it identifies the machine and adds nothing to the comparison of methods.
+        "machine": {"python": platform.python_version(), "numpy": np.__version__, "architecture": platform.machine()},
         "methods": rows,
         "note": "Machine-dependent; not part of the SHA-256 reproducibility check.",
     }

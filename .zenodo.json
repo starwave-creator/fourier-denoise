@@ -1,0 +1,39 @@
+{
+  "upload_type": "software",
+  "title": "fourier-denoise: code and results of a comparison of Fourier-domain denoising of low-light raw images with a pre-specified protocol",
+  "version": "1.1.0",
+  "creators": [
+    {
+      "name": "Ramos Lama, Diego",
+      "affiliation": "Independent Researcher, Lima, Peru",
+      "orcid": "0009-0007-8949-9707"
+    }
+  ],
+  "description": "<p>Code, result files with their SHA-256 sums, figures and the LaTeX source of the technical report of a study that compares five Fourier-domain filters (ideal, Gaussian and Butterworth low-pass, and two Wiener filters) with Gaussian blur, the median, non-local means and two wavelet shrinkages for denoising low-light raw images, on 37 crops from 12 scenes of the Sony subset of the See-in-the-Dark (SID) dataset, with and without the generalized Anscombe transform. Hypotheses, metrics, tests and decision criteria were fixed in a protocol written before any result was computed (PROTOCOL.md); the protocol was not deposited in a public registry. Once the crops have been rebuilt from a local copy of SID (tools/sid_prepare.py), one command (python reproduce.py) recomputes every result file and the LaTeX source of the report. Python and NumPy only.</p><p>Main finding: no Fourier filter was the best method; non-local means had the highest PSNR. The SID data are not included. Not peer reviewed.</p><p>Use of generative AI: the code, the text of the report and the figures were generated with Claude (Anthropic); the author made every decision, reviewed all content and takes full responsibility for it (full statement in the Acknowledgment of the report).</p>",
+  "notes": "Licenses: the code (the fourier_denoise package, tests, tools and scripts) is under the MIT License (LICENSE); texts, result files, figures made by the code and the report are under CC BY 4.0 (LICENSE-docs); the second-camera crops in data/extra-camera are under CC BY 4.0 with the credit: anonymous photographer, used with permission; attribution: anonymous, via D. Ramos Lama. The SID data are not included and are not covered by these licenses; the manifest of the SID crops holds only metadata. Byte-for-byte reproduction was tested only with Python 3.15.2 and NumPy 2.5.5 on Windows x64.",
+  "access_right": "open",
+  "license": "MIT",
+  "keywords": [
+    "image denoising",
+    "Fourier transform",
+    "Wiener filter",
+    "Anscombe transform",
+    "raw images",
+    "low light",
+    "pre-specified protocol"
+  ],
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/starwave-creator/fourier-denoise/tree/v1.1.0",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25012744",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-report",
+      "scheme": "doi"
+    }
+  ]
+}

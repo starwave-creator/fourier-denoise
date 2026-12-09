@@ -1,10 +1,11 @@
 """Cut the second-camera crops (real sensor noise, no reference) from the raw frames.
 
-Six 512 x 512 sensor-pixel windows of night photos taken with a Sony ILCE-7RM5
-(alpha 7R V) at ISO 10000 were approved for publication: they show no people,
-plates, phone numbers, readable text or logos. The full frames are private and
-are not part of the package; each source frame is identified here only by the
-SHA-256 of its raw file, so that no file name is published.
+Six 512 x 512 sensor-pixel windows of three night photos taken with a Sony
+ILCE-7RM5 (alpha 7R V) at ISO 10000 were approved for publication: they show
+no people, plates, phone numbers, readable text or logos. The full frames are
+private and are not part of the package; nothing that identifies them (file
+name or hash) is published. Whoever holds them passes the three raw files
+explicitly as frame_a, frame_b and frame_c.
 
 For each crop: read the raw file with rawpy, take the window of
 `raw_image_visible` (top-left corner on even row and column, so the Bayer
@@ -17,14 +18,13 @@ check (simple half-resolution demosaic: R, mean of the greens, B; grey-world
 balance; gamma 1/2.2).
 
 Usage:
-    python tools/extra_camera_crops.py --raw-dir FOLDER [--out data/extra-camera] [--preview DIR]
+    python tools/extra_camera_crops.py --frame-a RAW --frame-b RAW --frame-c RAW [--out data/extra-camera] [--preview DIR]
 Requires: numpy, rawpy (pip install -r requirements-optional.txt).
 """
 
 from __future__ import annotations
 
 import argparse
-import glob
 import hashlib
 import json
 import os
@@ -40,18 +40,14 @@ DEFAULT_PREVIEW = os.path.join(ROOT, "report", "pages", "extra-camera-preview")
 SIDE = 512  # sensor pixels per side
 PLANES = ("R", "G1", "B", "G2")
 
-# Shooting settings shared by the four frames (from their metadata).
+# Shooting settings shared by the three frames (from their metadata).
 CAMERA = "Sony ILCE-7RM5 (alpha 7R V)"
 ISO = 10000
 EXPOSURE_S = 0.001
 F_NUMBER = 2.8
 
-# Source frames by SHA-256 of the raw file (the file names are not published).
-SOURCES = {
-    "frame_a": "8ecac86055b78f6a2beab8e4cda0632542ef473bb0ad08fd4b4d543201e59035",
-    "frame_b": "dba9dd3a11dc534d3dde86d2d1c56da8e6335dc8cb1681a437027b946ebcd936",
-    "frame_c": "723c2be64dfada7ea9e6fa891aef962e97280f9cb05add29585aef50101243bf",
-}
+# The three source frames, passed on the command line (nothing that identifies them is published).
+SOURCES = ("frame_a", "frame_b", "frame_c")
 
 # Approved windows: top-left corner (row, column) in raw_image_visible, unrotated sensor coordinates.
 CROPS = [
@@ -66,7 +62,7 @@ CROPS = [
 MANIFEST_HEAD = {
     "source": "Night photos taken with a " + CAMERA + " at ISO 10000; six crops of 512 x 512 sensor pixels, four Bayer planes each.",
     "license": "CC BY 4.0",
-    "credit": "anonymous photographer, used with permission",
+    "credit": "anonymous photographer, used with permission; attribution: anonymous, via D. Ramos Lama",
     "note": ("The crops show no people, plates, phone numbers, readable text or logos. The full photos are not published. "
              "There is no long-exposure reference: these crops support only no-reference, exploratory measurements."),
 }
@@ -80,18 +76,12 @@ def sha256_file(path: str) -> str:
     return digest.hexdigest()
 
 
-def find_sources(raw_dir: str) -> dict:
-    """Map each source key to its raw file in raw_dir by SHA-256."""
-    wanted = {v: k for k, v in SOURCES.items()}
-    found = {}
-    paths = sorted(set(glob.glob(os.path.join(raw_dir, "*.ARW")) + glob.glob(os.path.join(raw_dir, "*.arw"))))
-    for path in paths:
-        key = wanted.get(sha256_file(path))
-        if key:
-            found[key] = path
-    missing = sorted(set(SOURCES) - set(found))
+def find_sources(args) -> dict:
+    """Map each source key to the raw file given on the command line."""
+    found = {key: getattr(args, key) for key in SOURCES}
+    missing = sorted(key for key, path in found.items() if not os.path.isfile(path))
     if missing:
-        sys.exit(f"Source frames not found in the raw folder (by SHA-256): {', '.join(missing)}")
+        sys.exit(f"Source frames not found: {', '.join(missing)}")
     return found
 
 
@@ -157,7 +147,8 @@ def write_crlf_json(path: str, data) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--raw-dir", required=True, help="folder with the raw frames")
+    for key in SOURCES:
+        parser.add_argument(f"--{key.replace('_', '-')}", dest=key, required=True, help=f"raw file of {key}")
     parser.add_argument("--out", default=DEFAULT_OUT, help="output folder (default data/extra-camera)")
     parser.add_argument("--preview", default=DEFAULT_PREVIEW, help="folder for colour previews ('' to skip)")
     args = parser.parse_args()
@@ -170,7 +161,7 @@ def main() -> int:
     os.makedirs(out, exist_ok=True)
     if args.preview:
         os.makedirs(args.preview, exist_ok=True)
-    sources = find_sources(args.raw_dir)
+    sources = find_sources(args)
     entries = []
     for spec in CROPS:
         row, col = even(spec["row"]), even(spec["col"])

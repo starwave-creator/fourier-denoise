@@ -1,9 +1,10 @@
 """The 23 references of the technical report, as BibTeX entries (IEEEtran.bst).
 
-Only data already present in the report's reference list is used; a DOI is
-given where the study's bibliography records one. Journal and conference
-names are abbreviated as in IEEE style. IEEEtran.bst does not print the
-`doi` field, so the DOI is also given in `note`.
+The bibliographic data (authors, venue, volume, pages, DOI) were checked
+against the primary sources in an external audit of version 1.1 (December
+2026); a DOI is given wherever the publisher assigns one. Journal and
+conference names are abbreviated as in IEEE style. IEEEtran.bst does not
+print the `doi` field, so the DOI is also given in `note`.
 """
 
 from __future__ import annotations
@@ -16,13 +17,15 @@ TIP = "IEEE Trans. Image Process."
 # (key, entry type, fields) in the order of the report's former reference list.
 ENTRIES = [
     ("sid", "inproceedings", {"author": "C. Chen and Q. Chen and J. Xu and V. Koltun", "title": "Learning to see in the dark",
-                              "booktitle": CVPR, "year": "2018", "pages": "3291--3300", "doi": "10.1109/CVPR.2018.00347"}),
-    ("wiener", "book", {"author": "N. Wiener", "title": "Extrapolation, Interpolation, and Smoothing of Stationary Time Series",
-                        "publisher": "MIT Press", "address": "Cambridge, MA, USA", "year": "1949"}),
+                              "booktitle": CVPR_CVF, "year": "2018", "pages": "3291--3300", "doi": "10.1109/CVPR.2018.00347"}),
+    ("wiener", "book", {"author": "N. Wiener",
+                        "title": "Extrapolation, Interpolation, and Smoothing of Stationary Time Series: With Engineering Applications",
+                        "publisher": "MIT Press", "address": "Cambridge, MA, USA", "year": "1949",
+                        "doi": "10.7551/mitpress/2946.001.0001"}),
     ("gonzalez", "book", {"author": "R. C. Gonzalez and R. E. Woods", "title": "Digital Image Processing", "edition": "4th",
                           "publisher": "Pearson", "address": "New York, NY, USA", "year": "2018"}),
-    ("butterworth", "article", {"author": "S. Butterworth", "title": "On the theory of filter amplifiers", "journal": "Wireless Engineer",
-                                "volume": "7", "pages": "536--541", "year": "1930"}),
+    ("butterworth", "article", {"author": "S. Butterworth", "title": "On the theory of filter amplifiers", "journal": "Experimental Wireless {\\&} The Wireless Engineer",
+                                "volume": "7", "number": "85", "pages": "536--541", "month": "oct", "year": "1930"}),
     ("cooley", "article", {"author": "J. W. Cooley and J. W. Tukey", "title": "An algorithm for the machine calculation of complex {F}ourier series",
                            "journal": "Math. Comput.", "volume": "19", "number": "90", "pages": "297--301", "year": "1965",
                            "doi": "10.1090/S0025-5718-1965-0178586-1"}),
@@ -32,7 +35,8 @@ ENTRIES = [
                             "doi": "10.1109/TIP.2008.2001399"}),
     ("wei", "inproceedings", {"author": "K. Wei and Y. Fu and J. Yang and H. Huang",
                               "title": "A physics-based noise formation model for extreme low-light raw denoising",
-                              "booktitle": CVPR_CVF, "year": "2020", "pages": "2758--2767"}),
+                              "booktitle": CVPR_CVF, "year": "2020", "pages": "2755--2764",
+                              "doi": "10.1109/CVPR42600.2020.00283"}),
     ("anscombe", "article", {"author": "F. J. Anscombe", "title": "The transformation of {P}oisson, binomial and negative-binomial data",
                              "journal": "Biometrika", "volume": "35", "number": "3/4", "pages": "246--254", "year": "1948",
                              "doi": "10.1093/biomet/35.3-4.246"}),
@@ -73,13 +77,15 @@ ENTRIES = [
                          "volume": "6", "number": "2", "pages": "65--70", "year": "1979"}),
     ("davison", "book", {"author": "A. C. Davison and D. V. Hinkley", "title": "Bootstrap Methods and Their Application",
                          "publisher": "Cambridge Univ. Press", "address": "Cambridge, U.K.", "year": "1997", "doi": "10.1017/CBO9780511802843"}),
-    ("massey", "article", {"author": "F. J. Massey", "title": "The {K}olmogorov-{S}mirnov test for goodness of fit",
-                           "journal": "J. Amer. Statist. Assoc.", "volume": "46", "number": "253", "pages": "68--78", "year": "1951"}),
+    # Two-sample Kolmogorov-Smirnov test (the study compares two samples; the former one-sample reference was replaced).
+    ("smirnov", "article", {"author": "N. Smirnov", "title": "Table for estimating the goodness of fit of empirical distributions",
+                            "journal": "Ann. Math. Statist.", "volume": "19", "number": "2", "pages": "279--281", "year": "1948",
+                            "doi": "10.1214/aoms/1177730256"}),
     ("brooks", "inproceedings", {"author": "T. Brooks and B. Mildenhall and T. Xue and J. Chen and D. Sharlet and J. T. Barron",
                                  "title": "Unprocessing images for learned raw denoising", "booktitle": CVPR_CVF, "year": "2019",
-                                 "pages": "11036--11045"}),
+                                 "pages": "11028--11037", "doi": "10.1109/CVPR.2019.01129"}),
     ("sidd", "inproceedings", {"author": "A. Abdelhamed and S. Lin and M. S. Brown", "title": "A high-quality denoising dataset for smartphone cameras",
-                               "booktitle": CVPR_CVF, "year": "2018", "pages": "1692--1700"}),
+                               "booktitle": CVPR_CVF, "year": "2018", "pages": "1692--1700", "doi": "10.1109/CVPR.2018.00182"}),
 ]
 
 KEYS = [k for k, _, _ in ENTRIES]
@@ -106,5 +112,5 @@ def bibtex() -> str:
     return "\n".join(out)
 
 
-# Fields that the former reference list did not give and that are therefore left out (no data is invented).
+# Entries without a DOI: works whose publisher assigns none (checked in the audit; no data is invented).
 MISSING_DOI = sorted(k for k, _, f in ENTRIES if "doi" not in f)

@@ -4,6 +4,7 @@ import hashlib
 import importlib.util
 import json
 import re
+import struct
 import unittest
 from pathlib import Path
 
@@ -16,9 +17,14 @@ RESULTS = ROOT / "results" / "extra_camera"
 TOP_KEYS = {"source", "license", "credit", "note", "planes_order", "crops"}
 CROP_KEYS = {"file", "crop_id", "description", "camera", "iso", "exposure_s", "f_number", "black_levels",
              "white_level", "cfa_pattern", "shape", "dtype", "sha256"}
-# Built from pieces so that the package check does not flag this file.
-SOURCE_PREFIX = "_" + "A7" + "V"
-PRIVATE_WORDS = ("La" + "ma", "Nol" + "asco")
+# Private names (a person and the prefix of the private raw files) as SHA-256 of the lower-case word, so that this
+# test does not publish them; tools/check_public.py keeps the same list. A word is also checked by its first four
+# characters (file-name prefixes).
+PRIVATE_SHA256 = {
+    "b6294258947319d888f8630844a6c547acab6f1acf7528c75625b30721d24b56",
+    "6d0d164a16577e980ab7b591931438577d6e5d19448b9318d94adde3ee0d8e4e",
+}
+WORD = re.compile(r"[a-z0-9_]+")
 BASE64_PAYLOAD = re.compile(r"base64,[A-Za-z0-9+/=]+")
 DATE = re.compile(r"\b(?:19|20)\d{2}[-:/.](?:0[1-9]|1[0-2])[-:/.](?:0[1-9]|[12]\d|3[01])\b")
 CLOCK = re.compile(r"\b\d{2}:\d{2}:\d{2}\b")
@@ -34,6 +40,12 @@ def load_tool(name):
     return mod
 
 
+def private_words(text):
+    words = set(WORD.findall(text.lower()))
+    return sorted(w for w in words if hashlib.sha256(w.encode()).hexdigest() in PRIVATE_SHA256
+                  or hashlib.sha256(w[:4].encode()).hexdigest() in PRIVATE_SHA256)
+
+
 def manifest():
     with open(DATA / "manifest.json", "r", encoding="utf-8") as fh:
         return json.load(fh)
@@ -45,7 +57,7 @@ class TestExtraCameraData(unittest.TestCase):
         m = manifest()
         self.assertEqual(set(m), TOP_KEYS)
         self.assertEqual(m["license"], "CC BY 4.0")
-        self.assertEqual(m["credit"], "anonymous photographer, used with permission")
+        self.assertEqual(m["credit"], "anonymous photographer, used with permission; attribution: anonymous, via D. Ramos Lama")
         self.assertEqual(m["planes_order"], ["R", "G1", "B", "G2"])
         self.assertEqual(len(m["crops"]), 6)
         for entry in m["crops"]:
@@ -80,18 +92,22 @@ class TestExtraCameraPrivacy(unittest.TestCase):
         for path in self.files():
             checked += 1
             raw = path.read_bytes()
-            self.assertNotIn(SOURCE_PREFIX.encode(), raw, path.name)
-            self.assertNotIn(SOURCE_PREFIX.lower(), path.name.lower())
+            self.assertEqual(private_words(path.name), [], path.name)
             if path.suffix == ".bin":
                 continue
             if path.suffix == ".png":
-                # Rendered figures: no text, time or EXIF chunks may carry metadata.
-                for chunk in (b"tEXt", b"iTXt", b"zTXt", b"tIME", b"eXIf"):
-                    self.assertNotIn(chunk, raw, path.name)
+                # Figures written by the package: only the IHDR, IDAT and IEND chunks, no metadata of any kind.
+                self.assertTrue(raw.startswith(b"\x89PNG\r\n\x1a\n"), path.name)
+                pos, kinds = 8, []
+                while pos + 8 <= len(raw):
+                    length, kind = struct.unpack(">I4s", raw[pos:pos + 8])
+                    kinds.append(kind)
+                    pos += 12 + length
+                self.assertEqual(set(kinds), {b"IHDR", b"IDAT", b"IEND"}, path.name)
+                self.assertEqual(pos, len(raw), path.name)
                 continue
             text = BASE64_PAYLOAD.sub("", raw.decode("utf-8"))
-            for word in PRIVATE_WORDS:
-                self.assertNotIn(word.lower(), text.lower(), path.name)
+            self.assertEqual(private_words(text), [], path.name)
             self.assertIsNone(DATE.search(text), path.name)
             self.assertIsNone(CLOCK.search(text), path.name)
             self.assertNotIn("serial", text.lower(), path.name)

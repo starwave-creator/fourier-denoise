@@ -1,6 +1,6 @@
 {
- "note": "Real sensor noise, no reference available. Exploratory analysis added after the pre-registered study; it does not change any hypothesis or verdict.",
- "data": "data/extra-camera (Sony ILCE-7RM5, ISO 10000, 1/1000 s; anonymous photographer, used with permission, CC BY 4.0)",
+ "note": "Real sensor noise, no reference available. Exploratory analysis added after the study, which followed a pre-specified protocol; it does not change any hypothesis or verdict.",
+ "data": "data/extra-camera (Sony ILCE-7RM5, ISO 10000, 1/1000 s; anonymous photographer, used with permission; attribution: anonymous, via D. Ramos Lama; CC BY 4.0)",
  "domain": "linear: (raw - black) / (white - black), per Bayer plane",
  "method": "Robust variance (squared normalized MAD) of the plane minus its Gaussian blur (sigma 1), divided by the high-pass gain, in 16 quantile bins of the local mean (blur, sigma 2); least-squares fit Var = a * mean + b.",
  "caveat": "Rough estimates: with only a few photons per pixel the MAD underestimates the variance (PROTOCOL.md, deviation D1), and spatially correlated noise inflates or deflates the high-pass residual.",

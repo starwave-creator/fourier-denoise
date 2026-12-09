@@ -1,4 +1,6 @@
-# Pre-registered protocol
+# Pre-specified protocol
+
+**Note on this heading (2026-12-09, wording only).** The heading said "Pre-registered protocol". The time below is recorded in the author's private version history; the first public commit holds this protocol and the results together, and the protocol was not deposited in an external registry, so "pre-registered" could not be checked by a reader and the heading now says "pre-specified". Also, Section 1 says the SID data are under the MIT License "according to the project page": that is not correct. The project page states no license for the data; the MIT License is that of the authors' code repository, and the authors ask that their paper be cited when the code or the data are used (`DATA.md`). Section 1 and everything below it are left exactly as written; no method, criterion or result changes.
 
 **Written:** 2026-12-08, 07:05 (Lima, UTC−5), before any denoising, calibration or metric was computed. The only code run on the data before this moment was the integrity check (`tools/verify_data.py`: 48 crops, 12 scenes, 0 problems), which reads file sizes, shapes, black and white levels and raw minima and maxima.
 

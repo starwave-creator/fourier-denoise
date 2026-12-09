@@ -37,5 +37,5 @@
 <text x="20" y="442" font-size="10" text-anchor="start" fill="#666666">Display: half resolution (R, mean of the two greens, B), with the same grey-world balance, white point (99.5th percentile of the noisy input) and gamma 1/2.2 in every panel.</text>
 <text x="20" y="457" font-size="10" text-anchor="start" fill="#666666">Flat-area noise: robust variance of the image minus its blur (sigma 4) in the flattest half of the crop, averaged in dB over the four planes. More smoothing always scores higher here.</text>
 <text x="20" y="472" font-size="10" text-anchor="start" fill="#666666">Middle band: 0.03 to 0.125 cycles/px (coarse detail); high band: 0.25 cycles/px and above, which at this noise level is almost all noise in the input. Both are filtered over noisy power.</text>
-<text x="20" y="487" font-size="10" text-anchor="start" fill="#666666">Crops: anonymous photographer, used with permission (CC BY 4.0). Numbers per plane in results/extra_camera/no_reference_metrics.json.</text>
+<text x="20" y="487" font-size="10" text-anchor="start" fill="#666666">Crops: anonymous photographer, used with permission; attribution: anonymous, via D. Ramos Lama (CC BY 4.0). Numbers per plane in results/extra_camera/no_reference_metrics.json.</text>
 </svg>
